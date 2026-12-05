@@ -1,3 +1,8 @@
+> **RESOLVED:** This is raw first-pass helper output (kimi-k3, no web access). Every
+> `UNVERIFIED`/low-confidence item below has since been checked by the shepherd against
+> primary sources; the authoritative, verified result is **`CLAIMS.md`** (15 verified
+> rows, no open UNVERIFIED). Read this note for reasoning; cite from `CLAIMS.md`.
+
 # 03 — Adversarial brief: the case AGAINST classical computational sufficiency
 
 Companion to `article/classical-computational-sufficiency.md`, §7 ("The strongest
