@@ -18,8 +18,8 @@ access); this ledger is the verified distillation. The shepherd checks every
 
 **Bibkey:** the `REFERENCES.bib` entry (or entries) backing the row, so the
 ledger and bibliography can be cross-checked mechanically
-(`tests/test_claims.py`). `—` marks a row whose source is a standard result or a
-vendor announcement with no bib entry (C20, C21).
+(`tests/test_claims.py`). `—` marks a row whose source is a vendor announcement
+with no bib entry (C20).
 
 **Numbering:** IDs are stable once assigned. C3 ("P = BQP implies NP = QCMA",
 tagged *needs careful statement*) was removed during the first verification
@@ -52,7 +52,7 @@ ID is deliberately absent and is not reused.
 | C18 | Noninteracting-fermion / matchgate circuits are classically simulable in polynomial time. | theorem | Valiant, SIAM J. Comput. 31(4), 2002; Terhal & DiVincenzo, Phys. Rev. A 65:032325, 2002; Knill, arXiv:quant-ph/0108033, 2001 | verified | valiant2002; terhal2002 |
 | C19 | Classical learners trained on data can match quantum ML models on some classically-hard problems; a prediction-error framework bounds where a quantum learning advantage can exist. | empirical | Huang, Broughton, Mohseni et al., *Nature Communications* 12:2631, 2021 (arXiv:2011.01938) | verified | huang2021data |
 | C20 | Near-term quantum hardware is ~10^3 noisy physical qubits (e.g. IBM Condor, 1121 qubits, 2023) with no fault-tolerant logical algorithm demonstrated at scale — orders of magnitude below the millions of physical qubits in FT factoring estimates (C8). | empirical | IBM Quantum Summit, Dec 2023 (Condor 1121-qubit processor) | verified | — |
-| C21 | The decision version of factoring is in NP ∩ coNP, so if it were NP-complete then NP = coNP; hence factoring is not expected to be NP-complete (a candidate NP-intermediate problem). | theorem | Standard result; factoring ∈ NP∩coNP (decision certificates both ways); Ladner's theorem for NP-intermediate candidacy. Specific (Brassard) attribution not confirmed. | verified | — |
+| C21 | The decision version of factoring is in NP ∩ coNP, so if it were NP-complete then NP = coNP; hence factoring is not expected to be NP-complete (a candidate NP-intermediate problem). | theorem | Brassard, IEEE Trans. Inf. Theory 25(2), 1979 (NP-completeness of factoring-type problems would collapse NP = coNP); coNP side via Pratt's succinct primality certificates, SIAM J. Comput. 4(3), 1975. Ladner's theorem for NP-intermediate candidacy. | verified | brassard1979; pratt1975 |
 | C22 | Quantum singular value transformation (QSVT) unifies much of quantum linear algebra; its low-rank + classical-input regime is largely dequantizable, its sparse-operator/dynamics regime is not. | theorem | Gilyén, Su, Low & Wiebe, STOC 2019, 193–204 (arXiv:1806.01838) | verified | gilyen2019qsvt |
 | C23 | A classical tensor-network algorithm sampled the 53-qubit Sycamore supremacy circuit at comparable fidelity on GPU clusters. | empirical | Pan, Chen & Zhang, Phys. Rev. Lett. 129:090502, 2022 (arXiv:2111.03011) | verified | pan2022sycamore |
 | C24 | A provable, noise-robust quantum advantage exists for *learning from experiments* (predicting properties of quantum systems from few experiments), demonstrated to 40 qubits. | empirical | Huang, Broughton, Cotler, Chen, Li, Mohseni, Neven, Babbush, Kueng, Preskill, McClean, *Science* 376:1182–1186, 2022 (arXiv:2112.00778) | verified | huang2022experiments |
