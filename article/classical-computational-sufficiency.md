@@ -10,20 +10,24 @@ advantage and practical advantage.*
      Each section has a PENDING note saying what it must establish. Claims get
      an ID like [C3] pointing at ../CLAIMS.md; the IDs come out before publish. -->
 
-<!-- Header equation (rendered as the post banner):
-     { P = BQP ; NP = QCMA }  =>  Classical ≡_poly Quantum
-     Render beneath it, smaller:  "— the shorthand, not the claim."
-     The first arrow is a conjecture; the leap from there to "GPU ≈ QC" is an
-     independent engineering hypothesis and is NOT implied by it. §2 and §3
-     unpack this; the banner must not be read as a derivation. -->
+<!-- The block below IS the post banner: it is copied verbatim into the
+     published page. Do not reduce it to the bare formula — the "author's
+     shorthand" label and the two-line unpacking must render. -->
+
+> **Author's shorthand — not a derivation:**
+> `P = BQP` and `NP = QCMA`  ⟹  Classical `≡` Quantum (up to polynomial overhead)  ⟹  GPU `≈` QC
+>
+> What it actually bundles, stated separately:
+>
+> 1. **Conditional complexity result** (conjecture, promise form): *if* `PromiseP = PromiseBQP`, then classical and quantum verification coincide for classical witnesses — `NP = QCMA` — and quantum computation is classically simulable with polynomial overhead [C28].
+> 2. **Practical sufficiency hypothesis** (engineering, independent of 1): for many workloads quantum computing is expected to help with, existing massively parallel classical hardware is already practically sufficient.
+>
+> Neither arrow is an implication. 2 can hold if 1 is false, and 1 does not imply 2.
 
 ## 1. A provocative computational intuition
 
-Here is a piece of shorthand I have been turning over:
-
-> `P = BQP` and `NP = QCMA`  ⟹  Classical `≡` Quantum (up to polynomial overhead)  ⟹  GPU `≈` QC
-
-I want to be honest about what that line is before I defend any part of it. It
+Here is a piece of shorthand I have been turning over — the line in the banner
+above. I want to be honest about what that line is before I defend any part of it. It
 is not a theorem. It is not even a single claim. It is a theoretical
 conjecture about complexity classes, stapled to an *independent* engineering
 hypothesis about hardware, with an arrow between them that does more work than

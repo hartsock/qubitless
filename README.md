@@ -11,11 +11,14 @@ outcomes emerge.
 
 The essay unpacks a deliberately provocative shorthand —
 
+> **Author's shorthand — not a derivation:**
 > P = BQP and NP = QCMA ⟹ Classical ≡_poly Quantum ⟹ GPU ≈ QC
 >
-> *— the shorthand, not the claim.* The first arrow is a conjecture; the
-> second is not an implication at all but an independent engineering
-> hypothesis, and the essay's whole point is that it must be argued separately.
+> Stated separately:
+> 1. **Conditional complexity result** (conjecture, promise form): *if* PromiseP = PromiseBQP then NP = QCMA and quantum computation is classically simulable with polynomial overhead.
+> 2. **Practical sufficiency hypothesis** (engineering, independent): existing massively parallel classical hardware is already practically sufficient for many workloads quantum computing is expected to help with.
+>
+> Neither arrow is an implication; 2 can hold if 1 is false.
 
 — into a theoretical conjecture (about polynomial-time equivalence) paired with
 an *independent* engineering hypothesis (that existing massively parallel
