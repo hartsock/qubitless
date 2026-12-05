@@ -110,7 +110,7 @@ interchangeable, and I will try never to spend one as if it were another.
 
 ## 3. P, BQP, NP, QCMA, and QMA
 
-![Containment diagram of P, BPP, BQP, NP, MA, QCMA, QMA and PSPACE; arrows are proven containment, the BQP-vs-NP relation is open.](../figures/png/fig1_complexity_landscape.png)
+![Containment diagram of P, BPP, BQP, NP, MA, QCMA, QMA and PSPACE; arrows are proven containment, the BQP-vs-NP relation is open.](../figures/svg/fig1_complexity_landscape.svg)
 
 *Figure 1. The complexity landscape. Arrows are proven containment (upward is larger); the dashed BQP–NP relation is open. Colour marks the witness type.*
 
@@ -297,7 +297,7 @@ cost measures separate, and keeping `n*` in view, is how we stop a slogan from
 impersonating an argument.
 
 
-![Three stacked bands: Level I computability (established), Level II tractability (open), Level III practical sufficiency (testable).](../figures/png/fig2_three_levels.png)
+![Three stacked bands: Level I computability (established), Level II tractability (open), Level III practical sufficiency (testable).](../figures/svg/fig2_three_levels.svg)
 
 *Figure 2. Three levels of equivalence. Level III — practical sufficiency — does not wait on Level II (P = BQP).*
 
@@ -377,19 +377,19 @@ what would need to be measured, and its missing axis is exactly what the next
 section is about.
 
 
-![Log-log plot of n^2 versus n^5.](../figures/png/fig3_equal_class_unequal_cost.png)
+![Log-log plot of n^2 versus n^5.](../figures/svg/fig3_equal_class_unequal_cost.svg)
 
 *Figure 3. Same complexity class, very different practical cost (illustrative constants).*
 
-![Semilog plot: a classical exponential cost curve crossing a quantum polynomial curve, with the crossover n*≈41 bracketed between adjacent samples and estimated by interpolation.](../figures/png/fig4_crossover.png)
+![Semilog plot: a classical exponential cost curve crossing a quantum polynomial curve, with the crossover n*≈41 bracketed between adjacent samples and estimated by interpolation.](../figures/svg/fig4_crossover.svg)
 
 *Figure 4. A polynomial quantum advantage can still leave a large classical-advantage region below the crossover n* (illustrative). The marked n* is an interpolated estimate inside the bracketing sample interval; the quantum-advantage shading covers only the sampled range, and the claim that it continues beyond the plot rests on the exponential-versus-polynomial form of the model, not on the samples.*
 
-![Semilog plot of 2^n versus 2^(n/2).](../figures/png/fig5_grover.png)
+![Semilog plot of 2^n versus 2^(n/2).](../figures/svg/fig5_grover.svg)
 
 *Figure 5. Grover's quadratic speedup halves the exponent but stays exponential — it does not make unstructured search polynomial.*
 
-![Heatmap of log10 of the cost ratio over problem size and quantum overhead, with an R_C = 1 contour.](../figures/png/fig6_phase_diagram.png)
+![Heatmap of log10 of the cost ratio over problem size and quantum overhead, with an R_C = 1 contour.](../figures/svg/fig6_phase_diagram.svg)
 
 *Figure 6. A sufficiency phase diagram: where classical hardware already wins, as problem size `n` and relative quantum overhead `h` vary. Toy model `R_C(n, h) = n³ / h`; the `R_C = 1` contour is the frontier (illustrative model).*
 
@@ -710,7 +710,7 @@ where it embarrasses my own hypothesis, because it converts a philosophical
 argument into a set of numbers that can be wrong in public.
 
 
-![Two flow diagrams: a hardware-first pipeline and a structure-first pipeline.](../figures/png/fig7_pipeline.png)
+![Two flow diagrams: a hardware-first pipeline and a structure-first pipeline.](../figures/svg/fig7_pipeline.svg)
 
 *Figure 7. Two research pipelines — wait for the hardware, or look for the missing mathematics.*
 
