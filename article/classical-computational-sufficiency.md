@@ -623,11 +623,11 @@ where quantum advantage is anticipated, the loop is:
    hardware `M` — keeping the components separate, exactly as §4 insists,
    because the scalar hiding place is where bad conclusions breed.
 8. **Compare against honest quantum resource estimates** for the same target
-   error `ε` — fault-tolerant, error-corrected, in the style of the C8
-   estimates, not NISQ marketing.
+   error `ε` — fault-tolerant, error-corrected, in the style of the Gidney
+   factoring estimates [C8], not NISQ marketing.
 9. **Compute `R_C(n, ε)` and locate the crossover `n*`** — or show none exists
    at reachable sizes. A curve crossing at an instance size nobody will ever
-   run is a Level II fact wearing a Level III costume.
+   run is a Level II fact, and no amount of Level III language will cash it.
 10. **State what would falsify sufficiency for this workload**, in advance: a
     measured `R_C > 1` at a reachable `n` with no classical structural rescue
     in sight. If the loop cannot name its own falsifier, it is not research;
