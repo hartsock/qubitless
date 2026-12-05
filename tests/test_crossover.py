@@ -162,6 +162,12 @@ def test_multiple_changes_of_advantage():
     assert sus.change == ch[-1]
 
 
+def test_interpolation_with_extreme_finite_costs_and_coordinates():
+    with np.errstate(over="raise"):
+        change, = advantage_changes([-1e308, 1e308], [1, 1e308], [1e308, 1])
+    assert change.n_estimate == 0.0
+
+
 def test_sustained_is_none_when_final_regime_is_classical():
     n = np.arange(1.0, 5.0)
     c = Q([1, 3, 1, 1.0])
@@ -183,6 +189,16 @@ def test_asymptotic_advantage_is_from_model_form_only():
         asymptotic_quantum_advantage(("log", 1), ("poly", 1))
 
 
+def test_equivalent_exponential_bases_and_adjacent_distinct_rates():
+    folded = ("exp", 1, 125)
+    expanded = ("exp", 3, 5)
+    assert asymptotic_quantum_advantage(folded, expanded) is None
+    assert asymptotic_quantum_advantage(expanded, folded) is None
+    faster = ("exp", np.nextafter(3.0, 4.0), 5)
+    assert asymptotic_quantum_advantage(faster, folded) is True
+    assert asymptotic_quantum_advantage(folded, faster) is False
+
+
 # --------------------------------------------------------------------------- #
 # Validation, overflow, underflow
 # --------------------------------------------------------------------------- #
@@ -195,6 +211,7 @@ def test_asymptotic_advantage_is_from_model_form_only():
     lambda: polynomial_cost([1.0, 1e200], 1.0, 2.0),           # poly overflow
     lambda: polynomial_cost([0.5, 1.0], 1e-300, 400.0),        # poly underflow
     lambda: exponential_cost([1.0, 2.0], 1.0, 0.5, base=1.0),  # base <= 1
+    lambda: asymptotic_quantum_advantage(("exp", 1, 1), ("poly", 2)),
     lambda: exponential_cost([1.0, 1e6], 1.0, 1.0),            # exp overflow
     lambda: cost_ratio([1.0, -1.0], [1.0, 1.0]),               # non-positive
     lambda: cost_ratio([1.0, 2.0], [1.0]),                     # shape mismatch
