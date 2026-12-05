@@ -1,0 +1,79 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ledger:
+    # Stdlib-only structural checks: ledger ↔ bib ↔ article.
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout@v4 initializes a SHA-1 repository and cannot fetch
+      # from this SHA-256 repository ("couldn't find remote ref"), so fetch
+      # the triggering ref into a SHA-256 repo by hand.
+      - name: Checkout (SHA-256 object format)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 -q .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            fetch --depth=1 --no-tags origin "${{ github.ref }}"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: python tests/test_claims.py
+      - run: python tests/test_citations.py
+
+  full:
+    # Figure generator + crossover model. Missing deps must FAIL, not skip.
+    runs-on: ubuntu-latest
+    env:
+      QUBITLESS_REQUIRE_DEPS: "1"
+    steps:
+      # actions/checkout@v4 initializes a SHA-1 repository and cannot fetch
+      # from this SHA-256 repository ("couldn't find remote ref"), so fetch
+      # the triggering ref into a SHA-256 repo by hand.
+      - name: Checkout (SHA-256 object format)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 -q .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            fetch --depth=1 --no-tags origin "${{ github.ref }}"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -x -q
+      # Canonical rendering environment for the committed figures: this job
+      # (ubuntu-latest, Python per .python-version, requirements.txt). Render
+      # into a separate directory, never over figures/, so the content check
+      # above still compares against what is committed. To regenerate, copy
+      # the canonical-figures artifact into figures/ and commit it.
+      - name: Render canonical figures
+        if: always()
+        run: |
+          mkdir -p canonical/svg canonical/png
+          python - <<'PY'
+          import importlib.util, pathlib
+          spec = importlib.util.spec_from_file_location("figs", "src/figures.py")
+          m = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          m.SVG, m.PNG = pathlib.Path("canonical/svg"), pathlib.Path("canonical/png")
+          m.main()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical-figures
+          path: canonical/

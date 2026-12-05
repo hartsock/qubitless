@@ -10,11 +10,21 @@ regimes, not measured data, and every such figure says so in its title. Figures
 """
 from __future__ import annotations
 import pathlib
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from crossover import (  # noqa: E402
+    advantage_changes,
+    asymptotic_quantum_advantage,
+    exponential_cost,
+    polynomial_cost,
+    sustained_quantum_advantage,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SVG = ROOT / "figures" / "svg"
@@ -39,10 +49,16 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "axes.titlesize": 12,
     "svg.fonttype": "none",
+    # Stable element IDs across independent Python processes.
+    "svg.hashsalt": "qubitless-v1",
 })
 
 
-def save(fig, name: str) -> None:
+def save(fig, name: str, synthetic: bool = False) -> None:
+    if synthetic:
+        # Visible, per-figure label: this is an illustrative model, not data.
+        fig.text(0.99, 0.01, "ILLUSTRATIVE MODEL — synthetic parameters, not measured data",
+                 ha="right", va="bottom", fontsize=7.5, color="#777", style="italic")
     fig.savefig(SVG / f"{name}.svg", bbox_inches="tight")
     fig.savefig(PNG / f"{name}.png", bbox_inches="tight", dpi=200)
     plt.close(fig)
@@ -83,7 +99,7 @@ def fig1():
            "BQP": C["quantum"], "PSPACE": C["neutral"]}
     # proven containments (solid)
     proven = [("P", "BPP"), ("BPP", "BQP"), ("P", "NP"), ("NP", "MA"),
-              ("MA", "QCMA"), ("QCMA", "QMA"), ("BQP", "QMA"),
+              ("MA", "QCMA"), ("QCMA", "QMA"), ("BQP", "QCMA"), ("BQP", "QMA"),
               ("QMA", "PSPACE"), ("BQP", "PSPACE"), ("BPP", "MA")]
     for a, b in proven:
         _arrow(ax, pos[a], pos[b], color=C["neutral"], lw=1.5)
@@ -160,7 +176,7 @@ def fig3():
     ax.set_title("Figure 3 — Same complexity class, very different practical cost "
                  "(illustrative)", fontsize=11)
     ax.grid(True, which="both", alpha=0.18)
-    save(fig, "fig3_equal_class_unequal_cost")
+    save(fig, "fig3_equal_class_unequal_cost", synthetic=True)
 
 
 # ── Figure 4 — different classes, a finite classical-advantage region ─────────
@@ -170,11 +186,20 @@ def fig4():
     n = np.linspace(1, 55, 900)
     a, alpha = 0.05, 0.5           # classical exponential (illustrative)
     b, beta = 1.0, 3.0            # quantum polynomial (illustrative)
-    t_gpu = a * 2 ** (alpha * n)
-    t_qc = b * n ** beta
-    diff = t_gpu - t_qc
-    cross = np.where(np.sign(diff[:-1]) != np.sign(diff[1:]))[0]
-    nstar = n[cross[-1]] if len(cross) else n[-1]
+    t_gpu = exponential_cost(n, a, alpha)
+    t_qc = polynomial_cost(n, b, beta)
+    # Asymptotic claim comes from the model *form* (exp vs poly), never from
+    # the samples; the samples only locate the bracketed crossover.
+    if asymptotic_quantum_advantage(("exp", alpha), ("poly", beta)) is not True:
+        raise RuntimeError("fig4: model form no longer gives quantum the asymptote")
+    sus = sustained_quantum_advantage(n, t_gpu, t_qc)
+    changes = advantage_changes(n, t_gpu, t_qc)
+    if sus is None or sus.change is None or len(changes) != 1:
+        raise RuntimeError("fig4: model constants no longer produce exactly one "
+                           "crossover sustained to the end of the sampled domain; "
+                           "fix the constants, do not fake n*")
+    # n* is the interpolated estimate inside the bracket (n_left, n_right).
+    nstar = sus.change.n_estimate
     fig, ax = plt.subplots(figsize=(7.6, 5.0))
     ax.semilogy(n, t_gpu, color=C["classical"], lw=2.2,
                 label=r"$T_{GPU}=a\,2^{\alpha n}$ (classical, exponential)")
@@ -185,8 +210,13 @@ def fig4():
     ax.axvspan(nstar, n[-1], color=C["quantum"], alpha=0.07)
     ax.axvline(nstar, color=C["neutral"], ls="--", lw=1.2)
     y0, y1 = ax.get_ylim()
-    ax.text(nstar, y1, f" crossover n*≈{nstar:.0f}", va="top", ha="left",
-            fontsize=9, color=C["neutral"])
+    ax.text(nstar, y1, f" n*≈{nstar:.1f} (interpolated; bracketed in "
+            f"[{sus.change.n_left:.1f}, {sus.change.n_right:.1f}])",
+            va="top", ha="left", fontsize=8, color=C["neutral"])
+    ax.text(n[-1], y0, "quantum cheaper at every sample right of n*;\n"
+            "beyond the plotted range only the model form speaks ",
+            va="bottom", ha="right", fontsize=7.5, color=C["neutral"],
+            style="italic")
     ax.text(nstar * 0.45, y1 / 6, "classical\nadvantage", ha="center",
             fontsize=10, color=C["classical"], fontweight="bold")
     ax.text((nstar + n[-1]) / 2, y1 / 6, "quantum\nadvantage", ha="center",
@@ -196,7 +226,7 @@ def fig4():
               loc="center right", fontsize=9)
     ax.set_title("Figure 4 — Even with an eventual quantum win, the classical "
                  "region below n* can be large (illustrative)", fontsize=11)
-    save(fig, "fig4_crossover")
+    save(fig, "fig4_crossover", synthetic=True)
 
 
 # ── Figure 5 — Grover vs classical unstructured search ───────────────────────
@@ -218,31 +248,56 @@ def fig5():
     ax.set_title("Figure 5 — Grover is a quadratic speedup, not "
                  "exponential→polynomial", fontsize=11)
     ax.grid(True, which="both", alpha=0.18)
-    save(fig, "fig5_grover")
+    save(fig, "fig5_grover", synthetic=True)
 
 
 # ── Figure 6 — computational-sufficiency phase diagram ───────────────────────
+# log10(2..9), written out so tick positions involve no libm call.
+_LOG10_2_TO_9 = (0.301030, 0.477121, 0.602060, 0.698970,
+                 0.778151, 0.845098, 0.903090, 0.954243)
+
+
+def _decade_axis(axis, decades, minor: bool) -> None:
+    """Label a linear axis of log10 values the way a log axis would be."""
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+    decades = list(decades)
+    axis.set_major_locator(FixedLocator(decades))
+    axis.set_major_formatter(FuncFormatter(
+        lambda v, _: rf"$\mathdefault{{10^{{{int(round(v))}}}}}$"))
+    axis.set_minor_locator(
+        FixedLocator([k + f for k in decades[:-1] for f in _LOG10_2_TO_9])
+        if minor else NullLocator())
+
+
 def fig6():
     # Model: C_GPU = n^p (polynomial), C_QC = overhead * n^q.
     # R_C = C_GPU/C_QC = n^(p-q)/overhead ; here p=5, q=2 -> R_C = n^3/overhead.
-    n = np.logspace(0, 3, 400)               # log-spaced -> no banding on log axis
-    overhead = np.logspace(0, 9, 400)        # relative quantum implementation overhead
-    N, O = np.meshgrid(n, overhead)
-    logR = 3 * np.log10(N) - np.log10(O)     # log10 R_C
+    # Drawn in exponent space (linear axes over log10 values, labelled as
+    # decades) rather than on log axes. Both np.log10 of the data and the log
+    # axis transform add CPU-dependent ulp noise (numpy SIMD dispatch) right on
+    # the R_C = 1 contour, which changed the contour path, the inline-label cut
+    # and the raster between CI runners. Exponent arithmetic here is exact.
+    e_n = np.linspace(0, 3, 400)             # log10 n: log-spaced -> no banding
+    e_o = np.linspace(0, 9, 400)             # log10 relative quantum overhead
+    E_n, E_o = np.meshgrid(e_n, e_o)
+    logR = 3 * E_n - E_o                     # log10 R_C
     fig, ax = plt.subplots(figsize=(7.6, 5.2))
     vmax = np.abs(logR).max()
-    pc = ax.pcolormesh(N, O, logR, cmap="RdBu_r", vmin=-vmax, vmax=vmax,
+    pc = ax.pcolormesh(E_n, E_o, logR, cmap="RdBu_r", vmin=-vmax, vmax=vmax,
                        shading="gouraud", rasterized=True)
-    cs = ax.contour(N, O, logR, levels=[0], colors="k", linewidths=1.8)
-    ax.clabel(cs, fmt={0: r"$R_C=1$"}, fontsize=9, manual=[(60, 2e5)])
-    ax.set_xscale("log"); ax.set_yscale("log")
+    cs = ax.contour(E_n, E_o, logR, levels=[0], colors="k", linewidths=1.8)
+    # Label near (n, overhead) = (60, 2e5); log10 values written out literally.
+    ax.clabel(cs, fmt={0: r"$R_C=1$"}, fontsize=9, manual=[(1.778151, 5.301030)])
+    ax.set_xlim(0, 3); ax.set_ylim(0, 9)
+    _decade_axis(ax.xaxis, range(0, 4), minor=True)
+    _decade_axis(ax.yaxis, range(0, 9, 2), minor=False)
     ax.set_xlabel("problem size  n  (log)")
     ax.set_ylabel("relative quantum overhead  (log)")
     cb = fig.colorbar(pc, ax=ax)
     cb.set_label(r"$\log_{10} R_C$   (blue: classical cheaper · red: quantum cheaper)")
     ax.set_title("Figure 6 — Sufficiency phase diagram: where classical already "
                  "wins (illustrative)", fontsize=11)
-    save(fig, "fig6_phase_diagram")
+    save(fig, "fig6_phase_diagram", synthetic=True)
 
 
 # ── Figure 7 — the alternative research pipeline ─────────────────────────────
