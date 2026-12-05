@@ -23,6 +23,13 @@ Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by p
 
 | Commit | What |
 |---|---|
+| `faebb99` | REVIEW #11 (partial): `.python-version` 3.13, `requires-python>=3.13`, `.github/workflows/tests.yml`, `tests/conftest.py` — `QUBITLESS_REQUIRE_DEPS=1` makes missing deps fail instead of skip |
+| `e0302ad` | REVIEW #5: `tests/test_citations.py` — article↔ledger↔bib integrity (stdlib-only) |
+| `fe42b17` | REVIEW #10: Fig1 BQP⊆QCMA edge; Fig4 uses `sustained_crossover` and raises rather than faking n*; Figs 3–6 stamped "ILLUSTRATIVE MODEL". **Figures NOT regenerated** — run `python src/figures.py` |
+| `ba2e817` | REVIEW #9: `src/crossover.py` (pure cost models, first/sustained crossover, validation) + `tests/test_crossover.py`. **Not run** in the sandbox (no numpy) |
+| `83c3e75` | REVIEW #4: §6 Figure 6 prose describes the implemented `R_C(n,h)=n³/h`; structural quantumness is the named missing axis |
+| `6138ed1` | REVIEW #2: C28 (PromiseP=PromiseBQP ⟹ NP=QCMA, proof sketch); C3 note no longer contradicts §3; [C28] cited in §3; README 28/26 |
+| `a1cf23c` | `REVIEW.md` (external ChatGPT review) committed for record |
 | `a20df30` | C21: factoring-decision ∈ NP∩coNP attributed to Brassard 1979 (NP∩coNP) and Pratt 1975 (primality certificates); bib entries added |
 | `4ed7cf2` | `drafts/` → `archive/`; empty `data/` and `notebooks/` dropped; README and pyproject follow the tree |
 | `f142ab7` | README Status line: 25/27 ledger rows cited, C15/C27 unused, figures rendered, §6–§7 flow pass done |
@@ -44,6 +51,8 @@ README Status line no longer lists anything open on the writing side.
 | 1 | Run `tests/test_figures.py`, pin `requirements.txt` | **done** — 8/8 pass; `requirements.txt` pinned (numpy 2.5.5 / matplotlib 3.11.2 / pytest 9.2.0) |
 | 2 | Merge branch into local `main` | operator — PR [#1](https://github.com/hartsock/qubitless/pull/1) |
 | 3 | Delete this file once merged | operator |
+| 4 | `python src/figures.py` to regenerate figures after `fe42b17`; `python -m pytest` (now 6+9+8 tests incl. `test_crossover.py`) | operator — sandbox has no numpy |
+| 5 | REVIEW.md editorial items **1, 3, 7, 8** (implication audit of §5/§7/§8; quantum-witness wording; secondary math overstatements; banner equation) and **6** (literature refresh, needs web) | operator decision — proposals in the session report; nothing applied |
 
 ## Conventions worth knowing
 
