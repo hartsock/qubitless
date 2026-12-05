@@ -3,25 +3,43 @@
 Durable state for stopping and restarting work on this repo. Update this file
 whenever a work item changes state; delete it when the branch is merged.
 
-Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi; figures + huang author list confirmed by agent (2026-12-05).
+Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi; figures + huang author list confirmed by agent (2026-12-05); round-two remediation by newt-agent (2026-12-05).
 
 ## Status at a glance
 
-Every item of the first external review is addressed on this branch, and
-`REVIEW.md` has been **emptied** (`b343c5d`) so the operator can generate
-round two in place. When the new review lands, handle it as before: commit it
-for record, then one commit per item, verifying ledger rows against primary
-sources before editing them. The first round's text survives in history at
-`a1cf23c`.
+**Round two of the external review (`REVIEW.md`, committed `9e5318b`) is
+remediated on this branch**, one commit per finding. What remains is
+operator-only acceptance: the figures must be regenerated (the generator
+changed again in `24686e7`), the numpy-dependent tests run, and remote CI
+confirmed. Do **not** declare R2-01 resolved from this note alone.
+
+### Round-two resolution matrix
+
+| Finding | Status | Commit | Evidence |
+|---|---|---|---|
+| R2-01 Regenerate & validate artifacts | **BLOCKED — operator** | `dc33b52` (prior regen), now stale again | `src/figures.py` fig4 changed in `24686e7`; `tests/test_figures.py` (`4c55292`) will **fail** on the committed SVGs until `python src/figures.py` is rerun and the 14 files committed. Then `QUBITLESS_REQUIRE_DEPS=1 python -m pytest` and both CI jobs; record the test count here. |
+| R2-02 Crossover semantics | Resolved | `24686e7` | `src/crossover.py` separates parity (`parity_indices`), bracketed change + interpolated estimate (`advantage_changes` → `AdvantageChange`), first observed advantage, sustained advantage *within the sampled domain* (`sustained_quantum_advantage`), and asymptotic advantage from model form only (`asymptotic_quantum_advantage`). Tangential equality and edge parity are not changes of advantage. Overflow/underflow validated for `polynomial_cost`, `exponential_cost`, `cost_ratio`. `tests/test_crossover.py` covers all seven listed cases. Fig 4 annotates the interpolated `n*` with its bracket; §5 redefines `n*` as the sustained onset with the same caveats; caption/alt text match. |
+| R2-03 Promise-class theorem scope | Resolved | `ff15b3e` | C28 and §3 state PromiseP = PromiseBQP ⟹ PromiseNP = QCMA, with the restriction to total languages giving NP = QCMA; the hypothesis simulates a verifier on classical input + classical witness only; arbitrary quantum witnesses need not have usable descriptions but some states (stabilizer, low-bond MPS, short-circuit outputs) do; mechanism-axis collapse restricted to classical witnesses. |
+| R2-04 Bibliography | Resolved (prior) | `3c23f3a` | Bostanci, Huang, Vaikuntanathan author list. |
+| R2-05 Artifact tests | Resolved (source) / verify on operator machine | `4c55292` | `tests/test_figures.py`: normalized SVG comparison (strip `<metadata>` + inter-tag whitespace, documented in module docstring), fails on stale/unrelated figure; `ILLUSTRATIVE MODEL` must be a `<text>` node in Figs 3–6 (fresh and committed) and absent in 1, 2, 7; PNG header check; normalizer unit test. Citation-integrity tests retained. |
+| R2-06 Ledger sync | Resolved | `3f901a9` | C9 (not sufficient), C18 (assumptions + relaxation caveat), C20 (dated snapshot), C22 (dequantization scope) rewritten to match prose; C28 synced in `ff15b3e`; C29 re-read, already correct. CLAIMS.md header now distinguishes human source verification from mechanical structural validation. |
+| R2-07 Banner | Resolved | `c52e742` | Article and README render "Author's shorthand — not a derivation" above the formula, then the conditional complexity result and the practical sufficiency hypothesis as two separate numbered items; "neither arrow is an implication". No HTML-comment-only qualification remains. |
+
+Ledger tests (`test_claims.py`, `test_citations.py`): 11/11 pass at `c52e742`
+(stdlib shim in sandbox). `test_crossover.py` / `test_figures.py`: syntax-
+checked only; **unrun** here (no numpy in the sandbox interpreter).
+
+### Operator checklist before recommending MERGE
+
+1. `python src/figures.py` → commit `figures/svg/*.svg` and `figures/png/*.png` (14 files).
+2. `QUBITLESS_REQUIRE_DEPS=1 python -m pytest` → record the count in this file under R2-01.
+3. Push; confirm both GitHub Actions jobs green.
+4. Then R2-01 flips to Resolved and the merge criteria are all met.
 
 Handed off to the next session / operator:
 
-**Step 1 (figures + tests) and step 3 (huang author list) are DONE**
-(`dc33b52`, `3c23f3a`). The only open item is the second review round:
-
-1. **Second review round.** Operator writes the new review into the now-empty
-   `REVIEW.md`; next session commits it for record, then one commit per item,
-   verifying ledger rows against primary sources before editing them.
+**Step 1 (figures + tests) and step 3 (huang author list) were DONE for
+round one** (`dc33b52`, `3c23f3a`); figures are stale again after `24686e7`.
 
 ## Where things are
 
