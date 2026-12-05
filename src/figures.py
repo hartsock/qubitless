@@ -18,7 +18,13 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from crossover import exponential_cost, polynomial_cost, sustained_crossover  # noqa: E402
+from crossover import (  # noqa: E402
+    advantage_changes,
+    asymptotic_quantum_advantage,
+    exponential_cost,
+    polynomial_cost,
+    sustained_quantum_advantage,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SVG = ROOT / "figures" / "svg"
@@ -180,10 +186,18 @@ def fig4():
     b, beta = 1.0, 3.0            # quantum polynomial (illustrative)
     t_gpu = exponential_cost(n, a, alpha)
     t_qc = polynomial_cost(n, b, beta)
-    nstar = sustained_crossover(n, t_gpu, t_qc)
-    if nstar is None:
-        raise RuntimeError("fig4: model constants no longer produce a sustained "
-                           "crossover; fix the constants, do not fake n*")
+    # Asymptotic claim comes from the model *form* (exp vs poly), never from
+    # the samples; the samples only locate the bracketed crossover.
+    if asymptotic_quantum_advantage(("exp", alpha), ("poly", beta)) is not True:
+        raise RuntimeError("fig4: model form no longer gives quantum the asymptote")
+    sus = sustained_quantum_advantage(n, t_gpu, t_qc)
+    changes = advantage_changes(n, t_gpu, t_qc)
+    if sus is None or sus.change is None or len(changes) != 1:
+        raise RuntimeError("fig4: model constants no longer produce exactly one "
+                           "crossover sustained to the end of the sampled domain; "
+                           "fix the constants, do not fake n*")
+    # n* is the interpolated estimate inside the bracket (n_left, n_right).
+    nstar = sus.change.n_estimate
     fig, ax = plt.subplots(figsize=(7.6, 5.0))
     ax.semilogy(n, t_gpu, color=C["classical"], lw=2.2,
                 label=r"$T_{GPU}=a\,2^{\alpha n}$ (classical, exponential)")
@@ -194,8 +208,13 @@ def fig4():
     ax.axvspan(nstar, n[-1], color=C["quantum"], alpha=0.07)
     ax.axvline(nstar, color=C["neutral"], ls="--", lw=1.2)
     y0, y1 = ax.get_ylim()
-    ax.text(nstar, y1, f" crossover n*≈{nstar:.0f}", va="top", ha="left",
-            fontsize=9, color=C["neutral"])
+    ax.text(nstar, y1, f" n*≈{nstar:.1f} (interpolated; bracketed in "
+            f"[{sus.change.n_left:.1f}, {sus.change.n_right:.1f}])",
+            va="top", ha="left", fontsize=8, color=C["neutral"])
+    ax.text(n[-1], y0, "quantum cheaper at every sample right of n*;\n"
+            "beyond the plotted range only the model form speaks ",
+            va="bottom", ha="right", fontsize=7.5, color=C["neutral"],
+            style="italic")
     ax.text(nstar * 0.45, y1 / 6, "classical\nadvantage", ha="center",
             fontsize=10, color=C["classical"], fontweight="bold")
     ax.text((nstar + n[-1]) / 2, y1 / 6, "quantum\nadvantage", ha="center",

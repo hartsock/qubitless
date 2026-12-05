@@ -260,9 +260,16 @@ chosen cost measure define the practical advantage ratio
 where `R_C < 1` is a classical advantage, `R_C = 1` is parity, and `R_C > 1` is
 a quantum advantage. If a crossover exists at all, it sits at
 
-> `n* = inf { n : R_C(n, ε) > 1 }`
+> `n* = inf { m : R_C(n, ε) > 1 for all n ≥ m }`
 
-— the smallest problem size past which the quantum machine is the better buy.
+— the smallest problem size past which the quantum machine *stays* the better
+buy. The distinction from the first `n` at which `R_C > 1` matters: curves can
+touch at parity and separate again, or trade places more than once, and only
+the sustained onset deserves the name. For a sampled model `n*` is only ever
+*bracketed* between two adjacent sizes and estimated by interpolation; and a
+finite sample can at most show the advantage sustained *within the sampled
+range* — what happens beyond it is a statement about the functional form of
+the two cost curves, not about the samples.
 The questions that matter are then concrete: does `n*` exist, and if it does, is
 it a problem size that is *physically and economically reachable*? An asymptotic
 quantum advantage that only arrives at instance sizes no one will ever run is a
@@ -355,9 +362,9 @@ section is about.
 
 *Figure 3. Same complexity class, very different practical cost (illustrative constants).*
 
-![Semilog plot: a classical exponential cost curve crossing a quantum polynomial curve at n*≈41.](../figures/png/fig4_crossover.png)
+![Semilog plot: a classical exponential cost curve crossing a quantum polynomial curve, with the crossover n*≈41 bracketed between adjacent samples and estimated by interpolation.](../figures/png/fig4_crossover.png)
 
-*Figure 4. A polynomial quantum advantage can still leave a large classical-advantage region below the crossover n* (illustrative).*
+*Figure 4. A polynomial quantum advantage can still leave a large classical-advantage region below the crossover n* (illustrative). The marked n* is an interpolated estimate inside the bracketing sample interval; the quantum-advantage shading covers only the sampled range, and the claim that it continues beyond the plot rests on the exponential-versus-polynomial form of the model, not on the samples.*
 
 ![Semilog plot of 2^n versus 2^(n/2).](../figures/png/fig5_grover.png)
 
