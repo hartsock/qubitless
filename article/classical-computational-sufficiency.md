@@ -284,17 +284,17 @@ ratio `R_C(n) = (a/b) · n^(α−β)` does not. Classical stays cheaper until
 `n* = (b/a)^(1/(α−β))`, and `b` is where quantum reality lives — error-correction
 overhead per logical operation, magic-state factories, the cost of getting
 classical data in and out. As a purely synthetic sketch (Figure 3, illustrative
-constants): take a classical cost of `n^5` operations and a quantum cost of
-`n^2` operations — the *same polynomial class*, differing by a factor of
-`n^3`. There is no crossover here: the two curves diverge for every `n > 1`,
-and the classical machine is the better buy at every problem size anyone will
-ever run. That is precisely the point of this simplest case — classical
-advantage is not something that *arrives* at large `n`, it is already in force
-at small `n` and only widens. A more interesting shape — a genuine crossover
-`n*` sitting *inside* a shared class, classical cheaper first and quantum taking
-over past `n*` — needs the constants to flip at some size; that is what Figure 4
-shows. Whether even this `n^3` gap matters is a question about which side of a
-real budget any workload lives on, not about any asymptotic promise.
+constants): a classical cost of `n^5` operations against a quantum cost of
+`n^2` — the *same polynomial class*, differing by a factor of `n^3`. Drawn with
+`a = b = 1`, the two curves diverge from `n = 1` onward and the quantum line is
+the cheaper one everywhere. That is the asymptotic picture, and it is the one
+usually quoted. But `b = 1` is the fiction: fold in a realistic per-operation
+overhead and the quantum curve lifts by orders of magnitude, `n*` slides out to
+the right, and everything to its left is a region where the classical machine
+is the better buy. Figure 3 shows the shape before the constants are honest;
+Figure 4 shows what a finite `n*` looks like once they are. Whether an `n^3`
+gap ever matters is a question about which side of `n*` a real workload lives
+on, not about any asymptotic promise.
 
 **Different classes, large finite region.** Even a genuine asymptotic separation
 — polynomial against exponential — has the same shape. As a purely synthetic
