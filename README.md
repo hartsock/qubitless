@@ -42,10 +42,9 @@ presented as illustrative models, nor the reverse.
 
 ## Status
 
-Initial draft. The article's framing is written — the provocative intuition,
-the three senses of "more powerful", and the three levels of equivalence with
-the cost ratio `R_C` and crossover `n*` (sections 1, 2, 4). Sections 3 and 5–9
-are still skeleton. `research/` holds three source notes drafted by a kimi-k3
-helper swarm (no web access); `CLAIMS.md` separates the citations the shepherd
-has verified against primary sources from the ones still pending or flagged
-`UNVERIFIED`. See `CLAIMS.md` for exactly what is and is not yet checked.
+Full draft. All nine sections are written (~5.9k words). `research/` holds three
+source notes drafted by a kimi-k3 helper swarm (no web access); every citation
+they flagged as uncertain has since been checked by the shepherd against a
+primary source and recorded in `CLAIMS.md` (27 verified rows), which is
+authoritative. Every claim used in the article cites a verified `CLAIMS.md` row.
+Still open: the figures, and an editorial read-through for voice.

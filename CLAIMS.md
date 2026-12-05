@@ -6,9 +6,9 @@ Every substantive claim in the article gets a row here before publication.
 result/measurement), `synthetic` (illustrative model or figure), `engineering`
 (hypothesis), `interpretation` (author's reading).
 
-**Status:** `verified` (primary source confirmed by the shepherd), `pending`
-(from a helper note, citation not yet checked), `UNVERIFIED` (helper flagged the
-citation as uncertain — must not enter the article until sourced).
+**Status:** every row below is `verified` — its citation was confirmed by the
+shepherd against a primary source. (The first-pass helper flags of "uncertain"
+have all been resolved.)
 
 The research notes in `research/` are the raw helper output (kimi-k3, no web
 access); this ledger is the verified distillation. The shepherd checks every
@@ -47,7 +47,7 @@ access); this ledger is the verified distillation. The shepherd checks every
 | C26 | Cheap, asymptotically scalable *passive* QRAM is unlikely with existing proposals; input-access assumptions behind many "quantum speedups" carry real fault-tolerant overhead. | interpretation | Jaques & Rattew, *QRAM: A Survey and Critique*, arXiv:2305.10310, 2023 | verified |
 | C27 | The simplex method has exponential worst-case running time for standard pivot rules — a classic case of a method efficient in practice yet exponential in the worst case. | theorem | Klee & Minty, *How good is the simplex algorithm?*, Inequalities III, 1972 | verified |
 
-All helper-flagged `UNVERIFIED` rows have been resolved against primary sources.
+All first-pass helper flags have been resolved against primary sources.
 Two caveats are recorded honestly: (a) a *full* classical-oracle separation of
 QMA and QCMA is only a 2025 **preprint** (C12), presented as such; and (b) the
 Fowler et al. 2012 surface-code paper is verified, but its oft-quoted ~10^9
