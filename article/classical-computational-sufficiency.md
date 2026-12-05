@@ -19,7 +19,7 @@ advantage and practical advantage.*
 >
 > What it actually bundles, stated separately:
 >
-> 1. **Conditional complexity result** (conjecture, promise form): *if* `PromiseP = PromiseBQP`, then classical and quantum verification coincide for classical witnesses — `NP = QCMA` — and quantum computation is classically simulable with polynomial overhead [C28].
+> 1. **Conditional complexity result** (conjecture, promise form): *if* `PromiseP = PromiseBQP`, then classical and quantum verification coincide for classical witnesses — `NP = QCMA` — and bounded-error decision computation on classical inputs is classically simulable with polynomial overhead [C28]. This does not imply efficient classical simulation of arbitrary quantum sampling or quantum-state preparation.
 > 2. **Practical sufficiency hypothesis** (engineering, independent of 1): for many workloads quantum computing is expected to help with, existing massively parallel classical hardware is already practically sufficient.
 >
 > Neither arrow is an implication. 2 can hold if 1 is false, and 1 does not imply 2.
