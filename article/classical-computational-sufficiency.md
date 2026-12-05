@@ -392,7 +392,9 @@ another such island, shown classically simulable by Valiant and by Terhal and
 DiVincenzo [C18]. So entanglement by itself is not the
 resource. Tensor networks exploit the complementary observation: when a
 computation's entanglement stays limited, the state has a small classical
-description and can be contracted efficiently. This is not only an asymptotic
+description and can be contracted efficiently — matrix product states in one
+dimension, and Verstraete and Cirac's projected entangled-pair states beyond it
+[C16]. This is not only an asymptotic
 curiosity — Oh, Liu, Alexeev, Fefferman, and Jiang used a classical
 tensor-network algorithm to simulate the actual high-loss Gaussian
 BosonSampling experiments, directly undercutting their quantum-advantage claims
