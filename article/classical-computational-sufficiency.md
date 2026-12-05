@@ -387,7 +387,9 @@ find the classical method that already exploits it. Stabilizer circuits — the
 heart of quantum error correction — generate massive entanglement, yet
 Gottesman and Knill showed they are classically simulable in polynomial time
 (Aaronson and Gottesman gave the practical tableau method); hardness enters
-only with non-Clifford gates [C9]. So entanglement by itself is not the
+only with non-Clifford gates [C9]. Matchgate — free-fermion — circuits are
+another such island, shown classically simulable by Valiant and by Terhal and
+DiVincenzo [C18]. So entanglement by itself is not the
 resource. Tensor networks exploit the complementary observation: when a
 computation's entanglement stays limited, the state has a small classical
 description and can be contracted efficiently. This is not only an asymptotic
