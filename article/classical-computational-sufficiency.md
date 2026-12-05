@@ -512,7 +512,9 @@ The celebrated photonic Gaussian BosonSampling experiments were claimed to sit
 beyond classical reach — and then Oh, Liu, Alexeev, Fefferman, and Jiang
 produced a classical tensor-network algorithm that simulates exactly those
 noisy, high-loss devices, undercutting the advantage claim on its own terms
-[C14]. This is the same pattern Tang's classical recommendation-system
+[C14]. Pan, Chen, and Zhang did the same to Google's 53-qubit Sycamore
+circuit, sampling it at comparable fidelity on GPU clusters [C23]. This is the
+same pattern Tang's classical recommendation-system
 algorithm established in algorithms proper (§6): the quantum proposal forces
 the classical mathematics to catch up [C6]. The steelman reply — that
 classical catch-up exploits noise and finite size, and a large clean device
