@@ -479,9 +479,10 @@ relative to which `BQP ⊄ PH` [C5]. Read that slowly: not just beyond `P`, not
 just beyond `NP`, but beyond the *entire polynomial hierarchy*, the standard
 classical roof. One quantum query solves the problem; no classical machine at
 any level of the hierarchy can. It is the most rigorous hint in existence that
-quantum polynomial time genuinely exceeds classical polynomial time, and it
-says the obstacle to proving that separation in the real world is our weak
-classical lower-bound techniques, not any known weakness of quantum machines.
+quantum polynomial time may genuinely exceed classical polynomial time. What it
+does not do is locate the obstacle: it is consistent with the separation being
+real and our lower-bound techniques being weak, and it is equally consistent
+with the separation failing in the unrelativized world.
 
 The witness classes tell a parallel story for `NP = QCMA`. Aaronson and
 Kuperberg separated `QMA` from `QCMA` relative to a quantum oracle; Natarajan
@@ -598,7 +599,10 @@ demonstrated at scale [C20]. The steelman observes: error-correction overhead
 is *polynomial* overhead. It
 multiplies a constant; it cannot change any complexity class; and the estimate
 dropped twenty-fold in six years purely from better software and architecture.
-If `P ≠ BQP`, then `n*` exists and engineering moats only delay it. Betting on
+Even `P ≠ BQP`, if proven, would not by itself place `n*` anywhere — a class
+separation says nothing about constants — but for the specific algorithms
+where a quantum cost model exists, as it does for Shor, a finite `n*` does
+exist, and engineering moats only delay it. Betting on
 GPU sufficiency from today's standings is betting against a two-sided trend.
 
 I accept the warning and keep the conclusion. The estimate is, precisely as
