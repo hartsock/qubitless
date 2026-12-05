@@ -10,11 +10,15 @@ regimes, not measured data, and every such figure says so in its title. Figures
 """
 from __future__ import annotations
 import pathlib
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from crossover import exponential_cost, polynomial_cost, sustained_crossover  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SVG = ROOT / "figures" / "svg"
@@ -42,7 +46,11 @@ plt.rcParams.update({
 })
 
 
-def save(fig, name: str) -> None:
+def save(fig, name: str, synthetic: bool = False) -> None:
+    if synthetic:
+        # Visible, per-figure label: this is an illustrative model, not data.
+        fig.text(0.99, 0.01, "ILLUSTRATIVE MODEL — synthetic parameters, not measured data",
+                 ha="right", va="bottom", fontsize=7.5, color="#777", style="italic")
     fig.savefig(SVG / f"{name}.svg", bbox_inches="tight")
     fig.savefig(PNG / f"{name}.png", bbox_inches="tight", dpi=200)
     plt.close(fig)
@@ -83,7 +91,7 @@ def fig1():
            "BQP": C["quantum"], "PSPACE": C["neutral"]}
     # proven containments (solid)
     proven = [("P", "BPP"), ("BPP", "BQP"), ("P", "NP"), ("NP", "MA"),
-              ("MA", "QCMA"), ("QCMA", "QMA"), ("BQP", "QMA"),
+              ("MA", "QCMA"), ("QCMA", "QMA"), ("BQP", "QCMA"), ("BQP", "QMA"),
               ("QMA", "PSPACE"), ("BQP", "PSPACE"), ("BPP", "MA")]
     for a, b in proven:
         _arrow(ax, pos[a], pos[b], color=C["neutral"], lw=1.5)
@@ -160,7 +168,7 @@ def fig3():
     ax.set_title("Figure 3 — Same complexity class, very different practical cost "
                  "(illustrative)", fontsize=11)
     ax.grid(True, which="both", alpha=0.18)
-    save(fig, "fig3_equal_class_unequal_cost")
+    save(fig, "fig3_equal_class_unequal_cost", synthetic=True)
 
 
 # ── Figure 4 — different classes, a finite classical-advantage region ─────────
@@ -170,11 +178,12 @@ def fig4():
     n = np.linspace(1, 55, 900)
     a, alpha = 0.05, 0.5           # classical exponential (illustrative)
     b, beta = 1.0, 3.0            # quantum polynomial (illustrative)
-    t_gpu = a * 2 ** (alpha * n)
-    t_qc = b * n ** beta
-    diff = t_gpu - t_qc
-    cross = np.where(np.sign(diff[:-1]) != np.sign(diff[1:]))[0]
-    nstar = n[cross[-1]] if len(cross) else n[-1]
+    t_gpu = exponential_cost(n, a, alpha)
+    t_qc = polynomial_cost(n, b, beta)
+    nstar = sustained_crossover(n, t_gpu, t_qc)
+    if nstar is None:
+        raise RuntimeError("fig4: model constants no longer produce a sustained "
+                           "crossover; fix the constants, do not fake n*")
     fig, ax = plt.subplots(figsize=(7.6, 5.0))
     ax.semilogy(n, t_gpu, color=C["classical"], lw=2.2,
                 label=r"$T_{GPU}=a\,2^{\alpha n}$ (classical, exponential)")
@@ -196,7 +205,7 @@ def fig4():
               loc="center right", fontsize=9)
     ax.set_title("Figure 4 — Even with an eventual quantum win, the classical "
                  "region below n* can be large (illustrative)", fontsize=11)
-    save(fig, "fig4_crossover")
+    save(fig, "fig4_crossover", synthetic=True)
 
 
 # ── Figure 5 — Grover vs classical unstructured search ───────────────────────
@@ -218,7 +227,7 @@ def fig5():
     ax.set_title("Figure 5 — Grover is a quadratic speedup, not "
                  "exponential→polynomial", fontsize=11)
     ax.grid(True, which="both", alpha=0.18)
-    save(fig, "fig5_grover")
+    save(fig, "fig5_grover", synthetic=True)
 
 
 # ── Figure 6 — computational-sufficiency phase diagram ───────────────────────
@@ -242,7 +251,7 @@ def fig6():
     cb.set_label(r"$\log_{10} R_C$   (blue: classical cheaper · red: quantum cheaper)")
     ax.set_title("Figure 6 — Sufficiency phase diagram: where classical already "
                  "wins (illustrative)", fontsize=11)
-    save(fig, "fig6_phase_diagram")
+    save(fig, "fig6_phase_diagram", synthetic=True)
 
 
 # ── Figure 7 — the alternative research pipeline ─────────────────────────────
