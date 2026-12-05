@@ -3,7 +3,7 @@
 Durable state for stopping and restarting work on this repo. Update this file
 whenever a work item changes state; delete it when the branch is merged.
 
-Last updated: 2026-12-05 by newt-agent (claude-fable-5-1).
+Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi.
 
 ## Where things are
 
@@ -41,8 +41,8 @@ README Status line no longer lists anything open on the writing side.
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | Run `tests/test_figures.py`, pin `requirements.txt` | operator |
-| 2 | Merge branch into local `main` | operator |
+| 1 | Run `tests/test_figures.py`, pin `requirements.txt` | **done** — 8/8 pass; `requirements.txt` pinned (numpy 2.5.5 / matplotlib 3.11.2 / pytest 9.2.0) |
+| 2 | Merge branch into local `main` | operator — PR [#1](https://github.com/hartsock/qubitless/pull/1) |
 | 3 | Delete this file once merged | operator |
 
 ## Conventions worth knowing

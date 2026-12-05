@@ -70,6 +70,7 @@ and recorded in `CLAIMS.md` (27 verified rows, each linked to a
 `REFERENCES.bib` key), which is authoritative. The article cites 25 of the 27
 rows; C15 and C27 are marked `verified, unused` in the ledger. §6 and §7 have
 had a flow pass after the last citation batch, and §1–§5 and §8–§9 an
-editorial read-through for voice. Nothing is open on the writing side; what
-remains is operator verification of `tests/test_figures.py` and a pinned
-`requirements.txt`.
+editorial read-through for voice. Nothing is open on the writing side. The
+tests run green: `pip install -r requirements.txt && python -m pytest tests/`
+is 8/8, and `requirements.txt` is pinned to the exact toolchain that produced
+the committed `figures/`.
