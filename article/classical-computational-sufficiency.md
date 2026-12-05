@@ -457,7 +457,9 @@ Where this leaves the dequantization record, read generously to the quantum
 side: some claimed advantages were artifacts of input assumptions and are gone;
 some regimes (stabilizer circuits, low-entanglement structure) were never hard
 for classical machines; and at least one crown jewel — factoring — has no
-classical match in sight. Even quantum singular value transformation, which
+classical match in sight, though "in sight" is the operative phrase: no
+super-polynomial classical lower bound for factoring exists, and none is
+close. Even quantum singular value transformation, which
 unifies much of quantum linear algebra, splits along the same seam: its
 low-rank, classical-input regime is largely dequantizable, its sparse-operator
 dynamics regime is not [C22]. What dequantization changes is the burden of proof.
