@@ -42,5 +42,10 @@ presented as illustrative models, nor the reverse.
 
 ## Status
 
-Early. The article is a section skeleton; the ledger is seeded with claims to
-verify. See `CLAIMS.md` for what is and is not yet checked.
+Initial draft. The article's framing is written — the provocative intuition,
+the three senses of "more powerful", and the three levels of equivalence with
+the cost ratio `R_C` and crossover `n*` (sections 1, 2, 4). Sections 3 and 5–9
+are still skeleton. `research/` holds three source notes drafted by a kimi-k3
+helper swarm (no web access); `CLAIMS.md` separates the citations the shepherd
+has verified against primary sources from the ones still pending or flagged
+`UNVERIFIED`. See `CLAIMS.md` for exactly what is and is not yet checked.
