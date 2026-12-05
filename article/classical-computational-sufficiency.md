@@ -203,10 +203,11 @@ ground states of physical systems, and no one expects those to come with
 succinct classical descriptions in general. Oracle evidence points the same
 way: Aaronson and Kuperberg proved there is a quantum oracle relative to which
 `QMA ≠ QCMA`, and Natarajan and Nirkhe later obtained a distributional
-classical-oracle separation [C12]. A full classical-oracle separation now
-appears in work by Bostanci, Haferkamp, Nirkhe, and Zhandry — but I want to be
-precise here: as of writing that result is a **2025 preprint**, not an
-established theorem, and I will spend it as suggestive evidence only [C12].
+classical-oracle separation [C12]. A full classical-oracle separation is now
+established: Bostanci, Haferkamp, Nirkhe, and Zhandry's result appeared at
+STOC 2026, and a second group has since given an independent, simpler proof
+via error-correcting codes — still a preprint as of writing, so I lean on the
+published result and treat the second as corroboration [C12].
 
 So the theoretical piece of my shorthand decomposes honestly: `P = BQP`
 (promise form) would flatten the quantum *mechanism* into the classical one,
@@ -500,10 +501,9 @@ with the separation failing in the unrelativized world.
 The witness classes tell a parallel story for `NP = QCMA`. Aaronson and
 Kuperberg separated `QMA` from `QCMA` relative to a quantum oracle; Natarajan
 and Nirkhe got a distributional separation relative to a classical oracle; and
-a full classical-oracle separation has appeared in a 2025 *preprint* by
-Bostanci, Haferkamp, Nirkhe, and Zhandry — which I am deliberately calling a
-preprint, because it has not yet survived the scrutiny that would make it a
-theorem [C12]. If these separations transfer, quantum proofs genuinely add
+Bostanci, Haferkamp, Nirkhe, and Zhandry closed the question with a full
+classical-oracle separation, published at STOC 2026 and since independently
+reproved by a simpler route [C12]. If these separations transfer, quantum proofs genuinely add
 power that classical witnesses lack.
 
 But here is the caveat I will not let go unstated, because violating it
