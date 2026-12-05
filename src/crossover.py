@@ -174,7 +174,8 @@ class AdvantageChange:
         between ``n_left`` and ``n_right``.
         ``"parity"`` — ``diff == 0`` on the sampled run
         ``left_index .. right_index`` inclusive, with opposite signs on either
-        side of the run. The crossover is *at* a sampled point.
+        side of the run. The crossover is at every sampled point of the run
+        (the model is exactly indifferent there).
     ``n_estimate``
         For ``"bracket"``: linear-in-``diff`` interpolation inside the open
         interval. For ``"parity"``: ``n_left`` (exact, no interpolation).
@@ -211,7 +212,8 @@ def parity_indices(n, classical, quantum) -> np.ndarray:
 
 
 def _sign_runs(s: np.ndarray):
-    """Yield ``(value, start, stop_inclusive)`` for maximal constant runs."""
+    """Yield ``(value, start, stop_inclusive)`` for maximal runs of equal sign
+    (−1, 0, +1) — not of equal cost."""
     start = 0
     for i in range(1, s.size + 1):
         if i == s.size or s[i] != s[start]:
