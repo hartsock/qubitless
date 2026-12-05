@@ -103,11 +103,116 @@ it were another.
 
 ## 3. P, BQP, NP, QCMA, and QMA
 
-<!-- PENDING: define the classes on two axes (mechanism: deterministic /
-     probabilistic / quantum; witness: none / classical / quantum). Known
-     containments. The three conjectures and why P=BQP (extended to promise
-     problems) implies NP=QCMA, but neither gives the engineering claim.
-     Figure 1: the complexity landscape. -->
+<!-- Figure 1 placeholder: the complexity landscape — the two-axis grid below
+     plus the known inclusions. -->
+
+The five names in this section's title look like alphabet soup, but they factor
+cleanly along two independent axes, and once separated they stop being mystical.
+The first axis is the **mechanism** doing the deciding: deterministic,
+probabilistic with a bounded error budget, or quantum with a bounded error
+budget. The second is the **witness**: what help the decider receives from a
+hypothetical all-knowing prover — nothing at all, a classical string it can read,
+or a quantum state it can only measure. Every class I need is a cell in that
+grid:
+
+| witness ↓ \ mechanism → | deterministic | probabilistic | quantum |
+|---|---|---|---|
+| none | `P` | `BPP` | `BQP` |
+| classical | `NP` | `MA` | `QCMA` |
+| quantum | — | — | `QMA` |
+
+`P` and `BPP` are the classical rows: deterministic polynomial time and its
+randomized, bounded-error cousin. `BQP` is the class Bernstein and Vazirani
+carved out for quantum machines in their foundational work on quantum complexity
+[C1, C2]: problems a quantum computer settles in polynomial time with error at
+most, say, a third. `NP` keeps the mechanism deterministic and adds a classical
+proof to check. `QCMA` keeps the proof classical but upgrades the *checker* to a
+quantum machine. `QMA` upgrades the proof itself: the prover hands over a
+quantum state. (The middle column's `MA` — randomized checking of a classical
+proof — tags along for the ride.) The two empty cells are not oversights:
+bounded error is baked into what "quantum" means, so there is no standard
+deterministic-mechanism class on the quantum-witness row, and a probabilistic
+machine with a quantum witness adds nothing `QMA` does not already have.
+
+What is actually known about this grid is less than one might hope and more
+than one might fear. The inclusions
+
+> `P ⊆ BPP ⊆ BQP ⊆ QCMA ⊆ QMA`  and  `P ⊆ NP ⊆ QCMA ⊆ QMA`
+
+are all provable — most of them close to definitional, since each class
+generalizes its neighbor by loosening one axis. Everything here remains tame at
+the top: Bernstein and Vazirani showed `BQP ⊆ PSPACE` [C2], and a classical
+machine can simulate any quantum computation outright, witness included, at
+exponential cost [C1] — nothing in the grid moves the Level-I boundary from
+§2. But here is the humbling part, and it is essential to the honesty of what
+follows: **not one of these inclusions is known to be strict.** We cannot even
+prove `P ≠ NP`; a fortiori we cannot prove that any of the quantum-looking
+classes buys anything at all. Every strictness statement in this section is a
+conjecture wearing a containment diagram as a costume.
+
+In particular, `BQP` and `NP` are **not known to be comparable**. Nobody has
+proved `BQP ⊆ NP`, and nobody has proved `NP ⊆ BQP`; no consequence of either
+direction is a theorem. The sharpest evidence about the comparison is
+oracle-relative and tilts against easy reconciliation: Raz and Tal constructed
+an oracle and a black-box promise problem solvable with a single quantum query
+yet beyond *any* machine in the polynomial hierarchy — so relative to that
+oracle, `BQP` escapes not just `NP` but everything above it [C5]. The working
+assumption in the field, I think it is fair to say, is that the two classes are
+incomparable — each containing things the other misses. I flag this now because
+later sections will need it: "quantum computers solve `NP`-problems" is a guess,
+not a result; "quantum computers can't help with `NP`-problems" is a guess, not
+a result.
+
+Now the first of the two equalities in my shorthand, and why it comes nearly
+free if the quantum mechanism can be collapsed. Suppose `P = BQP` in the form
+that actually matters — extended to promise problems [C2], i.e. `PromiseBQP ⊆
+PromiseP`: every promised question of the form "this classically-described
+quantum circuit accepts with probability at least two-thirds, or at most
+one-third; which?" is decidable in deterministic polynomial time. Take any
+`QCMA` problem and fix a candidate classical witness `w`. Once `w` is written
+on the tape, the quantum verifier is just a quantum circuit on classical data,
+and whether it accepts often enough is exactly one of those promised estimation
+questions. Under the hypothesis, some deterministic polynomial-time algorithm
+answers it. An `NP` machine guesses `w` and runs that algorithm — so `QCMA ⊆
+NP`, and since `NP ⊆ QCMA` for free, `NP = QCMA`. (The same trick derandomizes
+a randomized checker, giving `MA = NP`.) The bare language version of `P =
+BQP` is not obviously enough for this; the promise extension is doing real
+work, and the equality should always be read with it attached.
+
+The same argument fails — instructively — for `QMA`. The step that does all the
+work is "once the witness is written on the tape, it is classical data," and a
+quantum witness cannot be written on the tape: an `m`-qubit state needs on the
+order of `2^m` amplitudes to describe, and no hypothesis about the *cost of
+computing on classical inputs* provides a short classical name for generic
+quantum data. If the witness had an efficient classical description, the
+problem would already have been in `QCMA`. So `P = BQP`, even in promise form,
+collapses the **mechanism axis** — every way of *checking* reduces to
+deterministic checking — while leaving the **witness axis** untouched. And the
+witness axis appears genuinely steeper. The local Hamiltonian problem — is the
+ground-state energy of this many-body Hamiltonian below threshold, or above? —
+is `QMA`-complete, down to two-local interactions, by a line of results running
+from Kitaev through Kempe, Kitaev, and Regev [C10]; its witnesses are
+ground states of physical systems, and no one expects those to come with
+succinct classical descriptions in general. Oracle evidence points the same
+way: Aaronson and Kuperberg proved there is a quantum oracle relative to which
+`QMA ≠ QCMA`, and Natarajan and Nirkhe later obtained a distributional
+classical-oracle separation [C12]. A full classical-oracle separation now
+appears in work by Bostanci, Haferkamp, Nirkhe, and Zhandry — but I want to be
+precise here: as of writing that result is a **2025 preprint**, not an
+established theorem, and I will spend it as suggestive evidence only [C12].
+
+So the theoretical piece of my shorthand decomposes honestly: `P = BQP`
+(promise form) would flatten the quantum *mechanism* into the classical one,
+and would drag `QCMA` down to `NP` as a corollary; `QMA` — quantum *objects*
+as proofs — is where the hypothesis falls silent, and the silence is backed by
+oracle separations and by the `QMA`-completeness of physically natural
+problems. Whether the premise holds at all is open [C2]; I am not assuming it.
+But the decomposition itself is useful regardless, because it locates exactly
+where "quantum-ness" could survive a world in which quantum *machines* add no
+polynomial-time power: not in the mechanics of computation, but in statements
+about quantum states themselves. That is a Level-II observation. What it means
+for cost — the Level-III question of §4 — is a separate matter, and the rest of
+the essay is about keeping it separate.
 
 ## 4. Three levels of computational equivalence
 
@@ -159,33 +264,345 @@ impersonating an argument.
 
 ## 5. Why asymptotic advantage is not practical advantage
 
-<!-- PENDING: same complexity class, wildly different cost (Fig 3); different
-     classes but a large finite classical-advantage region (Fig 4); Grover
-     is quadratic, not exponential-to-polynomial (Fig 5); the sufficiency
-     phase diagram (Fig 6). -->
+Suppose I grant the quantum side its asymptotic win — for some problem family,
+`C_QC` really does grow slower than `C_GPU` as `n` increases. The Level III
+question is still not answered, because asymptopia arrives at a particular
+point, `n*`, and everything depends on where that point is. I find it useful to
+split this into the two cases that the term "quantum advantage" quietly merges.
+
+**Same class, different constants.** Take two polynomial algorithms for the same
+problem: a classical one costing `a · n^α` and a quantum one costing `b · n^β`
+with `β < α`. Complexity theory calls these equivalent; the cost ratio
+`R_C(n) = (a/b) · n^(α−β)` does not. Classical stays cheaper until
+`n* = (b/a)^(1/(α−β))`, and `b` is where quantum reality lives — error-correction
+overhead per logical operation, magic-state factories, the cost of getting
+classical data in and out. As a purely synthetic sketch (Figure 3): if the
+classical cost is `n^2` microseconds and the quantum cost is `10^6 · n`
+microseconds, then `R_C = n / 10^6`, the quantum machine wins every instance past
+`n = 10^6`, and it loses every instance below. Whether that win matters is a
+question about which side of `n*` anybody's workloads actually live on.
+
+**Different classes, large finite region.** Even a genuine asymptotic separation
+— polynomial against exponential — has the same shape. A classical cost of
+`10^8 · 2^(n/100)` against a quantum cost of `n^2`-with-large-constants (say
+`10^8 · n^2`) puts the crossover at problem sizes in the several thousands, with
+the entire smaller `n` range a region of classical advantage (Figure 4,
+synthetic.) The separation is real at Level II the whole time; it is simply not
+yet reachable money. An asymptotic quantum advantage and a large finite region
+of classical advantage are not in tension. They are the same curve, read at two
+scales.
+
+**Grover is the honest calibration case.** Grover's algorithm searches an
+unstructured space of `N` items in `Θ(2^{n/2})` queries, quadratically fewer
+than the classical `N` — and Bennett, Bernstein, Brassard, and Vazirani showed
+this is optimal in the black-box model [C4]. Quadratic is a real advantage, and
+it is also the whole advantage: Grover does not turn an exponential into a
+polynomial, and it does not put `NP`-hard search into `P`. Fold in per-step
+costs and the Level III picture sharpens (Figure 5): if one error-corrected
+quantum query costs, hypothetically, `10^5` classical steps, then classical
+brute force wins until `N ≈ 10^10` — the size of a large database. I do not know
+the true overhead factor; I know that until someone measures it, "Grover gives a
+speedup" is a Level II sentence that says nothing about whether anyone should
+wait for the hardware.
+
+Putting these together suggests a picture I want to hold onto — call it a
+*sufficiency phase diagram* (Figure 6, synthetic): one axis is problem size
+`n`, the other is the structural "quantumness" of an instance family — how much
+entanglement it builds, how many non-Clifford resources it consumes, how
+low-rank its data is. The curve `R_C = 1` partitions the plane into a region
+where today's classical hardware suffices and a region where quantum wins. A
+workload is a trajectory through this plane, and the engineering question is
+whether it crosses the frontier at a reachable, affordable point. The diagram
+is not a result. But it names what would need to be measured, and its vertical
+axis is exactly what the next section is about.
 
 ## 6. Dequantization: discovering the missing mathematics
 
-<!-- PENDING: survey tensor networks, randomized linear algebra, low-rank,
-     quantum-inspired sampling, stabilizer sim, etc. For each: what structure,
-     can it be exploited classically, input-access caveats. Cite concrete
-     cases where a claimed advantage was reduced (e.g. Tang recommendation
-     systems) AND cases where no classical match is known (factoring). -->
+The strongest evidence I know for classical sufficiency did not come from
+complexity theory. It came from classical mathematics catching up — repeatedly,
+and in a pattern I find hard to read as anything but structural.
+
+**The recommendation-systems story.** A quantum algorithm for recommendation
+systems sampled good recommendations from a low-rank preference matrix in time
+polylogarithmic in the matrix dimensions — an apparent exponential advantage,
+and a flagship for quantum machine learning. Then Tang found a classical
+algorithm with only polynomial slowdown, removing that leading candidate
+speedup, and Chia, Gilyén, Li, Lin, Tang, and Wang generalized the approach
+into what is now called the sample-and-query dequantization framework [C6].
+What matters for my argument is not the incident but the mechanism [C6a]: the
+quantum speedup rested on an *input-access assumption* — the classical data was
+assumed already available as a prepared quantum state, the kind QRAM would
+provide. Tang's classical algorithm gets the matching classical access: cheap
+entry queries, and samples of rows and columns with probability proportional to
+their squared norms — which is precisely the sampling that quantum measurement
+appears to provide for free. Match the input models and the exponential gap
+vanishes. Tang's analysis of quantum principal component analysis later drew
+the general lesson: the apparent exponential advantage was an artifact of the
+state-preparation assumption, not of the linear algebra. None of this proves
+the quantum algorithms useless — it relocates where their advantage would have
+to come from, and the polynomial factors in the classical replacements are not
+always friendly. But "the exponential speedup was in the data-loading
+assumption" is a sentence the field now has to reckon with.
+
+**The pattern is structural, and it repeats.** Each dequantization episode has
+the same anatomy: name the structure the quantum algorithm actually exploits;
+find the classical method that already exploits it. Stabilizer circuits — the
+heart of quantum error correction — generate massive entanglement, yet
+Gottesman and Knill showed they are classically simulable in polynomial time
+(Aaronson and Gottesman gave the practical tableau method); hardness enters
+only with non-Clifford gates [C9]. So entanglement by itself is not the
+resource. Tensor networks exploit the complementary observation: when a
+computation's entanglement stays limited, the state has a small classical
+description and can be contracted efficiently. This is not only an asymptotic
+curiosity — Oh, Liu, Alexeev, Fefferman, and Jiang used a classical
+tensor-network algorithm to simulate the actual high-loss Gaussian
+BosonSampling experiments, directly undercutting their quantum-advantage claims
+[C14]. And the sampling machinery behind quantum-inspired classical algorithms
+— importance sampling by squared norm, sketching, low-rank approximation —
+lived in the classical numerical-linear-algebra literature long before quantum
+machine learning arrived. The quantum field, often unknowingly, had built on
+structures classical mathematics already owned.
+
+There is a precedent for this shape of surprise that I think about a lot:
+primality. A deterministic polynomial-time classical test was widely not
+expected, until Agrawal, Kayal, and Saxena produced one; a believed-hard
+number-theoretic problem fell to classical mathematics without any new hardware
+[C13]. The absence of a classical algorithm is evidence about our current
+mathematics, not about nature.
+
+**The honest other side.** Factoring stands untouched by everything above.
+Shor's algorithm factors in quantum polynomial time, and no classical
+polynomial-time algorithm is known — and since factoring is not expected to be
+`NP`-complete, none of the usual `NP`-hardness intuitions protect either side of
+the question [C7]. No sample-and-query move applies: Shor's speedup comes from
+extracting a period by coherent interference across an exponentially large
+superposition, not from low-rank structure in a classical input matrix that is
+being loaded. If `P ≠ BQP`, factoring is a leading witness for the separation,
+and I should be honest that my Level III thesis gets no help from
+dequantization here — only from the cost-ratio analysis of §5, where the
+fault-tolerant resource estimates for running Shor at cryptographically
+relevant sizes (Gidney and Ekerå's, since revised downward by Gidney [C8]) are
+Level III numbers, not Level II verdicts.
+
+Where this leaves the dequantization record, read generously to the quantum
+side: some claimed advantages were artifacts of input assumptions and are gone;
+some regimes (stabilizer circuits, low-entanglement structure) were never hard
+for classical machines; and at least one crown jewel — factoring — has no
+classical match in sight. What dequantization changes is the burden of proof.
+Every announced quantum speedup now carries a latent structural hypothesis, and
+the last decade suggests that asking "what structure is this speedup actually
+using, and can classical mathematics use it too?" is not skepticism but method.
+Perhaps, in more cases than we yet know, the missing ingredient in the quantum
+advantage is not quantum hardware but classical mathematics we have not
+bothered to find.
 
 ## 7. The strongest arguments against classical sufficiency
 
-<!-- PENDING: steelman. Oracle separations, Raz-Tal, Shor, sampling, QMA /
-     Local Hamiltonian, polynomial-but-prohibitive overhead, GPU limits,
-     fault-tolerant resource estimates. For each objection name which
-     proposition it attacks. Guard against the listed confusions. -->
+I have spent most of this essay building a case. Now I owe the reader the case
+*against* it, stated as strongly as I can honestly state it. Nothing that
+follows touches Level I — computability equivalence is settled, and nobody
+serious disputes it. The serious objections divide between Level II
+(`P = BQP` and its cousin `NP = QCMA`) and Level III (the practical
+sufficiency of classical hardware), and I want to keep each objection welded to
+the one proposition it actually attacks, because that is where the confusion
+in this debate lives.
+
+### Oracle worlds where quantum beats everything
+
+*Attacks P2 — tractability.*
+
+Raz and Tal proved there is an oracle — a hypothetical black-box universe —
+relative to which `BQP ⊄ PH` [C5]. Read that slowly: not just beyond `P`, not
+just beyond `NP`, but beyond the *entire polynomial hierarchy*, the standard
+classical roof. One quantum query solves the problem; no classical machine at
+any level of the hierarchy can. It is the most rigorous hint in existence that
+quantum polynomial time genuinely exceeds classical polynomial time, and it
+says the obstacle to proving that separation in the real world is our weak
+classical lower-bound techniques, not any known weakness of quantum machines.
+
+The witness classes tell a parallel story for `NP = QCMA`. Aaronson and
+Kuperberg separated `QMA` from `QCMA` relative to a quantum oracle; Natarajan
+and Nirkhe got a distributional separation relative to a classical oracle; and
+a full classical-oracle separation has appeared in a 2025 *preprint* by
+Bostanci, Haferkamp, Nirkhe, and Zhandry — which I am deliberately calling a
+preprint, because it has not yet survived the scrutiny that would make it a
+theorem [C12]. If these separations transfer, quantum proofs genuinely add
+power that classical witnesses lack.
+
+But here is the caveat I will not let go unstated, because violating it
+invalidates half the popular writing on this subject: **an oracle result is
+not evidence about the unrelativized world.** Oracle worlds exist on both
+sides of these questions, and any proof technique that survives being handed an
+oracle can never settle `P` vs `NP` — or `P` vs `BQP`. Raz and Tal's theorem is
+a map of where the real proof must dig, not the proof itself. I take it as the
+strongest honest signal that Level II may resolve against classical
+sufficiency, and as nothing more.
+
+### The factoring gap
+
+*Attacks P2; currently cuts against itself at P3.*
+
+Shor's algorithm factors integers in quantum polynomial time, and after three
+decades of very motivated effort, no classical polynomial-time factoring
+algorithm is known [C7]. Factoring is not even expected to be NP-complete, so
+the hardness intuition rests on pure algorithmic failure — the world's
+cryptographers bet billions that this gap is real. When someone says "quantum
+computers are faster," this is usually the entire exhibit.
+
+I have to state the two honest hedges, though. First, "no classical algorithm
+is known" is not a lower bound; it is a sociological fact about the last
+thirty years. Second, this exact bet has lost before: primality testing was
+widely believed to require randomness until Agrawal, Kayal, and Saxena proved
+PRIMES is in `P` [C13] — a deterministic, unconditional classical algorithm
+for a problem everyone had filed under "probably hard." Factoring is one
+brilliant paper away from joining it, and nobody can assign that event a
+probability. Meanwhile, at Level III the objection inverts completely: the
+classical factoring record stands light-years beyond anything any quantum
+device has computed. Shor wins the asymptote and loses every reachable `n`.
+Both facts are true, and the second is the one an engineer can act on today.
+
+### Sampling tasks and the collapse theorems
+
+*Attacks P2 conditionally; attacked right back at P3 empirically.*
+
+Aaronson and Arkhipov proved that if a classical algorithm could sample exactly
+from the output distribution of a passive linear-optical device — BosonSampling —
+in polynomial time, the polynomial hierarchy would collapse to its third level
+[C11]. Since essentially nobody believes the hierarchy collapses, this reads
+like an existence proof of classically infeasible tasks that modest quantum
+hardware already performs. The honest qualifiers: the theorem is conditional,
+and its experimentally relevant approximate versions need still more unproved
+conjectures. It is a strong Level II objection, but its load rests on beliefs,
+not theorems.
+
+At Level III, though, this objection has been losing the actual encounters.
+The celebrated photonic Gaussian BosonSampling experiments were claimed to sit
+beyond classical reach — and then Oh, Liu, Alexeev, Fefferman, and Jiang
+produced a classical tensor-network algorithm that simulates exactly those
+noisy, high-loss devices, undercutting the advantage claim on its own terms
+[C14]. This is the same pattern Tang's classical recommendation-system
+algorithm established in algorithms proper (§6): the quantum proposal forces
+the classical mathematics to catch up [C6]. The steelman reply — that
+classical catch-up exploits noise and finite size, and a large clean device
+recovers the advantage — may well be true. But it is a claim about devices
+that do not yet exist, argued against classical algorithms that demonstrably
+do.
+
+### Nature's own problems
+
+*Attacks the P2 cousin (`NP = QCMA` territory) and P3's motivation.*
+
+The workloads that motivated quantum computing in the first place — ground
+states and dynamics of quantum matter — are not innocent here. The Local
+Hamiltonian problem is QMA-complete: Kitaev proved it for 5-local terms,
+Kempe and Regev pushed it to 3-local, and Kempe, Kitaev, and Regev settled it
+for 2-local Hamiltonians [C10]. So the generic physics problem is provably at
+least as hard as everything `QMA` — believed strictly harder than anything a
+classical verifier can check. If "GPUs suffice" means *suffice for chemistry
+and materials*, this objection demands to know how.
+
+Two limits keep it honest. First, QMA-completeness constrains quantum
+computers exactly as hard as it constrains classical ones — nobody expects an
+efficient algorithm on either side, so this cannot be an argument *for*
+waiting for quantum hardware. Second, completeness is worst-case. The instances
+chemists actually meet are not adversarial constructions, and the
+dequantization catalog of §6 exists precisely because real structure keeps
+turning out to be classically exploitable. This objection marks the terrain
+where the sufficiency hypothesis should expect its hardest fights — not where
+it has lost.
+
+### The engineering moat, wielded backward
+
+*Attacks P3 — by pointing out that the moat is all it has.*
+
+Here is the objection from the other flank, aimed at my thesis instead of
+supporting it. The best fault-tolerant estimate for factoring a 2048-bit RSA
+key is roughly twenty million noisy physical qubits running for hours, given a
+surface code at 0.1% gate error — an estimate Gidney and Ekerå produced with
+care, and Gidney then revised below one million qubits in 2025 [C8]. The
+steelman observes: error-correction overhead is *polynomial* overhead. It
+multiplies a constant; it cannot change any complexity class; and the estimate
+dropped twenty-fold in six years purely from better software and architecture.
+If `P ≠ BQP`, then `n*` exists and engineering moats only delay it. Betting on
+GPU sufficiency from today's standings is betting against a two-sided trend.
+
+I accept the warning and keep the conclusion. The estimate is, precisely as
+Gidney and Ekerå present it, a Level III resource gap, not a Level II
+statement [C8]. It tells us crossover for factoring sits past every machine
+anyone can currently build — which is exactly what practical sufficiency
+claims. But the objection is right about the thing that matters: Level III
+answers are time-dependent. `R_C` is a moving target, both denominators and
+numerators improve every year, and an essay like this one must be falsifiable
+each time the hardware generation changes. Which is why the right response to
+the strongest objections is not rhetoric — it is a program.
 
 ## 8. Turning the conjecture into an experimental research program
 
-<!-- PENDING: the 10-step per-workload methodology from the brief; Figure 7,
-     the alternative pipeline vs the hardware-first pipeline. -->
+Here is where I stop arguing and start proposing. Practical sufficiency is a
+per-workload empirical claim, so it deserves a per-workload empirical
+procedure — something an engineer can execute this quarter, on real hardware,
+with results that mean the same thing to a skeptic. For each problem family
+where quantum advantage is anticipated, the loop is:
+
+1. **Name the strongest known quantum algorithm** for the workload, with its
+   input assumptions written down, not implied.
+2. **Name the strongest known classical algorithm**, the same way.
+3. **Equalize the input/output models.** This is the Tang lesson [C6]: an
+   exponential gap can be an artifact of granting the quantum side a state
+   preparation the classical side was denied. Same data, same access, same
+   output — or the comparison is rigged.
+4. **Find the structure.** Low rank, locality, sparsity, bounded entanglement,
+   stabilizer content — whatever the workload actually has, not what its
+   worst case permits.
+5. **Attempt a classical reformulation** exploiting that structure: tensor
+   networks, randomized linear algebra, quantum-inspired sampling — the §6
+   toolbox.
+6. **Build the GPU prototype.** Real arrays, real memory traffic, no
+   asymptotic hand-waving.
+7. **Measure the cost vector** — time `T`, energy `E`, dollars `D`, memory and
+   hardware `M` — keeping the components separate, exactly as §4 insists,
+   because the scalar hiding place is where bad conclusions breed.
+8. **Compare against honest quantum resource estimates** for the same target
+   error `ε` — fault-tolerant, error-corrected, in the style of the C8
+   estimates, not NISQ marketing.
+9. **Compute `R_C(n, ε)` and locate the crossover `n*`** — or show none exists
+   at reachable sizes. A curve crossing at an instance size nobody will ever
+   run is a Level II fact wearing a Level III costume.
+10. **State what would falsify sufficiency for this workload**, in advance: a
+    measured `R_C > 1` at a reachable `n` with no classical structural rescue
+    in sight. If the loop cannot name its own falsifier, it is not research;
+    it is advocacy.
+
+Figure 7 draws this as a pipeline next to the familiar hardware-first one.
+The hardware-first pipeline waits for a machine, then discovers which problems
+fit it. The alternative pipeline models the mechanisms in both directions at
+once — quantum algorithm and classical counterattack — and lets the crossover
+sizes fall out as measurements. I find the second pipeline clarifying even
+where it embarrasses my own hypothesis, because it converts a philosophical
+argument into a set of numbers that can be wrong in public.
 
 ## 9. What we can investigate today
 
-<!-- PENDING: close on the guiding principle — we need not prove quantum
-     computers unnecessary to investigate whether waiting for them is. Model
-     the mechanisms first; let the outcomes emerge. -->
+I want to end where I began, with the line I could not shake — that quantum
+computation may be an alternative *realization* of certain capabilities rather
+than a superior *class* of computation, and that the missing ingredient might
+turn out to be classical mathematics rather than quantum hardware. Three
+sections of steelman have not shaken it either, though they have taught me
+exactly which of my convictions are theorems, which are conjectures, and which
+are engineering hunches with a date stamp.
+
+So the guiding principle is modest: **we do not need to prove quantum
+computers unnecessary in order to investigate whether waiting for them is.**
+Level II may well resolve against me. `P ≠ BQP` would not rescue the argument
+for waiting if the crossover sizes stay beyond the reachable world — and the
+way to find that out is to measure, not to posture. Model the mechanisms
+first; let the outcomes emerge.
+
+If the program of §8 keeps finding classical matches — if the dequantization
+pattern of §6 keeps repeating — then the waiting was the unnecessary part, and
+we will know it with evidence. If instead it keeps finding honest crossovers
+at reachable sizes, then the hypothesis dies where hypotheses should die, in
+measurement, and we will at least know *where* the quantum investment is
+genuinely needed. Either outcome is a success for the same reason: the
+question stops being a slogan either way. I would rather map the boundary of
+classical sufficiency than argue about where it might be.
