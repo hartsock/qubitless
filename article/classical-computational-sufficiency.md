@@ -546,8 +546,11 @@ in polynomial time, the polynomial hierarchy would collapse to its third level
 like an existence proof of classically infeasible tasks that modest quantum
 hardware already performs. The honest qualifiers: the theorem is conditional,
 and its experimentally relevant approximate versions need still more unproved
-conjectures. It is a strong Level II objection, but its load rests on beliefs,
-not theorems.
+conjectures. And it is a statement about *sampling*, not *deciding*: hardness
+of reproducing an output distribution says nothing about `P` vs `BQP`, which
+are decision classes, and a sampling task has no obvious use beyond
+demonstrating itself. It is a strong Level II objection, but its load rests
+on beliefs, not theorems.
 
 At Level III, though, this objection has been losing the actual encounters.
 The celebrated photonic Gaussian BosonSampling experiments were claimed to sit
