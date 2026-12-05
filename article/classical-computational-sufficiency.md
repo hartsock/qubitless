@@ -179,22 +179,36 @@ and whether it accepts often enough is exactly one of those promised estimation
 questions. Under the hypothesis, some deterministic polynomial-time algorithm
 answers it. An `NP` machine guesses `w` and runs that algorithm — so `QCMA ⊆
 NP`, and since `NP ⊆ QCMA` for free, `NP = QCMA` [C28]. (The same trick derandomizes
-a randomized checker, giving `MA = NP`.) The bare language version of `P =
-BQP` is not obviously enough for this; the promise extension is doing real
-work, and the equality should always be read with it attached.
+a randomized checker, giving `MA = NP`.) Stated at the level it is actually
+proved, the result is about promise classes: `PromiseP = PromiseBQP` implies
+`PromiseNP = QCMA`, where `QCMA` is itself a promise class — its verifier's
+acceptance probability is only promised to be bounded away from one-half on
+yes- and no-instances. Restricting both sides to total languages, those whose
+promise covers every input, gives the familiar `NP = QCMA` written above. The
+bare language version of `P = BQP` is not enough for either form; the promise
+extension is doing real work, and the equality should always be read with it
+attached.
 
-The same argument fails — instructively — for `QMA`. The step that does all the
-work is "once the witness is written on the tape, it is classical data," and a
-quantum witness cannot be written on the tape: an `m`-qubit state needs on the
-order of `2^m` amplitudes to describe, and no hypothesis about the *cost of
-computing on classical inputs* provides a short classical name for generic
-quantum data. (The bar for `QCMA` is specific: not merely that the witness
-*has* a short classical description, but that a polynomial-time quantum
-verifier can be handed that description and *check* with it. A succinct name
-for a state is not the same as a usable certificate.) So `P = BQP`, even in
-promise form,
-collapses the **mechanism axis** — every way of *checking* reduces to
-deterministic checking — while leaving the **witness axis** untouched. And the
+The same argument fails — instructively — for `QMA`. What the hypothesis
+delivers is deterministic simulation of a quantum verifier running on a
+*classical input and a classical witness*; it says nothing about simulating a
+verifier that is handed an arbitrary, unknown quantum state. The step that does
+all the work is "once the witness is written on the tape, it is classical
+data," and a generic quantum witness cannot be written on the tape: an
+`m`-qubit state needs on the order of `2^m` amplitudes to describe, and no
+hypothesis about the *cost of computing on classical inputs* provides a short
+classical name for generic quantum data. Some quantum states *do* have
+compact, usable classical descriptions — stabilizer states, low-bond-dimension
+matrix-product states, the output of a short known circuit — and a `QMA`
+problem whose witnesses always fall in such a family drops into `QCMA`. The
+obstacle is the arbitrary witness, not every witness. (The bar for `QCMA` is
+specific: not merely that the witness *has* a short classical description, but
+that a polynomial-time quantum verifier can be handed that description and
+*check* with it. A succinct name for a state is not the same as a usable
+certificate.) So `P = BQP`, even in promise form, collapses the **mechanism
+axis for classical witnesses** — every way of *checking classical data*
+reduces to deterministic checking — while leaving the **witness axis**
+untouched: the quantum-witness row of the table is not reached. And the
 witness axis appears genuinely steeper. The local Hamiltonian problem — is the
 ground-state energy of this many-body Hamiltonian below threshold, or above? —
 is `QMA`-complete, down to two-local interactions, by a line of results running
@@ -210,8 +224,9 @@ via error-correcting codes — still a preprint as of writing, so I lean on the
 published result and treat the second as corroboration [C12].
 
 So the theoretical piece of my shorthand decomposes honestly: `P = BQP`
-(promise form) would flatten the quantum *mechanism* into the classical one,
-and would drag `QCMA` down to `NP` as a corollary; `QMA` — quantum *objects*
+(promise form) would flatten the quantum *mechanism* into the classical one
+wherever the witness is classical, and would drag `QCMA` down to `NP` as a
+corollary; `QMA` — quantum *objects*
 as proofs — is where the hypothesis falls silent, and the silence is backed by
 oracle separations and by the `QMA`-completeness of physically natural
 problems. Whether the premise holds at all is open [C2]; I am not assuming it.
