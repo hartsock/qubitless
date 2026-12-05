@@ -204,5 +204,11 @@ def test_asymptotic_advantage_is_from_model_form_only():
     lambda: advantage_changes([1.0, 2.0], [1.0, 2.0], [1.0]),  # shape mismatch
 ])
 def test_invalid_inputs_raise(bad):
+    print("\nDBG bad body:", bad.__doc__ if hasattr(bad,"__doc__") else "", flush=True)
+    import sys; sys.path.insert(0,"src"); from crossover import polynomial_cost, exponential_cost, cost_ratio, advantage_changes, ModelError
+    try:
+        r=bad(); print("DBG RESULT (no raise):", r, flush=True)
+    except ModelError as e:
+        print("DBG ModelError:", e, flush=True)
     with pytest.raises(ModelError):
         bad()
