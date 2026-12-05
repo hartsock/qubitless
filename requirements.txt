@@ -1,8 +1,24 @@
-# Dependencies for regenerating the figures and running tests.
-# Lower bounds only: these are the oldest versions the generator is known to
-# work with (numpy 2 / matplotlib 3.9 API). Re-pin to exact versions with
-# `pip freeze > requirements.txt` whenever the committed figures are regenerated,
-# so the SVG/PNG in figures/ stay traceable to the toolchain that produced them.
-numpy>=2.0
-matplotlib>=3.9
-pytest>=8.0
+# Pinned dependency tree for regenerating the figures and running the tests.
+#
+# This file is exact-pinned (not lower-bounded) so the figures/ in the repo stay
+# traceable to the toolchain that produced them. Regenerate with:
+#
+#     pip install -r requirements.txt && python -m pytest tests/
+#     pip freeze > requirements.txt
+#
+# Commit regenerated figures/ in the same commit as the new pin.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+iniconfig==2.3.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+tzdata==2026.6
