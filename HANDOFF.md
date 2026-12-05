@@ -3,21 +3,58 @@
 Durable state for stopping and restarting work on this repo. Update this file
 whenever a work item changes state; delete it when the branch is merged.
 
-Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi; figures + huang author list confirmed by agent (2026-12-05); round-two remediation by newt-agent (2026-12-05).
+Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi; figures + huang author list confirmed by agent (2026-12-05); round-two remediation by newt-agent (2026-12-05); R3-04 final acceptance by Claude Opus 5.5 (2026-12-05).
 
 ## Status at a glance
 
-**Round two of the external review (`REVIEW.md`, committed `9e5318b`) is
-remediated on this branch**, one commit per finding. What remains is
-operator-only acceptance: the figures must be regenerated (the generator
-changed again in `24686e7`), the numpy-dependent tests run, and remote CI
-confirmed. Do **not** declare R2-01 resolved from this note alone.
+**Final acceptance reached.** The round-three review (`REVIEW.md`, committed
+`a27e2b5`) accepted R3-01..R3-03 at `ee175a7` ("APPROVE SOURCE, CONDITIONAL
+MERGE"); R3-04, the operator acceptance step, is done. Figures regenerated,
+reproducibility verified across processes and CI runners, full suite 60/60
+with `QUBITLESS_REQUIRE_DEPS=1`, both CI jobs green on push and
+pull_request at `1cbef93`. **Recommendation: MERGE PR #1.**
+
+### Round-three resolution matrix
+
+| Finding | Status | Commit | Evidence |
+|---|---|---|---|
+| R3-01 Deterministic SVG | Accepted | `7940a04` | `svg.hashsalt = "qubitless-v1"`. Canonical rendering environment documented in README (`c30297a`, `1cbef93`): the CI `full` job, which uploads the `canonical-figures` artifact (`0e9ca8d`). |
+| R3-02 SVG in article | Accepted | `5e81f5b` | Article embeds the content-validated SVGs; PNGs are convenience exports. |
+| R3-03 Banner bound | Accepted | `ee175a7` | — |
+| R3-04 Final acceptance | **Done** | `da19591`..`1cbef93` | See below. |
+
+R3-04 evidence and what it took:
+
+1. **Regenerated** all 14 artifacts with the hashsalt config (`9e71818`), then
+   replaced them with canonical CI renders (`635db29`, fig6 again in `89c66e2`).
+2. **Suite:** `QUBITLESS_REQUIRE_DEPS=1 python -m pytest` = **60 passed** in CI
+   (runs 47567642417 push, 47567646163 pull_request). Required one test-only fix
+   (`da19591`): the R2-02 "poly underflow" case `polynomial_cost([1,2], 1e-320, 400)`
+   could never underflow (n >= 1 keeps the product >= coeff, a nonzero
+   subnormal) and had never run; now uses n < 1. Stray `DBG` prints from
+   `e1aac4c` removed.
+3. **Reproducibility:** two independent processes with different
+   `PYTHONHASHSEED` gave identical normalized SVGs and byte-identical PNGs.
+   Across CI runners fig6 initially differed: numpy's SIMD-dispatched `log10`
+   (in the data and in the log-axis transform) flipped 31 signs exactly on the
+   R_C = 1 contour, changing contour vertices. Fixed in the generator
+   (`716563d`, `f33d67a`): fig6 is drawn in exponent space on linear axes
+   labelled as decades, with no transcendentals; ticks unchanged, and the R_C = 1
+   label now sits inline instead of floating in a gap. Runs 47567533450 and
+   47567537919 (different runners) then produced byte-identical SVG and PNG
+   for all seven figures. A macOS/arm64 render matches CI for figures 1–5 and 7;
+   for fig6 only the two embedded rasters (and their content-derived IDs)
+   differ, so the fig6 content test is authoritative in CI only (README).
+4. **CI:** had never passed before this round. `actions/checkout@v4` cannot fetch
+   from this SHA-256 repository ("couldn't find remote ref"); replaced with a
+   sha256 `git init` + fetch of `github.ref`, asserting HEAD == `github.sha`
+   (`657a14a`).
 
 ### Round-two resolution matrix
 
 | Finding | Status | Commit | Evidence |
 |---|---|---|---|
-| R2-01 Regenerate & validate artifacts | **BLOCKED — operator** | `dc33b52` (prior regen), now stale again | `src/figures.py` fig4 changed in `24686e7`; `tests/test_figures.py` (`4c55292`) will **fail** on the committed SVGs until `python src/figures.py` is rerun and the 14 files committed. Then `QUBITLESS_REQUIRE_DEPS=1 python -m pytest` and both CI jobs; record the test count here. |
+| R2-01 Regenerate & validate artifacts | Resolved (R3-04) | `635db29`, `89c66e2` | `src/figures.py` fig4 changed in `24686e7`; `tests/test_figures.py` (`4c55292`) will **fail** on the committed SVGs until `python src/figures.py` is rerun and the 14 files committed. Then `QUBITLESS_REQUIRE_DEPS=1 python -m pytest` and both CI jobs; record the test count here. **Done in R3-04: 60 passed, both jobs green.** |
 | R2-02 Crossover semantics | Resolved | `24686e7` | `src/crossover.py` separates parity (`parity_indices`), bracketed change + interpolated estimate (`advantage_changes` → `AdvantageChange`), first observed advantage, sustained advantage *within the sampled domain* (`sustained_quantum_advantage`), and asymptotic advantage from model form only (`asymptotic_quantum_advantage`). Tangential equality and edge parity are not changes of advantage. Overflow/underflow validated for `polynomial_cost`, `exponential_cost`, `cost_ratio`. `tests/test_crossover.py` covers all seven listed cases. Fig 4 annotates the interpolated `n*` with its bracket; §5 redefines `n*` as the sustained onset with the same caveats; caption/alt text match. |
 | R2-03 Promise-class theorem scope | Resolved | `ff15b3e` | C28 and §3 state PromiseP = PromiseBQP ⟹ PromiseNP = QCMA, with the restriction to total languages giving NP = QCMA; the hypothesis simulates a verifier on classical input + classical witness only; arbitrary quantum witnesses need not have usable descriptions but some states (stabilizer, low-bond MPS, short-circuit outputs) do; mechanism-axis collapse restricted to classical witnesses. |
 | R2-04 Bibliography | Resolved (prior) | `3c23f3a` | Bostanci, Huang, Vaikuntanathan author list. |
@@ -31,22 +68,16 @@ checked only; **unrun** here (no numpy in the sandbox interpreter).
 
 ### Operator checklist before recommending MERGE
 
-1. `python src/figures.py` → commit `figures/svg/*.svg` and `figures/png/*.png` (14 files).
-2. `QUBITLESS_REQUIRE_DEPS=1 python -m pytest` → record the count in this file under R2-01.
-3. Push; confirm both GitHub Actions jobs green.
-4. Then R2-01 flips to Resolved and the merge criteria are all met.
-
-Handed off to the next session / operator:
-
-**Step 1 (figures + tests) and step 3 (huang author list) were DONE for
-round one** (`dc33b52`, `3c23f3a`); figures are stale again after `24686e7`.
+Done in R3-04 (see above). Remaining operator actions are only items 4–5 under
+*Remaining*: merge PR #1, then delete this file.
 
 ## Where things are
 
 - **Branch:** `fix/figure-prose-adversarial-index` — all audit work lives here.
   Keep it local; the operator merges to `main` themself. `main` refuses native
   commits in the agent's environment.
-- **Tree:** clean at `HEAD` (see git log). `.scratch/` is untracked session scratch and
+- **Tree:** clean at `HEAD` (see git log); the operator `.venv` is Python 3.15.2,
+  CI uses 3.13 per `.python-version`; both pass 60/60 (local fig6 caveat above). `.scratch/` is untracked session scratch and
   can be ignored.
 - **Commit cadence:** one commit per item / per section. No batching.
 - **Tests:** `python3 tests/test_claims.py` and `tests/test_citations.py`
@@ -90,7 +121,7 @@ README Status line no longer lists anything open on the writing side.
 | # | Item | Owner |
 |---|---|---|
 | ~~1~~ | `python src/figures.py` + `python -m pytest` — **done** (`dc33b52`, 30 passed incl. CI mode). Figures regenerated, no ledger change needed. |
-| 2 | Second review round: operator writes it into the now-empty `REVIEW.md`; next session commits it for record, then one commit per item | operator writes it; next session works it |
+| ~~2~~ | Review rounds two and three — **done**; round three committed `a27e2b5`, final acceptance R3-04 complete. No further review cycle. |
 | ~~3~~ | `huang2026advice` author list — **done** (`3c23f3a`). Confirmed via the arXiv API: arXiv:2602.09385v2 is *Separating Quantum and Classical Advice with Good Codes*, authors **Bostanci, Huang & Vaikuntanathan**. Bib + C12 source updated; 30 tests still pass. |
 | 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
 | 5 | Delete this file once merged | operator |
@@ -107,7 +138,8 @@ emptied (`b343c5d`); figures regenerated and full suite green (`dc33b52`);
   the bib link; keep it green.
 - Status values in the ledger: `verified`, `verified, unused`, `retired`
   (see preamble for C3).
-- Figures: `python3 src/figures.py` regenerates all 7 SVG+PNG into `figures/`.
+- Figures: `python3 src/figures.py` regenerates all 7 SVG+PNG into `figures/`;
+  committed copies come from CI's `canonical-figures` artifact (README).
   Synthetic figures are labelled synthetic in caption and ledger.
 - Article section map: §5 holds the Figure 3/4 worked examples (constants must
   match `figures.py`); §6 is the pattern/dequantization section; §7 is the
