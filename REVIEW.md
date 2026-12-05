@@ -1,186 +1,68 @@
-# qubitless — PR #1, External Review Round Two
+# qubitless — Final External Review
 
-Reviewed revision: `9a6d1dd`
+Reviewed HEAD: e1aac4c
 
-Repository: https://github.com/hartsock/qubitless
+Verdict: CONDITIONAL MERGE.
 
-Verdict: REQUEST CHANGES, narrowly scoped to final correctness and reproducibility.
+The substantive mathematical, editorial, and architectural findings from the previous two reviews are accepted. Do not reopen them or initiate another broad remediation cycle.
 
-The first remediation round substantially improved the article. Preserve the current voice, thesis, organization and research direction.
+Complete the following narrowly scoped finalization tasks.
 
-Do not repeat the full first-round review or begin a new research phase.
+## R3-01 — Deterministic SVG generation (P1)
 
-## P1 — Remaining blockers
+The normalized SVG comparison preserves Matplotlib-generated element identifiers, but the generator does not explicitly configure svg.hashsalt.
 
-### R2-01: Regenerate and validate publication artifacts
+Set a stable svg.hashsalt, such as "qubitless-v1".
 
-The committed figures predate the generator changes in fe42b17.
+Verify that independent Python processes generate identical normalized SVG content.
 
-- Install the pinned dependencies.
-- Regenerate all seven figures in SVG and PNG.
-- Run the complete pytest suite with QUBITLESS_REQUIRE_DEPS=1.
-- Commit the regenerated artifacts.
-- Ensure both GitHub Actions jobs pass.
-- Record the actual test count from the current revision.
+If platform-specific rendering differences remain, establish a documented canonical rendering environment rather than weakening content validation.
 
-If the sandbox cannot execute these operations, mark this finding BLOCKED pending operator execution. Do not mark it resolved based on source changes alone.
+## R3-02 — Publication artifact coverage (P2)
 
-### R2-02: Correct crossover semantics
+PNG validation checks only the file signature, while the article embeds PNG figures.
 
-The current implementation identifies the left endpoint of a sign-changing interval and reports it as the crossover.
+Preferred resolution: use validated SVG figures in the article, retaining PNGs as convenience exports.
 
-Distinguish:
+Alternative resolution: implement meaningful PNG content validation against freshly generated artifacts.
 
-- Exact parity.
-- A bracketed crossover.
-- An interpolated crossover estimate.
-- First observed quantum advantage.
-- Sustained advantage within the observed domain.
-- Proven sustained advantage beyond the observed domain.
+Verify compatibility with the intended Jekyll publication pipeline.
 
-Do not infer global sustained advantage from finite samples.
+## R3-03 — Final mathematical wording (P2)
 
-Add regression tests for:
+In the introductory banner, restrict the polynomial-overhead simulation consequence to bounded-error decision computation on classical inputs.
 
-- Tangential equality without a change of advantage.
-- Multiple consecutive parity points.
-- Quantum advantage throughout the sampled domain.
-- Classical advantage throughout.
-- Crossovers between samples.
-- Multiple changes of advantage.
-- Exact equality at the final sample.
+Do not imply efficient classical simulation of arbitrary quantum sampling or quantum-state preparation.
 
-Ensure the Figure 4 annotation and article equations use the same semantics.
+Make this a surgical wording correction.
 
-Also validate polynomial cost overflow and cost-ratio overflow or underflow consistently with the existing exponential cost validation.
+## R3-04 — Execution acceptance (P1)
 
-### R2-03: Scope the complexity-collapse theorem precisely
+Regenerate publication artifacts after R3-01.
 
-Retain C28.
+Run:
 
-State the promise-class result explicitly:
+QUBITLESS_REQUIRE_DEPS=1 python -m pytest -v
 
-PromiseP = PromiseBQP implies PromiseNP = QCMA.
+Record the actual current test count.
 
-Explain the corresponding restriction to total languages.
+Push the final revision and verify both the ledger and full CI jobs pass.
 
-The simulation applies to verification over classical inputs and classical witnesses. It does not establish deterministic simulation of a verifier receiving an arbitrary unknown quantum state.
+Reconcile HANDOFF.md against the completed operator actions.
 
-Qualify statements about quantum-witness description complexity. Arbitrary quantum witnesses need not have efficiently usable polynomial-size classical descriptions, but some quantum states do.
+Update the PR title and description to reflect the current state rather than the obsolete 8/8 test count.
 
-Remove any suggestion that the entire verification-mechanism axis collapses regardless of witness type.
+## Deferred improvements
 
-## P2 — Final quality corrections
+Numerical interpolation robustness for extreme floating-point inputs and additional model-descriptor validation may be recorded as future work. They are not required for this merge.
 
-### R2-04: Fix the bibliography
+## Stop condition
 
-The complete author list for arXiv:2602.09385 is:
+Once the above corrections are complete and CI is green, recommend MERGE.
 
-John Bostanci, Andrew Huang, Vinod Vaikuntanathan.
+Do not require another comprehensive editorial review.
 
-Title: Separating Quantum and Classical Advice with Good Codes.
+Do not introduce additional theoretical conjectures, experimental workloads, or research objectives in this PR.
 
-Primary source: https://arxiv.org/abs/2602.09385
+The next milestone is publication of the introductory essay and initiation of empirical research.
 
-Latest retrieved version: v2, April 12, 2026.
-
-Replace "Huang, Andrew and others" with the complete author list. Update the bibliography key and ledger consistently if renamed.
-
-This resolves the author-verification item in HANDOFF.md.
-
-### R2-05: Strengthen artifact tests
-
-The existing filename comparison cannot detect stale or incorrect figure contents.
-
-Implement normalized SVG comparison or another documented deterministic content-validation strategy.
-
-Validate the synthetic-model label separately for Figures 3–6.
-
-Ensure the tests fail if:
-
-- A committed figure is replaced by an unrelated image.
-- A figure is stale relative to its generator.
-- A required illustrative-model label is removed.
-
-Retain the new structural citation-integrity tests.
-
-### R2-06: Final claims-ledger synchronization
-
-Perform a targeted comparison between the corrected article and the associated ledger rows, especially:
-
-- C9: non-Clifford resources are not sufficient for hardness.
-- C18: matchgate simulation assumptions.
-- C20: hardware baseline and date.
-- C22: scope of QSVT dequantization.
-- C28: promise-class theorem and quantum-witness qualification.
-- C29: general PEPS contraction hardness.
-
-Do not let stronger, outdated statements survive in the ledger after the corresponding article prose is corrected.
-
-Distinguish source verification from structural citation validation.
-
-### R2-07: Publication banner
-
-The original provocative expression can remain as explicitly identified author shorthand.
-
-Ensure the actual published banner visibly identifies it as shorthand, not as a mathematical derivation. An HTML comment alone does not satisfy this requirement.
-
-Prefer rendering the conditional complexity result and independent practical sufficiency hypothesis separately.
-
-## Scope guard
-
-Do not:
-
-- Rewrite the article wholesale.
-- Introduce new speculative research directions.
-- Attempt to prove P = BQP.
-- Add unsupported GPU benchmark results.
-- Expand this PR into the workload sufficiency index research program.
-
-## Merge criteria
-
-1. All P1 findings resolved.
-2. All required P2 corrections resolved.
-3. Current full CI suite passes without skipped required tests.
-4. All generated figures are current.
-5. Claims ledger, bibliography, article and figures agree.
-6. HANDOFF.md accurately records any remaining operator actions.
-7. Final review report identifies the evidence for each resolved finding.
-
-Preserve the external review in Git history.
-
-Do not declare completion while operator-dependent acceptance checks remain outstanding.
-
-Once these criteria are satisfied, recommend MERGE and end the remediation cycle.
-
-===
-
-Continue from ac28e60.
-
-The external reviewer has confirmed the updated remote revision and reconciled the four latest commits.
-
-Do not repeat completed work.
-
-- R2-01: Locally resolved; confirm remote CI.
-- R2-04: Resolved.
-- R2-02, R2-03, R2-05, R2-06, R2-07: Remaining remediation.
-
-Use the previously supplied round-two external review as REVIEW.md and commit it for the historical record.
-
-Address the remaining five findings with narrowly scoped changes and one commit per finding.
-
-Prioritize:
-
-1. Mathematically correct crossover semantics.
-2. Precise scope of the promise-class collapse theorem.
-3. Actual generated-artifact content validation.
-4. Targeted claims-ledger synchronization.
-5. Visible qualification of the introductory formula.
-
-Regenerate affected figures, run the complete test suite, and confirm remote CI.
-
-Do not expand the research scope or rewrite unaffected article sections.
-
-Produce a final resolution matrix referencing each finding, its remediation commit, and supporting evidence.
-
-The objective is a mergeable and publishable research baseline, not indefinite editorial refinement.
