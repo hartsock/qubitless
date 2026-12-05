@@ -186,8 +186,11 @@ work is "once the witness is written on the tape, it is classical data," and a
 quantum witness cannot be written on the tape: an `m`-qubit state needs on the
 order of `2^m` amplitudes to describe, and no hypothesis about the *cost of
 computing on classical inputs* provides a short classical name for generic
-quantum data. If the witness had an efficient classical description, the
-problem would already have been in `QCMA`. So `P = BQP`, even in promise form,
+quantum data. (The bar for `QCMA` is specific: not merely that the witness
+*has* a short classical description, but that a polynomial-time quantum
+verifier can be handed that description and *check* with it. A succinct name
+for a state is not the same as a usable certificate.) So `P = BQP`, even in
+promise form,
 collapses the **mechanism axis** — every way of *checking* reduces to
 deterministic checking — while leaving the **witness axis** untouched. And the
 witness axis appears genuinely steeper. The local Hamiltonian problem — is the
