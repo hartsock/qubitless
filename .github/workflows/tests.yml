@@ -26,8 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
-      - run: python tests/test_claims.py
-      - run: python tests/test_citations.py
+      - name: Check ledger rows and bibliography keys
+        run: python tests/test_claims.py
+      - name: Check article citations and ledger status
+        run: python tests/test_citations.py
 
   full:
     # Figure generator + crossover model. Missing deps must FAIL, not skip.

@@ -7,12 +7,21 @@ Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by p
 
 ## Status at a glance
 
-**Final acceptance reached.** The round-three review (`REVIEW.md`, committed
+The December 5 follow-up separates workload acceptance from cost crossover,
+updates the primary-source evidence in §§3 and 6–8, and fixes the exponential
+growth comparison and the ledger CI entry point. The updated suite passed all
+64 tests on macOS with required dependencies. The standalone ledger and
+citation commands ran 5 and 6 checks respectively. The hosted CI evidence
+below belongs to the earlier revision.
+
+### Previous acceptance
+
+**Round-three acceptance reached.** The round-three review (`REVIEW.md`, committed
 `a27e2b5`) accepted R3-01..R3-03 at `ee175a7` ("APPROVE SOURCE, CONDITIONAL
 MERGE"); R3-04, the operator acceptance step, is done. Figures regenerated,
 reproducibility verified across processes and CI runners, full suite 60/60
 with `QUBITLESS_REQUIRE_DEPS=1`, both CI jobs green on push and
-pull_request at `1cbef93`. **Recommendation: MERGE PR #1.**
+pull_request at `1cbef93`. PR #1 merged into `main` at `f442f59`.
 
 ### Round-three resolution matrix
 
@@ -68,22 +77,16 @@ checked only; **unrun** here (no numpy in the sandbox interpreter).
 
 ### Operator checklist before recommending MERGE
 
-Done in R3-04 (see above). Remaining operator actions are only items 4–5 under
-*Remaining*: merge PR #1, then delete this file.
+The R3-04 checklist applied to the previous review, merged in PR #1.
 
 ## Where things are
 
-- **Branch:** `fix/figure-prose-adversarial-index` — all audit work lives here.
-  Keep it local; the operator merges to `main` themself. `main` refuses native
-  commits in the agent's environment.
-- **Tree:** clean at `HEAD` (see git log); the operator `.venv` is Python 3.15.2,
-  CI uses 3.13 per `.python-version`; both pass 60/60 (local fig6 caveat above). `.scratch/` is untracked session scratch and
-  can be ignored.
+- The follow-up branch is `codex/classical-sufficiency-review`, based on the
+  merge of PR #1. Linux CI uses Python 3.13 from `.python-version`.
 - **Commit cadence:** one commit per item / per section. No batching.
-- **Tests:** `python3 tests/test_claims.py` and `tests/test_citations.py`
-  pass in the sandbox (stdlib-only). `requirements.txt` is a real pin as of
-  `10f5984`; `python -m pytest` on the operator's machine is the check for
-  `test_crossover.py` and `test_figures.py`, which the sandbox cannot run.
+- **Tests:** the full dependency-required suite passed on macOS with Python
+  3.13.18 and 3.15.2. The ledger job commands run standalone with the standard
+  library. A temporary broken bibliography key made the ledger command exit 1.
 
 ## Done on this branch (newest first)
 
@@ -123,7 +126,7 @@ README Status line no longer lists anything open on the writing side.
 | ~~1~~ | `python src/figures.py` + `python -m pytest` — **done** (`dc33b52`, 30 passed incl. CI mode). Figures regenerated, no ledger change needed. |
 | ~~2~~ | Review rounds two and three — **done**; round three committed `a27e2b5`, final acceptance R3-04 complete. No further review cycle. |
 | ~~3~~ | `huang2026advice` author list — **done** (`3c23f3a`). Confirmed via the arXiv API: arXiv:2602.09385v2 is *Separating Quantum and Classical Advice with Good Codes*, authors **Bostanci, Huang & Vaikuntanathan**. Bib + C12 source updated; 30 tests still pass. |
-| 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
+| ~~4~~ | Prior review merged in [PR #1](https://github.com/hartsock/qubitless/pull/1) at `f442f59`. | operator |
 | 5 | Delete this file once merged | operator |
 
 Closed: `requirements.txt` pinned (`10f5984`); all first-round `REVIEW.md`
@@ -133,14 +136,12 @@ emptied (`b343c5d`); figures regenerated and full suite green (`dc33b52`);
 
 ## Conventions worth knowing
 
-- `CLAIMS.md` is authoritative. Every article claim cites a `[Cnn]` row; every
-  row has a `Bibkey` matching `REFERENCES.bib`. `tests/test_claims.py` enforces
-  the bib link; keep it green.
-- Status values in the ledger: `verified`, `verified, unused`, `retired`
-  (see preamble for C3).
+- `CLAIMS.md` records source verification and identifies the proposed workload
+  hypothesis. Each listed bibkey resolves to `REFERENCES.bib`. C20 links directly
+  to IBM and C32 records the author’s proposal. C3 is retired.
 - Figures: `python3 src/figures.py` regenerates all 7 SVG+PNG into `figures/`;
   committed copies come from CI's `canonical-figures` artifact (README).
-  Synthetic figures are labelled synthetic in caption and ledger.
+  Figures 3–6 carry an illustrative-model stamp.
 - Article section map: §5 holds the Figure 3/4 worked examples (constants must
   match `figures.py`); §6 is the pattern/dequantization section; §7 is the
   steelman with seven objections, indexed in `ADVERSARIAL_REVIEW.md`.

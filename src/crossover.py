@@ -37,6 +37,8 @@ Six notions that must not be conflated (REVIEW round two, R2-02)
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Context, Decimal, localcontext
+from fractions import Fraction
 from typing import Literal, Optional
 
 import numpy as np
@@ -71,7 +73,7 @@ def _validate_n(n) -> np.ndarray:
         raise ModelError("n must be a 1-D array with at least two samples")
     if not np.all(np.isfinite(n)):
         raise ModelError("n must be finite")
-    if not np.all(np.diff(n) > 0):
+    if not np.all(n[1:] > n[:-1]):
         raise ModelError("n must be strictly increasing")
     return n
 
@@ -178,7 +180,8 @@ class AdvantageChange:
         (the model is exactly indifferent there).
     ``n_estimate``
         For ``"bracket"``: linear-in-``diff`` interpolation inside the open
-        interval. For ``"parity"``: ``n_left`` (exact, no interpolation).
+        interval, rounded to the nearest float (possibly an endpoint).
+        For ``"parity"``: ``n_left`` (exact, no interpolation).
     ``to_quantum``
         ``True`` if quantum becomes the cheaper side across this change.
     """
@@ -241,11 +244,15 @@ def advantage_changes(n, classical, quantum) -> list[AdvantageChange]:
             if k + 1 < len(runs) and runs[k + 1][0] != 0:
                 i = b
                 d0, d1 = diff[i], diff[i + 1]
-                frac = d0 / (d0 - d1)
+                # Interpolate only at sign changes. Exact intermediates avoid
+                # overflow for opposite slopes or coordinates near float limits.
+                left, right = Fraction(float(n[i])), Fraction(float(n[i + 1]))
+                start_diff, end_diff = Fraction(float(d0)), Fraction(float(d1))
+                weight = start_diff / (start_diff - end_diff)
                 out.append(AdvantageChange(
                     kind="bracket", left_index=i, right_index=i + 1,
                     n_left=float(n[i]), n_right=float(n[i + 1]),
-                    n_estimate=float(n[i] + frac * (n[i + 1] - n[i])),
+                    n_estimate=float(left + weight * (right - left)),
                     to_quantum=bool(d1 > 0)))
             continue
         # parity run a..b
@@ -292,21 +299,34 @@ def asymptotic_quantum_advantage(classical: tuple, quantum: tuple) -> Optional[b
     """Notion 6: does the *model form* make quantum cheaper for all
     sufficiently large ``n``? Decided from descriptors, never from samples.
 
-    Descriptors: ``("poly", exponent)`` or ``("exp", rate, base)``.
+    Descriptors: ``("poly", exponent)`` or ``("exp", rate, base)`` (default base 2).
     Returns ``True`` (quantum eventually cheaper), ``False`` (classical
     eventually cheaper), or ``None`` (same growth order — constants decide,
-    which is outside what this function will assert).
+    which is outside what this function will assert). Exponential log growth
+    rates indistinguishable at the comparison precision also return ``None``.
     """
     def order(d):
-        if d[0] == "poly":
-            return (0, float(d[1]))
-        if d[0] == "exp":
-            rate, base = float(d[1]), float(d[2] if len(d) > 2 else 2.0)
-            if rate == 0:
-                return (0, 0.0)
-            return (1, rate * np.log(base))
-        raise ModelError(f"unknown model descriptor {d!r}")
-    oc, oq = order(classical), order(quantum)
-    if oc == oq:
-        return None
-    return oc > oq
+        match d:
+            case ("poly", exponent):
+                exponent = float(exponent)
+                if np.isfinite(exponent) and exponent >= 0:
+                    return (0, Decimal(exponent))
+            case ("exp", rate) | ("exp", rate, _):
+                rate = float(rate)
+                base = float(d[2]) if len(d) == 3 else 2.0
+                if np.isfinite(rate) and rate >= 0 and np.isfinite(base) and base > 1:
+                    if rate == 0:
+                        return (0, Decimal(0))
+                    return (1, Decimal(rate) * Decimal(base).ln())
+        raise ModelError(f"invalid model descriptor {d!r}")
+
+    # Binary64 logs can assign different rates to 125**n and 5**(3*n).
+    # Compare well beyond input precision, allowing for rounding in both the
+    # logarithm and the product. Polynomial exponents need no arithmetic.
+    with localcontext(Context(prec=64)):
+        oc, oq = order(classical), order(quantum)
+        if oc[0] == oq[0] == 1:
+            largest = max(oc[1], oq[1])
+            if abs(oc[1] - oq[1]) <= 4 * (largest.next_plus() - largest):
+                return None
+        return None if oc == oq else oc > oq
