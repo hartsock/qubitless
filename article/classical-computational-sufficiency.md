@@ -431,9 +431,11 @@ problems [C19]. The quantum field, often unknowingly, had built on
 structures classical mathematics already owned.
 
 There is a precedent for this shape of surprise that I think about a lot:
-primality. A deterministic polynomial-time classical test was widely not
-expected, until Agrawal, Kayal, and Saxena produced one; a believed-hard
-number-theoretic problem fell to classical mathematics without any new hardware
+primality. Efficient *randomized* primality tests had existed since the
+1970s, so primality was never believed hard in the practical sense; what was
+not expected was a *deterministic* polynomial-time test, until Agrawal, Kayal,
+and Saxena produced one — a believed-to-need-randomness number-theoretic
+problem fell to classical mathematics without any new hardware
 [C13]. The absence of a classical algorithm is evidence about our current
 mathematics, not about nature.
 
@@ -522,10 +524,11 @@ computers are faster," this is usually the entire exhibit.
 
 I have to state the two honest hedges, though. First, "no classical algorithm
 is known" is not a lower bound; it is a sociological fact about the last
-thirty years. Second, this exact bet has lost before: primality testing was
-widely believed to require randomness until Agrawal, Kayal, and Saxena proved
-PRIMES is in `P` [C13] — a deterministic, unconditional classical algorithm
-for a problem everyone had filed under "probably hard." Factoring is one
+thirty years. Second, this exact bet has lost before — though the analogy
+has limits: primality already had fast randomized tests, so AKS removed the
+*randomness*, not the hardness [C13]. The lesson is narrower than "hard
+problems fall": it is that a long-standing gap between what was known and
+what was believed possible closed by pure mathematics. Factoring is one
 brilliant paper away from joining it, and nobody can assign that event a
 probability. Meanwhile, at Level III the objection inverts completely: the
 classical factoring record stands light-years beyond anything any quantum
