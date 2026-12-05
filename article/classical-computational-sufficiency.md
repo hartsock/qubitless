@@ -94,12 +94,13 @@ constants, exponents, memory traffic, energy, and dollars. A decision that is
 that is real asymptotically can be irrelevant at every problem size anyone will
 ever run.
 
-Most of the heat in the quantum debate comes from arguments that are true at
-one of these levels being quoted as if they settled another. An oracle
-separation is a statement about level two under an idealization; a fault-tolerant
-resource estimate is a statement about level three; a simulation result is about
-level one. They are not interchangeable, and I will try never to spend one as if
-it were another.
+Call these Level I (computability), Level II (tractability), and Level III
+(practical cost); the rest of the essay will lean on the names. Most of the
+heat in the quantum debate comes from arguments that are true at one level
+being quoted as if they settled another. An oracle separation is a Level-II
+statement under an idealization; a fault-tolerant resource estimate is a
+Level-III statement; a simulation result is Level I. They are not
+interchangeable, and I will try never to spend one as if it were another.
 
 ## 3. P, BQP, NP, QCMA, and QMA
 
