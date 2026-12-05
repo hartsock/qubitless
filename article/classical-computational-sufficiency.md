@@ -557,7 +557,11 @@ chemists actually meet are not adversarial constructions, and the
 dequantization catalog of §6 exists precisely because real structure keeps
 turning out to be classically exploitable. This objection marks the terrain
 where the sufficiency hypothesis should expect its hardest fights — not where
-it has lost.
+it has lost. The sharpest version of it is not about ground states at all:
+Huang and colleagues prove a noise-robust quantum advantage for *learning from
+quantum experiments*, demonstrated to 40 qubits [C24]. But its input is the
+quantum system itself, not classical data — exactly the boundary §6 draws, and
+one a GPU was never going to cross.
 
 ### The engineering moat, wielded backward
 
