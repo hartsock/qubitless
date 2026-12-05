@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Jupyter notebook outputs are regenerated; keep notebooks, not scratch
+.jupyter/
+
+# macOS
+.DS_Store
+
+# figure scratch / large intermediates
+figures/**/*.tmp.*
