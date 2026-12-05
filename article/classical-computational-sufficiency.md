@@ -176,7 +176,7 @@ on the tape, the quantum verifier is just a quantum circuit on classical data,
 and whether it accepts often enough is exactly one of those promised estimation
 questions. Under the hypothesis, some deterministic polynomial-time algorithm
 answers it. An `NP` machine guesses `w` and runs that algorithm — so `QCMA ⊆
-NP`, and since `NP ⊆ QCMA` for free, `NP = QCMA`. (The same trick derandomizes
+NP`, and since `NP ⊆ QCMA` for free, `NP = QCMA` [C28]. (The same trick derandomizes
 a randomized checker, giving `MA = NP`.) The bare language version of `P =
 BQP` is not obviously enough for this; the promise extension is doing real
 work, and the equality should always be read with it attached.

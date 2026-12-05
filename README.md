@@ -66,8 +66,8 @@ Full draft. All nine sections are written (~6.5k words) and all seven figures
 are rendered from `src/figures.py`. `research/` holds three source notes
 drafted by a kimi-k3 helper swarm (no web access); every citation they flagged
 as uncertain has since been checked by the shepherd against a primary source
-and recorded in `CLAIMS.md` (27 verified rows, each linked to a
-`REFERENCES.bib` key), which is authoritative. The article cites 25 of the 27
+and recorded in `CLAIMS.md` (28 verified rows, each linked to a
+`REFERENCES.bib` key), which is authoritative. The article cites 26 of the 28
 rows; C15 and C27 are marked `verified, unused` in the ledger. §6 and §7 have
 had a flow pass after the last citation batch, and §1–§5 and §8–§9 an
 editorial read-through for voice. Nothing is open on the writing side. The

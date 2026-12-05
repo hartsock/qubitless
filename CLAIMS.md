@@ -23,9 +23,10 @@ with no bib entry (C20).
 
 **Numbering:** IDs are stable once assigned. C3 ("P = BQP implies NP = QCMA",
 tagged *needs careful statement*) was removed during the first verification
-pass rather than published under-qualified; the article now treats the two
-equalities as a paired conjecture (§2) without asserting the implication. The
-ID is deliberately absent and is not reused.
+pass rather than published under-qualified. The carefully stated version —
+with the hypothesis in *promise* form, which is what the proof actually needs —
+now lives at C28, and §3 derives it there. The ID C3 is deliberately absent and
+is not reused.
 
 ## Verified
 
@@ -59,6 +60,7 @@ ID is deliberately absent and is not reused.
 | C25 | An improved quantum-inspired classical linear-regression algorithm shows the quantum speedup in the QRAM-input setting is at most ~a factor of 12. | theorem | Gilyén, Song & Tang, *Quantum* 6:754, 2022 (arXiv:2009.07268) | verified | gilyen2022regression |
 | C26 | Cheap, asymptotically scalable *passive* QRAM is unlikely with existing proposals; input-access assumptions behind many "quantum speedups" carry real fault-tolerant overhead. | interpretation | Jaques & Rattew, *QRAM: A Survey and Critique*, arXiv:2305.10310, 2023 | verified | jaques2023qram |
 | C27 | The simplex method has exponential worst-case running time for standard pivot rules — a classic case of a method efficient in practice yet exponential in the worst case. | theorem | Klee & Minty, *How good is the simplex algorithm?*, Inequalities III, 1972 | verified, unused | kleeminty1972 |
+| C28 | PromiseP = PromiseBQP ⟹ NP = QCMA (and MA = NP). **Proof sketch.** Fix a QCMA problem with polynomial-time quantum verifier V. For any candidate classical witness w, "V(x, w) accepts with probability ≥ 2/3, or ≤ 1/3" is a PromiseBQP instance on classical input (x, w); under the hypothesis a deterministic polynomial-time algorithm D decides it. An NP machine guesses w and runs D, so QCMA ⊆ NP; NP ⊆ QCMA holds trivially. The same argument with a classical randomized verifier gives MA ⊆ NP. The *promise* form of the hypothesis is essential: the language version P = BQP gives no handle on the acceptance-probability promise for arbitrary (x, w), so the implication is not claimed from it. The argument does **not** extend to QMA (a quantum witness has no polynomial-size classical description to write on the tape); see C9–C12 for why. | theorem (elementary, folklore) | Standard; the promise-vs-language distinction follows Bernstein & Vazirani 1997 | verified | bernstein1997quantum |
 
 All first-pass helper flags have been resolved against primary sources.
 Two caveats are recorded honestly: (a) a *full* classical-oracle separation of
