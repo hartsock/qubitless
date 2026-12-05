@@ -1,11 +1,25 @@
-"""Smoke test: the figure generator runs end-to-end and emits every figure.
+"""Artifact tests for the figure generator (REVIEW round two, R2-05).
 
-Skipped when numpy/matplotlib are not installed, so the ledger tests still run
-in a bare environment. Renders into a temp directory so the committed
-figures/ are never touched by the test run.
+Strategy (documented, deterministic):
+
+* The generator is run once per session into a temp directory with the same
+  rcParams as a real run (``svg.fonttype = none`` keeps text as text).
+* **Normalized SVG comparison.** Each committed ``figures/svg/*.svg`` is
+  compared byte-for-byte with the freshly generated one *after* stripping the
+  only run-dependent content matplotlib writes: the ``<metadata>`` block
+  (``dc:date``, creator version) and surrounding whitespace. Any other change —
+  a different plot, stale constants, an unrelated image dropped in with the
+  right filename — fails the test.
+* **Label check.** Figures 3–6 must each carry the illustrative-model stamp as
+  a literal ``<text>`` node in both the generated and the committed SVG;
+  Figures 1, 2 and 7 must not (they are diagrams, not models).
+
+Skipped when numpy/matplotlib are absent unless ``QUBITLESS_REQUIRE_DEPS=1``,
+in which case the missing dependency is a hard failure (see conftest.py).
 """
 import importlib.util
 import pathlib
+import re
 import sys
 
 import pytest
@@ -17,7 +31,32 @@ mpl = require_or_skip("matplotlib")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GENERATOR = ROOT / "src" / "figures.py"
-N_FIGURES = 7
+COMMITTED_SVG = ROOT / "figures" / "svg"
+COMMITTED_PNG = ROOT / "figures" / "png"
+
+FIGURES = [
+    "fig1_complexity_landscape",
+    "fig2_three_levels",
+    "fig3_equal_class_unequal_cost",
+    "fig4_crossover",
+    "fig5_grover",
+    "fig6_phase_diagram",
+    "fig7_pipeline",
+]
+SYNTHETIC = {"fig3_equal_class_unequal_cost", "fig4_crossover",
+             "fig5_grover", "fig6_phase_diagram"}
+STAMP = "ILLUSTRATIVE MODEL"
+
+_METADATA = re.compile(r"<metadata>.*?</metadata>", re.DOTALL)
+_WS = re.compile(r">\s+<")
+
+
+def normalize_svg(text: str) -> str:
+    """Drop run-dependent metadata and inter-tag whitespace; keep everything
+    else (paths, coordinates, text nodes) verbatim."""
+    text = _METADATA.sub("", text)
+    text = _WS.sub("><", text)
+    return text.strip()
 
 
 def load_generator():
@@ -28,36 +67,72 @@ def load_generator():
     return mod
 
 
-def test_generator_writes_every_figure(tmp_path, monkeypatch):
-    mod = load_generator()
-    svg, png = tmp_path / "svg", tmp_path / "png"
+@pytest.fixture(scope="module")
+def generated(tmp_path_factory):
+    """Run the generator once into a temp dir; return (svg_dir, png_dir)."""
+    out = tmp_path_factory.mktemp("figures")
+    svg, png = out / "svg", out / "png"
     svg.mkdir()
     png.mkdir()
-    monkeypatch.setattr(mod, "SVG", svg)
-    monkeypatch.setattr(mod, "PNG", png)
-    mod.main()
-    svgs = sorted(p.name for p in svg.glob("*.svg"))
-    pngs = sorted(p.name for p in png.glob("*.png"))
-    assert len(svgs) == N_FIGURES, svgs
-    assert len(pngs) == N_FIGURES, pngs
-    assert [s[:-4] for s in svgs] == [p[:-4] for p in pngs]
-
-
-def test_committed_figures_match_generator_outputs(tmp_path, monkeypatch):
-    """Every committed figure name must be one the generator still produces."""
     mod = load_generator()
-    svg, png = tmp_path / "svg", tmp_path / "png"
-    svg.mkdir()
-    png.mkdir()
-    monkeypatch.setattr(mod, "SVG", svg)
-    monkeypatch.setattr(mod, "PNG", png)
+    mod.SVG, mod.PNG = svg, png
     mod.main()
-    generated = {p.name for p in svg.glob("*.svg")}
-    committed = {p.name for p in (ROOT / "figures" / "svg").glob("*.svg")}
-    assert committed == generated, (committed - generated, generated - committed)
+    return svg, png
 
 
-def test_synthetic_figures_say_so():
-    """Figures 3-6 are illustrative models; their titles must say 'synthetic'."""
-    src = GENERATOR.read_text(encoding="utf-8").lower()
-    assert "synthetic" in src
+def test_generator_writes_every_figure(generated):
+    svg, png = generated
+    assert sorted(p.stem for p in svg.glob("*.svg")) == sorted(FIGURES)
+    assert sorted(p.stem for p in png.glob("*.png")) == sorted(FIGURES)
+
+
+def test_no_extra_or_missing_committed_files(generated):
+    svg, _ = generated
+    assert {p.stem for p in COMMITTED_SVG.glob("*.svg")} == {p.stem for p in svg.glob("*.svg")}
+    assert {p.stem for p in COMMITTED_PNG.glob("*.png")} == set(FIGURES)
+
+
+@pytest.mark.parametrize("name", FIGURES)
+def test_committed_svg_matches_generator_content(generated, name):
+    """Fails if a committed figure is stale relative to the generator, or has
+    been replaced by an unrelated image with the same filename."""
+    svg, _ = generated
+    fresh = normalize_svg((svg / f"{name}.svg").read_text(encoding="utf-8"))
+    committed = normalize_svg((COMMITTED_SVG / f"{name}.svg").read_text(encoding="utf-8"))
+    assert committed == fresh, (
+        f"{name}.svg differs from generator output — regenerate with "
+        f"`python src/figures.py` and commit, or revert the stray file")
+
+
+@pytest.mark.parametrize("name", FIGURES)
+def test_committed_png_is_a_png(name):
+    head = (COMMITTED_PNG / f"{name}.png").read_bytes()[:8]
+    assert head == b"\x89PNG\r\n\x1a\n", f"{name}.png is not a PNG"
+
+
+@pytest.mark.parametrize("name", sorted(SYNTHETIC))
+def test_synthetic_figures_carry_visible_stamp(generated, name):
+    """Figures 3–6 must render the illustrative-model label as real text, in
+    both the fresh and the committed SVG."""
+    svg, _ = generated
+    for label, path in (("generated", svg / f"{name}.svg"),
+                        ("committed", COMMITTED_SVG / f"{name}.svg")):
+        text = path.read_text(encoding="utf-8")
+        assert STAMP in text, f"{label} {name}.svg lacks the '{STAMP}' stamp"
+        # must be a text node, not merely a comment or metadata
+        assert re.search(r"<text[^>]*>[^<]*" + re.escape(STAMP), text), \
+            f"{label} {name}.svg: stamp is not a <text> node"
+
+
+@pytest.mark.parametrize("name", sorted(set(FIGURES) - SYNTHETIC))
+def test_diagram_figures_have_no_stamp(generated, name):
+    svg, _ = generated
+    assert STAMP not in (svg / f"{name}.svg").read_text(encoding="utf-8")
+
+
+def test_normalizer_only_strips_metadata():
+    a = "<svg><metadata><dc:date>2026-01-01</dc:date></metadata>\n <g>\n  <text>x</text>\n </g></svg>"
+    b = "<svg><metadata><dc:date>2030-12-31</dc:date></metadata><g><text>x</text></g></svg>"
+    c = "<svg><g><text>y</text></g></svg>"
+    assert normalize_svg(a) == normalize_svg(b)
+    assert normalize_svg(a) != normalize_svg(c)
