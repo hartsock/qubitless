@@ -376,7 +376,9 @@ the general lesson: the apparent exponential advantage was an artifact of the
 state-preparation assumption, not of the linear algebra. None of this proves
 the quantum algorithms useless — it relocates where their advantage would have
 to come from, and the polynomial factors in the classical replacements are not
-always friendly. But "the exponential speedup was in the data-loading
+always friendly. Sometimes they are: for linear regression in the QRAM-input
+setting, Gilyén, Song, and Tang bound the residual quantum speedup at roughly
+a factor of twelve [C25]. But "the exponential speedup was in the data-loading
 assumption" is a sentence the field now has to reckon with.
 
 **The pattern is structural, and it repeats.** Each dequantization episode has
