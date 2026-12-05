@@ -364,24 +364,21 @@ into what is now called the sample-and-query dequantization framework [C6].
 What matters for my argument is not the incident but the mechanism [C6a]: the
 quantum speedup rested on an *input-access assumption* — the classical data was
 assumed already available as a prepared quantum state, the kind QRAM would
-provide — and Jaques and Rattew's survey argues that cheap, scalable passive
-QRAM is unlikely with any existing proposal, so the assumption carries real
-fault-tolerant cost rather than none [C26]. Tang's classical algorithm gets the
-matching classical access: cheap
+provide. Tang's classical algorithm gets the matching classical access: cheap
 entry queries, and samples of rows and columns with probability proportional to
 their squared norms — which is precisely the sampling that quantum measurement
 appears to provide for free. Match the input models and the exponential gap
 vanishes. Tang's analysis of quantum principal component analysis later drew
 the general lesson: the apparent exponential advantage was an artifact of the
-state-preparation assumption, not of the linear algebra. None of this proves
+state-preparation assumption, not of the linear algebra. And that assumption is
+not free on the quantum side either: Jaques and Rattew's survey argues that
+cheap, scalable passive QRAM is unlikely with any existing proposal, so the
+data-loading step carries real fault-tolerant cost [C26]. None of this proves
 the quantum algorithms useless — it relocates where their advantage would have
 to come from, and the polynomial factors in the classical replacements are not
 always friendly. Sometimes they are: for linear regression in the QRAM-input
 setting, Gilyén, Song, and Tang bound the residual quantum speedup at roughly
-a factor of twelve [C25]. And Huang, Broughton, Mohseni, and colleagues showed
-that classical learners trained on data can match quantum machine-learning
-models on some classically-hard problems [C19]. But "the exponential speedup
-was in the data-loading
+a factor of twelve [C25]. But "the exponential speedup was in the data-loading
 assumption" is a sentence the field now has to reckon with.
 
 **The pattern is structural, and it repeats.** Each dequantization episode has
@@ -404,7 +401,10 @@ BosonSampling experiments, directly undercutting their quantum-advantage claims
 [C14]. And the sampling machinery behind quantum-inspired classical algorithms
 — importance sampling by squared norm, sketching, low-rank approximation —
 lived in the classical numerical-linear-algebra literature long before quantum
-machine learning arrived. The quantum field, often unknowingly, had built on
+machine learning arrived. The same lesson holds on the learning side: Huang,
+Broughton, Mohseni, and colleagues showed that classical learners trained on
+data can match quantum machine-learning models on some classically-hard
+problems [C19]. The quantum field, often unknowingly, had built on
 structures classical mathematics already owned.
 
 There is a precedent for this shape of surprise that I think about a lot:
