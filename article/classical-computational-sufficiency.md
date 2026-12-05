@@ -402,8 +402,9 @@ the same anatomy: name the structure the quantum algorithm actually exploits;
 find the classical method that already exploits it. Stabilizer circuits — the
 heart of quantum error correction — generate massive entanglement, yet
 Gottesman and Knill showed they are classically simulable in polynomial time
-(Aaronson and Gottesman gave the practical tableau method); hardness enters
-only with non-Clifford gates [C9]. Matchgate — free-fermion — circuits are
+(Aaronson and Gottesman gave the practical tableau method); non-Clifford
+gates are *necessary* for hardness, though not sufficient — a sprinkling of
+them is still simulable at a cost that grows with their number [C9]. Matchgate — free-fermion — circuits are
 another such island, shown classically simulable by Valiant and by Terhal and
 DiVincenzo [C18]. So entanglement by itself is not the resource. Tensor
 networks exploit the complementary observation: when a computation's
