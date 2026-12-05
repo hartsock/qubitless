@@ -406,7 +406,9 @@ Gottesman and Knill showed they are classically simulable in polynomial time
 gates are *necessary* for hardness, though not sufficient — a sprinkling of
 them is still simulable at a cost that grows with their number [C9]. Matchgate — free-fermion — circuits are
 another such island, shown classically simulable by Valiant and by Terhal and
-DiVincenzo [C18]. So entanglement by itself is not the resource. Tensor
+DiVincenzo [C18], under their own fine print: nearest-neighbour gates on a
+line, product-state inputs, and single-qubit measurements; relax the
+geometry or the measurement model and the simulability can disappear. So entanglement by itself is not the resource. Tensor
 networks exploit the complementary observation: when a computation's
 entanglement stays limited, the state has a small classical description and
 can be contracted efficiently — matrix product states in one dimension, and
