@@ -5,6 +5,26 @@ whenever a work item changes state; delete it when the branch is merged.
 
 Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi.
 
+## Status at a glance
+
+Every item in `REVIEW.md` (the first external review) is addressed on this
+branch. The operator is preparing a **second round of review**; expect a new
+review file (or a revised `REVIEW.md`) and treat it the way the first was
+handled: commit it for record, then one commit per item, verifying ledger
+rows against primary sources before editing them.
+
+Pending before that round is meaningful:
+
+1. **Figures are stale.** `figures/` was last regenerated at `8a397b3`, before
+   `fe42b17` changed the generator (Fig 1 BQP⊆QCMA edge, Fig 4 via
+   `sustained_crossover`, Figs 3–6 "ILLUSTRATIVE MODEL" stamp). Run
+   `python src/figures.py` and commit the 14 files. Sandbox has no numpy.
+2. `python -m pytest` — 23 tests across `test_claims`, `test_citations`,
+   `test_crossover`, `test_figures`. Ledger tests pass in the sandbox; the
+   numpy-backed ones last passed 8/8 on the operator's machine before
+   `test_crossover.py` existed.
+3. `huang2026advice` author list unconfirmed (see Remaining #3).
+
 ## Where things are
 
 - **Branch:** `fix/figure-prose-adversarial-index` — all audit work lives here.
@@ -53,12 +73,15 @@ README Status line no longer lists anything open on the writing side.
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | Run `tests/test_figures.py`, pin `requirements.txt` | **done** — 8/8 pass; `requirements.txt` pinned (numpy 2.5.5 / matplotlib 3.11.2 / pytest 9.2.0) |
-| 2 | Merge branch into local `main` | operator — PR [#1](https://github.com/hartsock/qubitless/pull/1) |
-| 3 | Delete this file once merged | operator |
-| 4 | `python src/figures.py` to regenerate figures after `fe42b17`; `python -m pytest` (now 6+9+8 tests incl. `test_crossover.py`) | operator — sandbox has no numpy |
-| 5 | REVIEW.md editorial items 1, 3, 6, 7, 8 | **done** — see commit table; all REVIEW items now addressed except #11's remaining pieces (figure regeneration is #4 above) |
-| 6 | Confirm the full author list for `huang2026advice` (arXiv:2602.09385) — the abstract page only showed the submitting author; bib entry says "Huang, Andrew and others" | operator or next session with web access |
+| 1 | `python src/figures.py` to regenerate figures after `fe42b17`; `python -m pytest` (23 tests incl. `test_crossover.py`) | operator — sandbox has no numpy |
+| 2 | Second review round: commit the new review for record, then one commit per item | operator writes it; next session works it |
+| 3 | Confirm the full author list for `huang2026advice` (arXiv:2602.09385) — the abstract page only showed the submitting author; bib entry says "Huang, Andrew and others" | operator or next session with web access |
+| 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
+| 5 | Delete this file once merged | operator |
+
+Closed: `tests/test_figures.py` verified and `requirements.txt` pinned
+(`10f5984`); all `REVIEW.md` items 1–10 and the actionable part of 11 (see
+commit table).
 
 ## Conventions worth knowing
 
