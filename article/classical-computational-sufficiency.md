@@ -651,10 +651,10 @@ argument into a set of numbers that can be wrong in public.
 I want to end where I began, with the line I could not shake — that quantum
 computation may be an alternative *realization* of certain capabilities rather
 than a superior *class* of computation, and that the missing ingredient might
-turn out to be classical mathematics rather than quantum hardware. Three
-sections of steelman have not shaken it either, though they have taught me
-exactly which of my convictions are theorems, which are conjectures, and which
-are engineering hunches with a date stamp.
+turn out to be classical mathematics rather than quantum hardware. A section
+of steelman has not shaken it either, though it has taught me exactly which of
+my convictions are theorems, which are conjectures, and which are engineering
+hunches with a date stamp.
 
 So the guiding principle is modest: **we do not need to prove quantum
 computers unnecessary in order to investigate whether waiting for them is.**
@@ -668,6 +668,6 @@ pattern of §6 keeps repeating — then the waiting was the unnecessary part, an
 we will know it with evidence. If instead it keeps finding honest crossovers
 at reachable sizes, then the hypothesis dies where hypotheses should die, in
 measurement, and we will at least know *where* the quantum investment is
-genuinely needed. Either outcome is a success for the same reason: the
-question stops being a slogan either way. I would rather map the boundary of
-classical sufficiency than argue about where it might be.
+genuinely needed. Either outcome is a success, and for the same reason: the
+question stops being a slogan. I would rather map the boundary of classical
+sufficiency than argue about where it might be.
