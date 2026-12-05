@@ -63,6 +63,21 @@ python src/figures.py                            # writes figures/{svg,png}/fig*
 python -m pytest tests/                          # smoke-tests the generator; checks CLAIMS.md ↔ REFERENCES.bib
 ```
 
+**Canonical rendering environment.** The committed figures are rendered by the
+`full` job in `.github/workflows/tests.yml` (`ubuntu-latest`, Python from
+`.python-version`, `requirements.txt`), which uploads them as the
+`canonical-figures` artifact. SVG element IDs are fixed by `svg.hashsalt`, and
+six of the seven SVGs come out identical on any platform. Figure 6's colorbar is
+an embedded PNG raster whose compressed bytes vary by platform. So a local
+render on macOS will make `test_committed_svg_matches_generator_content[fig6_phase_diagram]`
+fail; that check is authoritative in CI. To publish a generator change, push it,
+then copy the artifact into `figures/` and commit it:
+
+```sh
+gh run download <run-id> -n canonical-figures -D /tmp/canon
+cp /tmp/canon/svg/*.svg figures/svg/ && cp /tmp/canon/png/*.png figures/png/
+```
+
 `requirements.txt` holds the dependency floors for the generator and tests
 (re-pin exactly with `pip freeze` when regenerating); `pyproject.toml` declares
 the loose dependencies for anyone embedding the code.
