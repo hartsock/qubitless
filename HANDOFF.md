@@ -10,7 +10,7 @@ Last updated: 2026-12-05 by newt-agent (claude-fable-5-1).
 - **Branch:** `fix/figure-prose-adversarial-index` — all audit work lives here.
   Keep it local; the operator merges to `main` themself. `main` refuses native
   commits in the agent's environment.
-- **Tree:** clean at `a20df30`. `.scratch/` is untracked session scratch and
+- **Tree:** clean at `HEAD` (see git log). `.scratch/` is untracked session scratch and
   can be ignored.
 - **Commit cadence:** one commit per item / per section. No batching.
 - **Tests:** `python3 tests/test_claims.py` passes (bibkey orphan check,
@@ -31,21 +31,13 @@ Last updated: 2026-12-05 by newt-agent (claude-fable-5-1).
 | `3502060` … `161574e` | Ten citation commits: C16–C20, C22–C26 wired into §6/§7, one per row |
 | `47554e2` | Audit batch: §5 prose matched to `figures.py` constants; `ADVERSARIAL_REVIEW.md` index; `Bibkey` column on CLAIMS.md; C3 retirement noted; README regenerate-figures section; `requirements.txt`; `src/__init__.py`; `tests/test_figures.py` |
 
-## Pending: voice pass §1–§5, §8–§9 — awaiting operator decision
+## Voice pass §1–§5, §8–§9 — done
 
-The agent read §1–§5 and §8–§9 and proposed six edits, **A–F**, covering §2,
-§3, §5, §8 and §9 (§1 and §4 needed nothing). None are applied. The
-proposal text was only in conversation and is not preserved here; on restart,
-**re-read those sections and re-propose**, then apply only what the operator
-approves, one commit per section.
+Applied as five commits, one per section (`26f3440` §2, `637737a` §3,
+`f729d7b` §5, `d44c4f4` §8, `ab10f10` §9). §1 and §4 needed nothing. The
+README Status line no longer lists anything open on the writing side.
 
-Rules carried over from the operator:
-- Propose as diffs; do not edit the article until a proposal is approved.
-- One commit per section.
-- When the pass is complete, update the README Status "still open" sentence
-  (currently: voice in §1–§5, §8–§9) and remove it if nothing remains.
-
-## Remaining after the voice pass
+## Remaining
 
 | # | Item | Owner |
 |---|---|---|

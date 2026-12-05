@@ -69,5 +69,7 @@ as uncertain has since been checked by the shepherd against a primary source
 and recorded in `CLAIMS.md` (27 verified rows, each linked to a
 `REFERENCES.bib` key), which is authoritative. The article cites 25 of the 27
 rows; C15 and C27 are marked `verified, unused` in the ledger. §6 and §7 have
-had a flow pass after the last citation batch. Still open: an editorial
-read-through for voice in §1–§5 and §8–§9.
+had a flow pass after the last citation batch, and §1–§5 and §8–§9 an
+editorial read-through for voice. Nothing is open on the writing side; what
+remains is operator verification of `tests/test_figures.py` and a pinned
+`requirements.txt`.
