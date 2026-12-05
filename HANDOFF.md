@@ -23,6 +23,11 @@ Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by p
 
 | Commit | What |
 |---|---|
+| `36a0000` | REVIEW #6: BHNZ QMA/QCMA classical-oracle separation is **STOC 2026** (doi verified via arXiv page), no longer a preprint; arXiv:2602.09385 code-based reproof added as corroborating preprint; C12, bib (`bostanci2026qcma`, `huang2026advice`), §3, §7, adversarial index updated. `research/*.md` still say "2025 preprint" — historical helper notes, left as-is |
+| `6dcabd3` | REVIEW #8: banner keeps the shorthand; "— the shorthand, not the claim" added in the article header comment and README |
+| `b2dbbd8` `f830598` `2785122` `fe24ea0` `edfbded` `6c11bb3` `8d54c84` | REVIEW #7, one per topic: non-Clifford necessary-not-sufficient; matchgate assumptions; PEPS representation ≠ contraction (**new C29**, Schuch–Wolf–Verstraete–Cirac PRL 2007, #P-complete); AKS removed randomness not hardness (§6 and §7); sampling ≠ decision hardness; EC overhead polylog not constant; factoring has no classical lower bound |
+| `b709980` `4b75ca8` `3199618` | REVIEW #1 implication audit: §5 "different classes" → "different growth rates", best-known ≠ lower bound, no reliance on P≠BQP; §7 Raz–Tal no longer locates the obstacle, moat steelman no longer derives n* from P≠BQP; §8 step 9 keeps four claim-kinds apart |
+| `edbd4db` | REVIEW #3: §3 QCMA needs a verifier-usable certificate, not merely a succinct description |
 | `faebb99` | REVIEW #11 (partial): `.python-version` 3.13, `requires-python>=3.13`, `.github/workflows/tests.yml`, `tests/conftest.py` — `QUBITLESS_REQUIRE_DEPS=1` makes missing deps fail instead of skip |
 | `e0302ad` | REVIEW #5: `tests/test_citations.py` — article↔ledger↔bib integrity (stdlib-only) |
 | `fe42b17` | REVIEW #10: Fig1 BQP⊆QCMA edge; Fig4 uses `sustained_crossover` and raises rather than faking n*; Figs 3–6 stamped "ILLUSTRATIVE MODEL". **Figures NOT regenerated** — run `python src/figures.py` |
@@ -52,7 +57,8 @@ README Status line no longer lists anything open on the writing side.
 | 2 | Merge branch into local `main` | operator — PR [#1](https://github.com/hartsock/qubitless/pull/1) |
 | 3 | Delete this file once merged | operator |
 | 4 | `python src/figures.py` to regenerate figures after `fe42b17`; `python -m pytest` (now 6+9+8 tests incl. `test_crossover.py`) | operator — sandbox has no numpy |
-| 5 | REVIEW.md editorial items **1, 3, 7, 8** (implication audit of §5/§7/§8; quantum-witness wording; secondary math overstatements; banner equation) and **6** (literature refresh, needs web) | operator decision — proposals in the session report; nothing applied |
+| 5 | REVIEW.md editorial items 1, 3, 6, 7, 8 | **done** — see commit table; all REVIEW items now addressed except #11's remaining pieces (figure regeneration is #4 above) |
+| 6 | Confirm the full author list for `huang2026advice` (arXiv:2602.09385) — the abstract page only showed the submitting author; bib entry says "Huang, Andrew and others" | operator or next session with web access |
 
 ## Conventions worth knowing
 
