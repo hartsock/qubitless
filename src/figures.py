@@ -255,10 +255,15 @@ def fig5():
 def fig6():
     # Model: C_GPU = n^p (polynomial), C_QC = overhead * n^q.
     # R_C = C_GPU/C_QC = n^(p-q)/overhead ; here p=5, q=2 -> R_C = n^3/overhead.
-    n = np.logspace(0, 3, 400)               # log-spaced -> no banding on log axis
-    overhead = np.logspace(0, 9, 400)        # relative quantum implementation overhead
+    e_n = np.linspace(0, 3, 400)             # log10 n: log-spaced -> no banding on log axis
+    e_o = np.linspace(0, 9, 400)             # log10 relative quantum implementation overhead
+    n, overhead = 10.0 ** e_n, 10.0 ** e_o
     N, O = np.meshgrid(n, overhead)
-    logR = 3 * np.log10(N) - np.log10(O)     # log10 R_C
+    # log10 R_C from the exponents directly. Taking np.log10 of N and O adds
+    # CPU-dependent ulp noise (SIMD dispatch) exactly on the R_C = 1 contour,
+    # which changes the contour path, and so the SVG, between machines.
+    E_n, E_o = np.meshgrid(e_n, e_o)
+    logR = 3 * E_n - E_o
     fig, ax = plt.subplots(figsize=(7.6, 5.2))
     vmax = np.abs(logR).max()
     pc = ax.pcolormesh(N, O, logR, cmap="RdBu_r", vmin=-vmax, vmax=vmax,
