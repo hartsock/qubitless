@@ -9,7 +9,9 @@ Strategy (documented, deterministic):
   only run-dependent content matplotlib writes: the ``<metadata>`` block
   (``dc:date``, creator version) and surrounding whitespace. Any other change —
   a different plot, stale constants, an unrelated image dropped in with the
-  right filename — fails the test.
+  right filename — fails the test. On macOS, Figure 6's inline PNGs can use
+  different compression. Compare their decoded RGBA pixels at full precision
+  while retaining the same comparison of the surrounding vector content.
 * **Label check.** Figures 3–6 must each carry the illustrative-model stamp as
   a literal ``<text>`` node in both the generated and the committed SVG;
   Figures 1, 2 and 7 must not (they are diagrams, not models).
@@ -17,7 +19,10 @@ Strategy (documented, deterministic):
 Skipped when numpy/matplotlib are absent unless ``QUBITLESS_REQUIRE_DEPS=1``,
 in which case the missing dependency is a hard failure (see conftest.py).
 """
+import base64
+import hashlib
 import importlib.util
+import io
 import pathlib
 import re
 import sys
@@ -28,6 +33,7 @@ from conftest import require_or_skip
 
 np = require_or_skip("numpy")
 mpl = require_or_skip("matplotlib")
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GENERATOR = ROOT / "src" / "figures.py"
@@ -57,6 +63,21 @@ def normalize_svg(text: str) -> str:
     text = _METADATA.sub("", text)
     text = _WS.sub("><", text)
     return text.strip()
+
+
+def normalize_inline_pngs(svg: str) -> str:
+    """Canonicalize only Matplotlib's inline PNG payload and its derived ID."""
+    pattern = r'(<image xlink:href="data:image/png;base64,\s*)([^"]+)(" id=")image[0-9a-f]{10}(")'
+
+    def pixel_signature(match):
+        png = base64.b64decode(match[2], validate=True)
+        with Image.open(io.BytesIO(png)) as raster:
+            assert raster.format == "PNG" and raster.mode == "RGBA"
+            digest = hashlib.sha256(raster.tobytes()).hexdigest()
+            signature = f"{raster.width}x{raster.height}-{digest}"
+        return f"{match[1]}{signature}{match[3]}image{digest}{match[4]}"
+
+    return re.sub(pattern, pixel_signature, svg)
 
 
 def load_generator():
@@ -99,6 +120,8 @@ def test_committed_svg_matches_generator_content(generated, name):
     svg, _ = generated
     fresh = normalize_svg((svg / f"{name}.svg").read_text(encoding="utf-8"))
     committed = normalize_svg((COMMITTED_SVG / f"{name}.svg").read_text(encoding="utf-8"))
+    if sys.platform == "darwin" and name == "fig6_phase_diagram":
+        committed, fresh = normalize_inline_pngs(committed), normalize_inline_pngs(fresh)
     assert committed == fresh, (
         f"{name}.svg differs from generator output — regenerate with "
         f"`python src/figures.py` and commit, or revert the stray file")
@@ -136,3 +159,18 @@ def test_normalizer_only_strips_metadata():
     c = "<svg><g><text>y</text></g></svg>"
     assert normalize_svg(a) == normalize_svg(b)
     assert normalize_svg(a) != normalize_svg(c)
+
+
+def test_inline_png_comparison_preserves_pixels_and_geometry():
+    def svg(color, compression, image_id):
+        buffer = io.BytesIO()
+        Image.new("RGBA", (4, 4), color).save(buffer, format="PNG", compress_level=compression)
+        payload = base64.b64encode(buffer.getvalue()).decode("ascii")
+        return f'<image xlink:href="data:image/png;base64,{payload}" id="image{image_id}" x="2"/>'
+
+    original = svg("red", 0, "aaaaaaaaaa")
+    repacked = svg("red", 9, "bbbbbbbbbb")
+    assert original != repacked
+    assert normalize_inline_pngs(original) == normalize_inline_pngs(repacked)
+    assert normalize_inline_pngs(original) != normalize_inline_pngs(svg("blue", 0, "cccccccccc"))
+    assert normalize_inline_pngs(original) != normalize_inline_pngs(original.replace('x="2"', 'x="3"'))
