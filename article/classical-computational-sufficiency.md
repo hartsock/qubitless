@@ -609,8 +609,9 @@ care, and Gidney then revised below one million qubits in 2025 [C8]. Today's
 largest processors hold on the order of a thousand noisy physical qubits —
 IBM's 1121-qubit Condor — with no fault-tolerant logical algorithm
 demonstrated at scale [C20]. The steelman observes: error-correction overhead
-is *polynomial* overhead. It
-multiplies a constant; it cannot change any complexity class; and the estimate
+is *polynomial* overhead. More precisely, it is polylogarithmic in the target
+error and in the circuit size, so it grows — slowly — with the problem, and
+is not literally a constant; but it cannot change any complexity class, and the estimate
 dropped twenty-fold in six years purely from better software and architecture.
 Even `P ≠ BQP`, if proven, would not by itself place `n*` anywhere — a class
 separation says nothing about constants — but for the specific algorithms
