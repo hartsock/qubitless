@@ -3,7 +3,7 @@
 Durable state for stopping and restarting work on this repo. Update this file
 whenever a work item changes state; delete it when the branch is merged.
 
-Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi.
+Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by pi; figures + huang author list confirmed by agent (2026-12-05).
 
 ## Status at a glance
 
@@ -16,15 +16,12 @@ sources before editing them. The first round's text survives in history at
 
 Handed off to the next session / operator:
 
-1. **Figures — DONE.** `figures/` regenerated at `dc33b52` after `fe42b17`
-   changed the generator (Fig 1 BQP⊆QCMA edge, Fig 4 via
-   `sustained_crossover`, Figs 3–6 "ILLUSTRATIVE MODEL" stamp). In this repo's
-   `.venv` numpy/matplotlib/pytest are present, so it ran here (not just on the
-   operator's machine): `python -m pytest` = **30 passed** across
-   `test_claims`, `test_citations`, `test_crossover`, `test_figures`, and
-   `QUBITLESS_REQUIRE_DEPS=1` (CI mode) also passes. The ledger (Claims.md)
-   needs no edit for figure regen — no article claim changed.
-2. `huang2026advice` author list unconfirmed (see Remaining #3).
+**Step 1 (figures + tests) and step 3 (huang author list) are DONE**
+(`dc33b52`, `3c23f3a`). The only open item is the second review round:
+
+1. **Second review round.** Operator writes the new review into the now-empty
+   `REVIEW.md`; next session commits it for record, then one commit per item,
+   verifying ledger rows against primary sources before editing them.
 
 ## Where things are
 
@@ -76,13 +73,14 @@ README Status line no longer lists anything open on the writing side.
 |---|---|---|
 | ~~1~~ | `python src/figures.py` + `python -m pytest` — **done** (`dc33b52`, 30 passed incl. CI mode). Figures regenerated, no ledger change needed. |
 | 2 | Second review round: operator writes it into the now-empty `REVIEW.md`; next session commits it for record, then one commit per item | operator writes it; next session works it |
-| ~~3~~ | `huang2026advice` author list — **done** (`b0...`). Confirmed via the arXiv API: arXiv:2602.09385v2 is *Separating Quantum and Classical Advice with Good Codes*, authors **Bostanci, Huang & Vaikuntanathan**. Bib + C12 source updated; 30 tests still pass. |
+| ~~3~~ | `huang2026advice` author list — **done** (`3c23f3a`). Confirmed via the arXiv API: arXiv:2602.09385v2 is *Separating Quantum and Classical Advice with Good Codes*, authors **Bostanci, Huang & Vaikuntanathan**. Bib + C12 source updated; 30 tests still pass. |
 | 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
 | 5 | Delete this file once merged | operator |
 
 Closed: `requirements.txt` pinned (`10f5984`); all first-round `REVIEW.md`
 items 1–10 and the actionable part of 11 (see commit table); `REVIEW.md`
-emptied (`b343c5d`); figures regenerated and full suite green (`dc33b52`).
+emptied (`b343c5d`); figures regenerated and full suite green (`dc33b52`);
+`huang2026advice` author list confirmed (`3c23f3a`).
 
 ## Conventions worth knowing
 
