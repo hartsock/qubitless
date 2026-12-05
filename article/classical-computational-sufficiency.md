@@ -410,9 +410,13 @@ DiVincenzo [C18], under their own fine print: nearest-neighbour gates on a
 line, product-state inputs, and single-qubit measurements; relax the
 geometry or the measurement model and the simulability can disappear. So entanglement by itself is not the resource. Tensor
 networks exploit the complementary observation: when a computation's
-entanglement stays limited, the state has a small classical description and
-can be contracted efficiently — matrix product states in one dimension, and
-Verstraete and Cirac's projected entangled-pair states beyond it [C16]. This
+entanglement stays limited, the state has a small classical description —
+matrix product states in one dimension, and Verstraete and Cirac's projected
+entangled-pair states beyond it [C16]. Representation and contraction are
+separate questions, though: an MPS can be contracted efficiently, but exact
+contraction of a general PEPS is `#P`-hard [C29], and the practical algorithms are
+approximate ones that work because physical states are far from the worst
+case. This
 is not only an asymptotic curiosity — Oh, Liu, Alexeev, Fefferman, and Jiang
 used a classical tensor-network algorithm to simulate the actual high-loss
 Gaussian
