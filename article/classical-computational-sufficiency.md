@@ -12,8 +12,10 @@ advantage and practical advantage.*
 
 <!-- Header equation (rendered as the post banner):
      { P = BQP ; NP = QCMA }  =>  Classical ≡_poly Quantum
-     Provocative shorthand for a theoretical conjecture paired with an
-     independent engineering hypothesis. -->
+     Render beneath it, smaller:  "— the shorthand, not the claim."
+     The first arrow is a conjecture; the leap from there to "GPU ≈ QC" is an
+     independent engineering hypothesis and is NOT implied by it. §2 and §3
+     unpack this; the banner must not be read as a derivation. -->
 
 ## 1. A provocative computational intuition
 

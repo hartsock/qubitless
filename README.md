@@ -12,6 +12,10 @@ outcomes emerge.
 The essay unpacks a deliberately provocative shorthand —
 
 > P = BQP and NP = QCMA ⟹ Classical ≡_poly Quantum ⟹ GPU ≈ QC
+>
+> *— the shorthand, not the claim.* The first arrow is a conjecture; the
+> second is not an implication at all but an independent engineering
+> hypothesis, and the essay's whole point is that it must be argued separately.
 
 — into a theoretical conjecture (about polynomial-time equivalence) paired with
 an *independent* engineering hypothesis (that existing massively parallel
