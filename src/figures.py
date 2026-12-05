@@ -49,6 +49,8 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "axes.titlesize": 12,
     "svg.fonttype": "none",
+    # Stable element IDs across independent Python processes.
+    "svg.hashsalt": "qubitless-v1",
 })
 
 
