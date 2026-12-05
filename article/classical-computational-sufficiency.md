@@ -553,18 +553,19 @@ and materials*, this objection demands to know how.
 Two limits keep it honest. First, QMA-completeness constrains quantum
 computers exactly as hard as it constrains classical ones — nobody expects an
 efficient algorithm on either side, so this cannot be an argument *for*
-waiting for quantum hardware. Second, completeness is worst-case. For 1D gapped
-Hamiltonians the worst case is already classical: Landau, Vazirani, and Vidick
-find the ground state in polynomial time [C17]. The instances
-chemists actually meet are not adversarial constructions, and the
-dequantization catalog of §6 exists precisely because real structure keeps
-turning out to be classically exploitable. This objection marks the terrain
-where the sufficiency hypothesis should expect its hardest fights — not where
-it has lost. The sharpest version of it is not about ground states at all:
+waiting for quantum hardware. Second, completeness is worst-case, and the
+worst case is already classical in one dimension: for 1D gapped Hamiltonians,
+Landau, Vazirani, and Vidick find the ground state in polynomial time [C17].
+The instances chemists actually meet are not adversarial constructions, and
+the dequantization catalog of §6 exists precisely because real structure keeps
+turning out to be classically exploitable.
+
+The sharpest version of this objection is not about ground states at all.
 Huang and colleagues prove a noise-robust quantum advantage for *learning from
 quantum experiments*, demonstrated to 40 qubits [C24]. But its input is the
-quantum system itself, not classical data — exactly the boundary §6 draws, and
-one a GPU was never going to cross.
+quantum system itself, not classical data — exactly the boundary §6 draws.
+This objection marks the terrain where the sufficiency hypothesis should
+expect its hardest fights — not where it has lost.
 
 ### The engineering moat, wielded backward
 
