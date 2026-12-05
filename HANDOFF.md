@@ -7,22 +7,24 @@ Last updated: 2026-12-05 by newt-agent (claude-fable-5-1); requirements pin by p
 
 ## Status at a glance
 
-Every item in `REVIEW.md` (the first external review) is addressed on this
-branch. The operator is preparing a **second round of review**; expect a new
-review file (or a revised `REVIEW.md`) and treat it the way the first was
-handled: commit it for record, then one commit per item, verifying ledger
-rows against primary sources before editing them.
+Every item of the first external review is addressed on this branch, and
+`REVIEW.md` has been **emptied** (`b343c5d`) so the operator can generate
+round two in place. When the new review lands, handle it as before: commit it
+for record, then one commit per item, verifying ledger rows against primary
+sources before editing them. The first round's text survives in history at
+`a1cf23c`.
 
-Pending before that round is meaningful:
+Handed off to the next session / operator:
 
 1. **Figures are stale.** `figures/` was last regenerated at `8a397b3`, before
    `fe42b17` changed the generator (Fig 1 BQP⊆QCMA edge, Fig 4 via
    `sustained_crossover`, Figs 3–6 "ILLUSTRATIVE MODEL" stamp). Run
    `python src/figures.py` and commit the 14 files. Sandbox has no numpy.
 2. `python -m pytest` — 23 tests across `test_claims`, `test_citations`,
-   `test_crossover`, `test_figures`. Ledger tests pass in the sandbox; the
-   numpy-backed ones last passed 8/8 on the operator's machine before
-   `test_crossover.py` existed.
+   `test_crossover`, `test_figures`. Ledger tests pass in the sandbox. The
+   numpy-backed suite last passed 8/8 on the operator's machine at
+   `10f5984`, **before** `test_crossover.py` and the `test_figures.py`
+   changes in `fe42b17`; rerun to confirm those.
 3. `huang2026advice` author list unconfirmed (see Remaining #3).
 
 ## Where things are
@@ -33,11 +35,10 @@ Pending before that round is meaningful:
 - **Tree:** clean at `HEAD` (see git log). `.scratch/` is untracked session scratch and
   can be ignored.
 - **Commit cadence:** one commit per item / per section. No batching.
-- **Tests:** `python3 tests/test_claims.py` passes (bibkey orphan check,
-  ledger structure). `tests/test_figures.py` is **unverified** — the agent's
-  sandbox cannot build a venv. Operator runs
-  `pip install -r requirements.txt && python -m pytest tests/`, then
-  `pip freeze > requirements.txt` to turn the dependency floors into a pin.
+- **Tests:** `python3 tests/test_claims.py` and `tests/test_citations.py`
+  pass in the sandbox (stdlib-only). `requirements.txt` is a real pin as of
+  `10f5984`; `python -m pytest` on the operator's machine is the check for
+  `test_crossover.py` and `test_figures.py`, which the sandbox cannot run.
 
 ## Done on this branch (newest first)
 
@@ -74,14 +75,14 @@ README Status line no longer lists anything open on the writing side.
 | # | Item | Owner |
 |---|---|---|
 | 1 | `python src/figures.py` to regenerate figures after `fe42b17`; `python -m pytest` (23 tests incl. `test_crossover.py`) | operator — sandbox has no numpy |
-| 2 | Second review round: commit the new review for record, then one commit per item | operator writes it; next session works it |
+| 2 | Second review round: operator writes it into the now-empty `REVIEW.md`; next session commits it for record, then one commit per item | operator writes it; next session works it |
 | 3 | Confirm the full author list for `huang2026advice` (arXiv:2602.09385) — the abstract page only showed the submitting author; bib entry says "Huang, Andrew and others" | operator or next session with web access |
 | 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
 | 5 | Delete this file once merged | operator |
 
-Closed: `tests/test_figures.py` verified and `requirements.txt` pinned
-(`10f5984`); all `REVIEW.md` items 1–10 and the actionable part of 11 (see
-commit table).
+Closed: `requirements.txt` pinned (`10f5984`); all first-round `REVIEW.md`
+items 1–10 and the actionable part of 11 (see commit table); `REVIEW.md`
+emptied (`b343c5d`).
 
 ## Conventions worth knowing
 
