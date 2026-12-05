@@ -322,15 +322,22 @@ speedup" is a Level II sentence that says nothing about whether anyone should
 wait for the hardware.
 
 Putting these together suggests a picture I want to hold onto — call it a
-*sufficiency phase diagram* (Figure 6, synthetic): one axis is problem size
-`n`, the other is the structural "quantumness" of an instance family — how much
+*sufficiency phase diagram* (Figure 6, synthetic). The implemented version is
+deliberately crude: one axis is problem size `n`, the other is the relative
+quantum implementation overhead `h` — the constant factor that error
+correction, slow gates, and state preparation put in front of the quantum
+algorithm. With a toy cost model of `n⁵` classical against `h·n²` quantum, the
+cost ratio is `R_C(n, h) = n³ / h`, and the curve `R_C = 1` partitions the
+plane into a region where today's classical hardware suffices and a region
+where quantum wins. A workload is a trajectory through this plane, and the
+engineering question is whether it crosses the frontier at a reachable,
+affordable point. What the figure does *not* plot — and what a serious version
+would need — is the structural "quantumness" of an instance family: how much
 entanglement it builds, how many non-Clifford resources it consumes, how
-low-rank its data is. The curve `R_C = 1` partitions the plane into a region
-where today's classical hardware suffices and a region where quantum wins. A
-workload is a trajectory through this plane, and the engineering question is
-whether it crosses the frontier at a reachable, affordable point. The diagram
-is not a result. But it names what would need to be measured, and its vertical
-axis is exactly what the next section is about.
+low-rank its data is. That axis is the real one; overhead is just the part of
+it we can currently put a number on. The diagram is not a result. But it names
+what would need to be measured, and its missing axis is exactly what the next
+section is about.
 
 
 ![Log-log plot of n^2 versus n^5.](../figures/png/fig3_equal_class_unequal_cost.png)
@@ -347,7 +354,7 @@ axis is exactly what the next section is about.
 
 ![Heatmap of log10 of the cost ratio over problem size and quantum overhead, with an R_C = 1 contour.](../figures/png/fig6_phase_diagram.png)
 
-*Figure 6. A sufficiency phase diagram: where classical hardware already wins, as problem size and quantum overhead vary (illustrative model).*
+*Figure 6. A sufficiency phase diagram: where classical hardware already wins, as problem size `n` and relative quantum overhead `h` vary. Toy model `R_C(n, h) = n³ / h`; the `R_C = 1` contour is the frontier (illustrative model).*
 
 ## 6. Dequantization: discovering the missing mathematics
 
