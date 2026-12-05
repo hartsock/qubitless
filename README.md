@@ -31,8 +31,10 @@ conflate, and insists the third can hold even if the second is false.
 | `src/figures.py` | Reproducible figure generator (Python / NumPy / Matplotlib); see *Regenerating the figures* below. |
 | `figures/` | Exported SVG and PNG, one pair per article figure. |
 | `tests/` | Smoke test that the figures regenerate; ledger ↔ bibliography cross-check. |
-| `notebooks/`, `data/` | Reserved (currently empty). Synthetic figure parameters live inline in `src/figures.py`. |
-| `drafts/` | Superseded section drafts, kept for history; not referenced by the article. |
+| `archive/` | Superseded section drafts, kept for history; not referenced by the article. |
+
+Synthetic figure parameters live inline in `src/figures.py`; there is no
+separate data directory.
 
 ## Claims discipline
 

@@ -9,9 +9,6 @@ dependencies = [
   "matplotlib",
 ]
 
-[project.optional-dependencies]
-notebooks = ["jupyter", "ipykernel"]
-
 [tool.setuptools]
 packages = ["qubitless"]
 package-dir = {"qubitless" = "src"}
