@@ -8,7 +8,9 @@ result/measurement), `synthetic` (illustrative model or figure), `engineering`
 
 **Status:** every row below is `verified` — its citation was confirmed by the
 shepherd against a primary source. (The first-pass helper flags of "uncertain"
-have all been resolved.)
+have all been resolved.) Rows marked `verified, unused` are confirmed but not
+cited by the article; they are kept so the verification is not redone, and
+must not be read as essay support.
 
 The research notes in `research/` are the raw helper output (kimi-k3, no web
 access); this ledger is the verified distillation. The shepherd checks every
@@ -43,7 +45,7 @@ ID is deliberately absent and is not reused.
 | C12 | There is a *quantum* oracle U with QMA^U ≠ QCMA^U; a *classical*-oracle separation was left open (Conjecture 1.4). A distributional classical-oracle separation is now known; a full classical-oracle separation is a 2025 preprint. | theorem (relativized) | Aaronson & Kuperberg, Theory of Computing 3, 2007, 129–157 (arXiv:quant-ph/0604056); Natarajan & Nirkhe, CCC 2023 (arXiv:2210.15380, distributional); Bostanci–Haferkamp–Nirkhe–Zhandry, arXiv:2511.09551 (2025 **preprint**) | verified | aaronson2007qmaqcma; natarajan2023qcma; bostanci2025qcma |
 | C13 | PRIMES is in P — a deterministic, unconditional poly-time primality test. A "believed-hard" number-theoretic problem that fell; a cautionary case. | theorem | Agrawal, Kayal & Saxena, *Annals of Mathematics* 160(2):781–793, 2004 | verified | aks2004 |
 | C14 | A classical tensor-network algorithm simulates existing (high-loss) experimental Gaussian BosonSampling devices, undercutting their quantum-advantage claims. | empirical | Oh, Liu, Alexeev, Fefferman & Jiang, *Nature Physics* 2024 (DOI 10.1038/s41567-024-02535-8; arXiv:2306.03709) | verified | oh2024gbs |
-| C15 | Under suitable circuit-hardness assumptions, randomized verification derandomizes: BPP = P (Impagliazzo–Wigderson) and the AM/MA hierarchy collapses toward NP. *Background, not load-bearing.* | theorem (conditional) | Impagliazzo & Wigderson, STOC 1997; Klivans & van Melkebeek, SIAM J. Comput. 31(5), 2002 | verified | impagliazzo1997; klivans2002 |
+| C15 | Under suitable circuit-hardness assumptions, randomized verification derandomizes: BPP = P (Impagliazzo–Wigderson) and the AM/MA hierarchy collapses toward NP. *Background, not load-bearing.* | theorem (conditional) | Impagliazzo & Wigderson, STOC 1997; Klivans & van Melkebeek, SIAM J. Comput. 31(5), 2002 | verified, unused | impagliazzo1997; klivans2002 |
 
 | C16 | Projected entangled-pair states (PEPS) classically represent 2D+ many-body quantum states, extending matrix product states; a founding tensor-network method. | theorem/method | Verstraete & Cirac, arXiv:cond-mat/0407066, 2004 (**preprint**, widely cited) | verified | verstraete2004peps |
 | C17 | The ground state of a 1D gapped local Hamiltonian can be found in classical polynomial time (as a poly-bond-dimension MPS); the 1D area law puts it in NP and gives a subexponential algorithm. | theorem | Landau, Vazirani & Vidick, *Nature Physics* 11, 2015 (arXiv:1307.5143); Arad, Kitaev, Landau & Vazirani (area law) | verified | lvv2015 |
@@ -56,7 +58,7 @@ ID is deliberately absent and is not reused.
 | C24 | A provable, noise-robust quantum advantage exists for *learning from experiments* (predicting properties of quantum systems from few experiments), demonstrated to 40 qubits. | empirical | Huang, Broughton, Cotler, Chen, Li, Mohseni, Neven, Babbush, Kueng, Preskill, McClean, *Science* 376:1182–1186, 2022 (arXiv:2112.00778) | verified | huang2022experiments |
 | C25 | An improved quantum-inspired classical linear-regression algorithm shows the quantum speedup in the QRAM-input setting is at most ~a factor of 12. | theorem | Gilyén, Song & Tang, *Quantum* 6:754, 2022 (arXiv:2009.07268) | verified | gilyen2022regression |
 | C26 | Cheap, asymptotically scalable *passive* QRAM is unlikely with existing proposals; input-access assumptions behind many "quantum speedups" carry real fault-tolerant overhead. | interpretation | Jaques & Rattew, *QRAM: A Survey and Critique*, arXiv:2305.10310, 2023 | verified | jaques2023qram |
-| C27 | The simplex method has exponential worst-case running time for standard pivot rules — a classic case of a method efficient in practice yet exponential in the worst case. | theorem | Klee & Minty, *How good is the simplex algorithm?*, Inequalities III, 1972 | verified | kleeminty1972 |
+| C27 | The simplex method has exponential worst-case running time for standard pivot rules — a classic case of a method efficient in practice yet exponential in the worst case. | theorem | Klee & Minty, *How good is the simplex algorithm?*, Inequalities III, 1972 | verified, unused | kleeminty1972 |
 
 All first-pass helper flags have been resolved against primary sources.
 Two caveats are recorded honestly: (a) a *full* classical-oracle separation of
