@@ -76,7 +76,7 @@ README Status line no longer lists anything open on the writing side.
 |---|---|---|
 | ~~1~~ | `python src/figures.py` + `python -m pytest` — **done** (`dc33b52`, 30 passed incl. CI mode). Figures regenerated, no ledger change needed. |
 | 2 | Second review round: operator writes it into the now-empty `REVIEW.md`; next session commits it for record, then one commit per item | operator writes it; next session works it |
-| 3 | Confirm the full author list for `huang2026advice` (arXiv:2602.09385) — the abstract page only showed the submitting author; bib entry says "Huang, Andrew and others" | operator or next session with web access |
+| ~~3~~ | `huang2026advice` author list — **done** (`b0...`). Confirmed via the arXiv API: arXiv:2602.09385v2 is *Separating Quantum and Classical Advice with Good Codes*, authors **Bostanci, Huang & Vaikuntanathan**. Bib + C12 source updated; 30 tests still pass. |
 | 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
 | 5 | Delete this file once merged | operator |
 
