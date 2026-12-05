@@ -55,3 +55,25 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -x -q
+      # Canonical rendering environment for the committed figures: this job
+      # (ubuntu-latest, Python per .python-version, requirements.txt). Render
+      # into a separate directory, never over figures/, so the content check
+      # above still compares against what is committed. To regenerate, copy
+      # the canonical-figures artifact into figures/ and commit it.
+      - name: Render canonical figures
+        if: always()
+        run: |
+          mkdir -p canonical/svg canonical/png
+          python - <<'PY'
+          import importlib.util, pathlib
+          spec = importlib.util.spec_from_file_location("figs", "src/figures.py")
+          m = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          m.SVG, m.PNG = pathlib.Path("canonical/svg"), pathlib.Path("canonical/png")
+          m.main()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical-figures
+          path: canonical/
