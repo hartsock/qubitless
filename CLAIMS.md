@@ -34,9 +34,18 @@ access); this ledger is the verified distillation. The shepherd checks every
 | C14 | A classical tensor-network algorithm simulates existing (high-loss) experimental Gaussian BosonSampling devices, undercutting their quantum-advantage claims. | empirical | Oh, Liu, Alexeev, Fefferman & Jiang, *Nature Physics* 2024 (DOI 10.1038/s41567-024-02535-8; arXiv:2306.03709) | verified |
 | C15 | Under suitable circuit-hardness assumptions, randomized verification derandomizes: BPP = P (Impagliazzo–Wigderson) and the AM/MA hierarchy collapses toward NP. *Background, not load-bearing.* | theorem (conditional) | Impagliazzo & Wigderson, STOC 1997; Klivans & van Melkebeek, SIAM J. Comput. 31(5), 2002 | verified |
 
+| C16 | Projected entangled-pair states (PEPS) classically represent 2D+ many-body quantum states, extending matrix product states; a founding tensor-network method. | theorem/method | Verstraete & Cirac, arXiv:cond-mat/0407066, 2004 (**preprint**, widely cited) | verified |
+| C17 | The ground state of a 1D gapped local Hamiltonian can be found in classical polynomial time (as a poly-bond-dimension MPS); the 1D area law puts it in NP and gives a subexponential algorithm. | theorem | Landau, Vazirani & Vidick, *Nature Physics* 11, 2015 (arXiv:1307.5143); Arad, Kitaev, Landau & Vazirani (area law) | verified |
+| C18 | Noninteracting-fermion / matchgate circuits are classically simulable in polynomial time. | theorem | Valiant, SIAM J. Comput. 31(4), 2002; Terhal & DiVincenzo, Phys. Rev. A 65:032325, 2002; Knill, arXiv:quant-ph/0108033, 2001 | verified |
+| C19 | Classical learners trained on data can match quantum ML models on some classically-hard problems; a prediction-error framework bounds where a quantum learning advantage can exist. | empirical | Huang, Broughton, Mohseni et al., *Nature Communications* 12:2631, 2021 (arXiv:2011.01938) | verified |
+| C20 | Near-term quantum hardware is ~10^3 noisy physical qubits (e.g. IBM Condor, 1121 qubits, 2023) with no fault-tolerant logical algorithm demonstrated at scale — orders of magnitude below the millions of physical qubits in FT factoring estimates (C8). | empirical | IBM Quantum Summit, Dec 2023 (Condor 1121-qubit processor) | verified |
+
 All helper-flagged `UNVERIFIED` rows have been resolved against primary sources.
-The one item that is genuinely not yet settled in the literature — a *full*
-classical-oracle separation of QMA and QCMA — is cited as a 2025 **preprint**
-(C12) and must be presented as such, not as an established theorem.
+Two caveats are recorded honestly: (a) a *full* classical-oracle separation of
+QMA and QCMA is only a 2025 **preprint** (C12), presented as such; and (b) the
+Fowler et al. 2012 surface-code paper is verified, but its oft-quoted ~10^9
+physical-qubit factoring figure (research note 03, FT-8) was **not** confirmed by
+source check — the article uses the verified Gidney-Ekerå 20M-qubit estimate (C8)
+instead, and the ~10^9 number is not used.
 
 See `research/0{1,2,3}-*.md` for the full helper ledgers this was distilled from.

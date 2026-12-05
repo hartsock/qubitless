@@ -1,7 +1,10 @@
-> **RESOLVED:** This is raw first-pass helper output (kimi-k3, no web access). Every
-> `UNVERIFIED`/low-confidence item below has since been checked by the shepherd against
-> primary sources; the authoritative, verified result is **`CLAIMS.md`** (15 verified
-> rows, no open UNVERIFIED). Read this note for reasoning; cite from `CLAIMS.md`.
+> **RESOLVED (with one caveat):** This is raw first-pass helper output (kimi-k3,
+> no web access). Every `UNVERIFIED`/low-confidence item below was checked by the
+> shepherd against primary sources and recorded in **`CLAIMS.md`** (20 verified
+> rows). One exception: the Fowler et al. 2012 `~10^9` physical-qubit factoring
+> figure (note 03, FT-8) could not be confirmed — the paper is real, that number
+> is not used; the article uses the verified Gidney-Ekerå 20M-qubit estimate.
+> `CLAIMS.md` is authoritative: read these notes for reasoning, cite from it.
 
 # Slice 02 — Dequantization and Quantum-Inspired Classical Algorithms
 
