@@ -16,16 +16,15 @@ sources before editing them. The first round's text survives in history at
 
 Handed off to the next session / operator:
 
-1. **Figures are stale.** `figures/` was last regenerated at `8a397b3`, before
-   `fe42b17` changed the generator (Fig 1 BQP⊆QCMA edge, Fig 4 via
-   `sustained_crossover`, Figs 3–6 "ILLUSTRATIVE MODEL" stamp). Run
-   `python src/figures.py` and commit the 14 files. Sandbox has no numpy.
-2. `python -m pytest` — 23 tests across `test_claims`, `test_citations`,
-   `test_crossover`, `test_figures`. Ledger tests pass in the sandbox. The
-   numpy-backed suite last passed 8/8 on the operator's machine at
-   `10f5984`, **before** `test_crossover.py` and the `test_figures.py`
-   changes in `fe42b17`; rerun to confirm those.
-3. `huang2026advice` author list unconfirmed (see Remaining #3).
+1. **Figures — DONE.** `figures/` regenerated at `dc33b52` after `fe42b17`
+   changed the generator (Fig 1 BQP⊆QCMA edge, Fig 4 via
+   `sustained_crossover`, Figs 3–6 "ILLUSTRATIVE MODEL" stamp). In this repo's
+   `.venv` numpy/matplotlib/pytest are present, so it ran here (not just on the
+   operator's machine): `python -m pytest` = **30 passed** across
+   `test_claims`, `test_citations`, `test_crossover`, `test_figures`, and
+   `QUBITLESS_REQUIRE_DEPS=1` (CI mode) also passes. The ledger (Claims.md)
+   needs no edit for figure regen — no article claim changed.
+2. `huang2026advice` author list unconfirmed (see Remaining #3).
 
 ## Where things are
 
@@ -44,6 +43,7 @@ Handed off to the next session / operator:
 
 | Commit | What |
 |---|---|
+| `dc33b52` | Regenerate all figures after `fe42b17` generator change; 30 tests pass (incl. test_crossover/test_figures) in `.venv`, CI mode (QUBITLESS_REQUIRE_DEPS=1) passes |
 | `36a0000` | REVIEW #6: BHNZ QMA/QCMA classical-oracle separation is **STOC 2026** (doi verified via arXiv page), no longer a preprint; arXiv:2602.09385 code-based reproof added as corroborating preprint; C12, bib (`bostanci2026qcma`, `huang2026advice`), §3, §7, adversarial index updated. `research/*.md` still say "2025 preprint" — historical helper notes, left as-is |
 | `6dcabd3` | REVIEW #8: banner keeps the shorthand; "— the shorthand, not the claim" added in the article header comment and README |
 | `b2dbbd8` `f830598` `2785122` `fe24ea0` `edfbded` `6c11bb3` `8d54c84` | REVIEW #7, one per topic: non-Clifford necessary-not-sufficient; matchgate assumptions; PEPS representation ≠ contraction (**new C29**, Schuch–Wolf–Verstraete–Cirac PRL 2007, #P-complete); AKS removed randomness not hardness (§6 and §7); sampling ≠ decision hardness; EC overhead polylog not constant; factoring has no classical lower bound |
@@ -74,7 +74,7 @@ README Status line no longer lists anything open on the writing side.
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | `python src/figures.py` to regenerate figures after `fe42b17`; `python -m pytest` (23 tests incl. `test_crossover.py`) | operator — sandbox has no numpy |
+| ~~1~~ | `python src/figures.py` + `python -m pytest` — **done** (`dc33b52`, 30 passed incl. CI mode). Figures regenerated, no ledger change needed. |
 | 2 | Second review round: operator writes it into the now-empty `REVIEW.md`; next session commits it for record, then one commit per item | operator writes it; next session works it |
 | 3 | Confirm the full author list for `huang2026advice` (arXiv:2602.09385) — the abstract page only showed the submitting author; bib entry says "Huang, Andrew and others" | operator or next session with web access |
 | 4 | Merge branch into local `main` — PR [#1](https://github.com/hartsock/qubitless/pull/1) | operator |
@@ -82,7 +82,7 @@ README Status line no longer lists anything open on the writing side.
 
 Closed: `requirements.txt` pinned (`10f5984`); all first-round `REVIEW.md`
 items 1–10 and the actionable part of 11 (see commit table); `REVIEW.md`
-emptied (`b343c5d`).
+emptied (`b343c5d`); figures regenerated and full suite green (`dc33b52`).
 
 ## Conventions worth knowing
 
