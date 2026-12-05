@@ -543,7 +543,9 @@ and materials*, this objection demands to know how.
 Two limits keep it honest. First, QMA-completeness constrains quantum
 computers exactly as hard as it constrains classical ones — nobody expects an
 efficient algorithm on either side, so this cannot be an argument *for*
-waiting for quantum hardware. Second, completeness is worst-case. The instances
+waiting for quantum hardware. Second, completeness is worst-case. For 1D gapped
+Hamiltonians the worst case is already classical: Landau, Vazirani, and Vidick
+find the ground state in polynomial time [C17]. The instances
 chemists actually meet are not adversarial constructions, and the
 dequantization catalog of §6 exists precisely because real structure keeps
 turning out to be classically exploitable. This objection marks the terrain
