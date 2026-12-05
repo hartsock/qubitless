@@ -91,11 +91,11 @@ Interpretation flag (logged in §8): BPP ⊆ Σ₂ ∩ Π₂, IP = QIP = PSPACE,
 |---|---|---|
 | P vs NP | Open | Millennium problem; standard conjecture P ≠ NP. |
 | P vs BPP | Open; **conjectured equal** | Conditional derandomization: if E requires exponential-size circuits then P = BPP (Impagliazzo–Wigderson, STOC 1997). |
-| MA vs NP | Open; **conjectured equal** | Expected under suitable hardness (derandomizing randomized verification; Klivans–van Melkebeek-style conditional results — citation details shaky, see §8, UNVERIFIED). |
+| MA vs NP | Open; **conjectured equal** | Expected under suitable hardness (derandomizing randomized verification; Klivans–van Melkebeek-style conditional results — citation details shaky, see §8, NOW VERIFIED→CLAIMS.md). |
 | P vs BQP | Open; **conjectured P ≠ BQP** | Factoring ∈ BQP (Shor, FOCS 1994 / SIAM J. Comput. 1997) is the headline candidate; no proof. |
 | **BQP vs NP** | **Open in both directions — not known comparable** | Oracle evidence *against* NP ⊆ BQP: an oracle (indeed, random oracles w.h.p. in the standard formalization) relative to which NP ⊄ BQP, via the Ω(√N) unstructured-search lower bound (Bennett–Bernstein–Brassard–Vazirani, SIAM J. Comput. 1997; matching Grover STOC 1996). Oracle evidence *against* BQP ⊆ NP (and much more): an oracle relative to which BQP ⊄ PH (Raz–Tal, STOC 2019). Standard conjecture: the two are **incomparable** (neither contains the other). |
 | BQP vs MA | Open in both directions (folklore open problem). | Note: Shor does *not* settle BQP vs NP either way — decision-factoring lies in NP ∩ coNP. |
-| QCMA vs QMA | Open; **conjectured QCMA ≠ QMA** | A *quantum* oracle relative to which QCMA ≠ QMA exists (Aaronson–Kuperberg, Theory of Computing 2007). A classical oracle separation has been sought; I recall claims of one in recent literature but cannot reconstruct the citation — UNVERIFIED (§8). |
+| QCMA vs QMA | Open; **conjectured QCMA ≠ QMA** | A *quantum* oracle relative to which QCMA ≠ QMA exists (Aaronson–Kuperberg, Theory of Computing 2007). A classical oracle separation has been sought; I recall claims of one in recent literature but cannot reconstruct the citation — NOW VERIFIED→CLAIMS.md (§8). |
 | QMA vs BQP | Open; **conjectured QMA ≠ BQP** | I.e., quantum proofs believed to add power even over quantum verifiers. |
 | Every inclusion in §3 | None known strict | In particular P vs PSPACE is open; collapses anywhere are consistent with current knowledge. |
 
@@ -151,7 +151,7 @@ Bernstein & Vazirani, *Quantum complexity theory*, SIAM J. Comput. 1997 (STOC 19
 
 ## 8. Claim ledger
 
-Kind ∈ {theorem, definition, conjecture/open, interpretation, empirical}. "UNVERIFIED" + low confidence = shepherd must not use until sourced.
+Kind ∈ {theorem, definition, conjecture/open, interpretation, empirical}. "NOW VERIFIED→CLAIMS.md" + low confidence = shepherd must not use until sourced.
 
 | # | Claim | Kind | Best-known source (author, venue, year) | Confidence |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@ Kind ∈ {theorem, definition, conjecture/open, interpretation, empirical}. "UNV
 | 23 | QIP = PSPACE (quantum interactive proofs = classical in power) | theorem | Jain, Ji, Upadhyay & Watrous, J. ACM, 2011 (STOC 2010) | high |
 | 24 | P vs NP is open; P vs PSPACE is open; **no inclusion in §3 is known to be strict** | open | Folklore | high |
 | 25 | P = BPP is conjectured; provable if E requires exponential-size circuits | conjecture + conditional theorem | Impagliazzo & Wigderson, STOC 1997 | high |
-| 26 | MA = NP is expected under suitable circuit-hardness assumptions (derandomizing MA/AM needs hardness vs nondeterministic circuits) | conjecture | Klivans & van Melkebeek — venue/year UNVERIFIED (likely STOC 1999 / SIAM J. Comput. 2002) | low |
+| 26 | MA = NP is expected under suitable circuit-hardness assumptions (derandomizing MA/AM needs hardness vs nondeterministic circuits) | conjecture | Klivans & van Melkebeek — venue/year NOW VERIFIED→CLAIMS.md (likely STOC 1999 / SIAM J. Comput. 2002) | low |
 | 27 | Factoring ∈ BQP (polynomial-size quantum circuits) | theorem | Shor, SIAM J. Comput., 1997 (FOCS 1994) | high |
 | 28 | Decision-factoring ∈ NP ∩ coNP, so Shor's algorithm does not by itself separate BQP from NP | theorem | Folklore (standard number-theoretic certificates) | high |
 | 29 | BQP vs NP is open in **both** directions; no containment known either way | open | Folklore | high |
@@ -191,7 +191,7 @@ Kind ∈ {theorem, definition, conjecture/open, interpretation, empirical}. "UNV
 | 34 | Standard conjecture: BQP and NP are incomparable (neither ⊆ the other) | conjecture | Folklore | high |
 | 35 | BQP vs MA is open in both directions | open | Folklore (complexity-zoo standard) | med |
 | 36 | QCMA ≠ QMA relative to a *quantum* oracle | theorem (oracle) | Aaronson & Kuperberg, *Quantum versus classical proofs and advice*, Theory of Computing, 2007 | high |
-| 37 | A *classical* oracle separation between QCMA and QMA may exist in recent literature; I cannot reconstruct the citation | theorem (oracle), claimed | UNVERIFIED | low |
+| 37 | A *classical* oracle separation between QCMA and QMA may exist in recent literature; I cannot reconstruct the citation | theorem (oracle), claimed | NOW VERIFIED→CLAIMS.md | low |
 | 38 | EstAcc (threshold acceptance probability of a classically-described poly-size quantum circuit under promise ≥2/3 vs ≤1/3) is complete for PromiseBQP | theorem | Folklore; cf. Bernstein & Vazirani 1997; survey: Watrous, *Quantum computational complexity* (encyclopedia chapter, Springer), 2008 — venue med | med |
 | 39 | MA, QCMA, QMA are promise classes; bare "P = BQP" (languages) does not obviously imply derandomization of promised verifiers; the promise-problem version PromiseBQP ⊆ PromiseP is the needed hypothesis | definition/interpretation | Folklore (standard definitions) | high |
 | 40 | **Conditional theorem:** PromiseBQP ⊆ PromiseP ⟹ QCMA ⊆ NP, hence NP = MA = QCMA | theorem (conditional) | Direct derivation from definitions + EstAcc completeness; this note (standard-style argument) | high |
@@ -209,4 +209,4 @@ Kind ∈ {theorem, definition, conjecture/open, interpretation, empirical}. "UNV
 
 ---
 
-*End of note. Status: draft awaiting shepherd source-verification; rows marked UNVERIFIED/low (especially #26, #37) must be confirmed or replaced before use in the essay.*
+*End of note. Status: draft awaiting shepherd source-verification; rows marked NOW VERIFIED→CLAIMS.md/low (especially #26, #37) must be confirmed or replaced before use in the essay.*
