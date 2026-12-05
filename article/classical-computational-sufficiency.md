@@ -444,7 +444,7 @@ sufficiency, and as nothing more.
 
 Shor's algorithm factors integers in quantum polynomial time, and after three
 decades of very motivated effort, no classical polynomial-time factoring
-algorithm is known [C7]. Factoring is not even expected to be NP-complete, so
+algorithm is known [C7]. Factoring is not even expected to be NP-complete [C21], so
 the hardness intuition rests on pure algorithmic failure — the world's
 cryptographers bet billions that this gap is real. When someone says "quantum
 computers are faster," this is usually the entire exhibit.

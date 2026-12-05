@@ -1,10 +1,11 @@
-> **RESOLVED (with one caveat):** This is raw first-pass helper output (kimi-k3,
-> no web access). Every `UNVERIFIED`/low-confidence item below was checked by the
-> shepherd against primary sources and recorded in **`CLAIMS.md`** (20 verified
-> rows). One exception: the Fowler et al. 2012 `~10^9` physical-qubit factoring
-> figure (note 03, FT-8) could not be confirmed — the paper is real, that number
-> is not used; the article uses the verified Gidney-Ekerå 20M-qubit estimate.
-> `CLAIMS.md` is authoritative: read these notes for reasoning, cite from it.
+> **RAW HELPER OUTPUT — not a verified layer.** First-pass output from a kimi-k3
+> helper (no web access). The `UNVERIFIED`/low-confidence tags below are the
+> helper's OWN flags on raw material, left as-is for provenance — they are not a
+> claim that the item was checked. The verified layer is **`CLAIMS.md`** (21
+> rows): every citation the shepherd confirmed against a primary source. Every
+> claim used in the article cites a `CLAIMS.md` row. Items flagged `UNVERIFIED`
+> here that do NOT appear in `CLAIMS.md` were not individually verified and are
+> deliberately not used in the article.
 
 # Slice 02 — Dequantization and Quantum-Inspired Classical Algorithms
 
@@ -17,7 +18,7 @@ comparable classical algorithm is known.
 **Verification policy.** Every factual claim in the prose has a row in the
 [claims ledger](#claims-ledger) at the bottom (columns: Claim | Kind |
 Best-known source | Confidence). Sources that I could not pin to a venue/year
-from memory are marked `NOW VERIFIED→CLAIMS.md` with low confidence — the shepherd must
+from memory are marked `UNVERIFIED` with low confidence — the shepherd must
 confirm or replace these before any claim is promoted to `CLAIMS.md`.
 
 **Status vocabulary used throughout:**
@@ -68,7 +69,7 @@ Two fine-print points do the damage:
 2. **QRAM is a hypothesis, not an existing device.** Architectures have been
    proposed, but fault-tolerant QRAM at the scales QML papers assume remains
    unbuilt and its overhead is contested (more recent critique: Jaques–Rattew
-   survey — see NOW VERIFIED→CLAIMS.md row C56).
+   survey — see UNVERIFIED row C56).
 
 **Essay takeaway.** The dequantization program's core move is *matching the
 input model*. Once the classical algorithm gets exactly the sampling access
@@ -125,7 +126,7 @@ Same pattern, repeated across QML:
 - **Least-squares / stochastic regression.** Gilyén–Lloyd–Tang gave
   quantum-inspired classical regression with logarithmic dimension
   dependence (arXiv preprint 2018); later improvements (Gilyén–Song–Tang,
-  NOW VERIFIED→CLAIMS.md) tightened the bounds. This family covers much of what quantum
+  UNVERIFIED) tightened the bounds. This family covers much of what quantum
   support-vector machines (Rebentrost–Mohseni–Lloyd, PRL 2014) and related
   quantum ML primitives claimed.
 - **Low-rank matrix approximation.** Chia, Gilyén, Li, Lin, Tang, and Wang
@@ -134,7 +135,7 @@ Same pattern, repeated across QML:
   model (STOC 2020).
 - **Semidefinite programming.** Quantum SDP solvers (Brandão–Svore, FOCS
   2017) were partially dequantized for Low-rank-input regimes by
-  Chia–Li–Lin–Tang (NOW VERIFIED→CLAIMS.md).
+  Chia–Li–Lin–Tang (UNVERIFIED).
 - **Synthesis.** Tang's PRX Quantum paper (2022 — venue to be verified)
   argues systematically that the super-polynomial speedups of QPCA-type
   algorithms depend on strong state-preparation assumptions; under matched
@@ -145,7 +146,7 @@ Tang's results do **not** say *all* exponential QML speedups die. The live
 possibility is problems whose input is natively a quantum *object* — a state
 or process to be learned — where no classical input-access analogue exists by
 definition (cf. quantum advantages in learning from experiments,
-Huang–Broughton et al. — NOW VERIFIED→CLAIMS.md). The dequantized zone is precisely
+Huang–Broughton et al. — UNVERIFIED). The dequantized zone is precisely
 "classical data in, classical answer out."
 
 ### 2.3 What survived, and practical caveats
@@ -273,14 +274,14 @@ n and exponential only in log χ — i.e., matrix-product-state (MPS) simulation
   the density-matrix renormalization group (White, PRL 1992), its MPS
   formulation (Östlund–Rommer 1995), and standard reviews (Schollwöck RMP
   2005; Schollwöck Annals of Physics 2011), extended to 2D by projected
-  entangled-pair states (Verstraete–Cirac, 2004 — NOW VERIFIED→CLAIMS.md bibliographic
+  entangled-pair states (Verstraete–Cirac, 2004 — UNVERIFIED bibliographic
   details).
 - **Area laws make the structure principled.** Gapped 1D local Hamiltonian
   ground states obey an entanglement area law (Hastings, JSTAT 2007; review
   Eisert–Cramer–Plenio RMP 2010), and there is a rigorous polynomial-time
   classical algorithm for ground states of gapped 1D local Hamiltonians
   (Landau–Vazirani–Vidick, Nature Physics 2015; related area-law/AGSP
-  machinery, Arad–Kitaev–Landau–Vazirani, NOW VERIFIED→CLAIMS.md details).
+  machinery, Arad–Kitaev–Landau–Vazirani, UNVERIFIED details).
 - **The ceiling is treewidth.** For general circuits, Markov–Shi (SIAM J.
   Comput. 2008) showed tensor-network contraction simulates any circuit with
   cost exponential in the treewidth of the circuit's underlying graph —
@@ -303,7 +304,7 @@ tensor-network work then eroded that estimate by many orders of magnitude:
   days-class runs (Pednault et al., arXiv preprint 2019).
 - Pan & Zhang simulated the Sycamore circuits with tensor-network methods on
   GPU clusters, collapsing the sampled-bitstring cost to hours-seconds scales
-  (PRL 2022; exact bibliographic details NOW VERIFIED→CLAIMS.md-low).
+  (PRL 2022; exact bibliographic details UNVERIFIED-low).
 - Liu et al. reported near-"real-time" classical simulation of the 53-qubit
   supremacy circuit on a Sunway supercomputer (SC 2021, Gordon Bell Prize),
   i.e., within a small factor of the quantum device's wall-clock for the same
@@ -339,7 +340,7 @@ advantage.
 **Matchgates / free fermions.** Valiant (2002) defined matchgate circuits,
 simulable classically in polynomial time; terhal–DiVincenzo (PRA 2002) gave
 the equivalent result for noninteracting-fermion circuits; Knill related
-fermionic linear optics to matchgates (arXiv preprint 2001 — NOW VERIFIED→CLAIMS.md
+fermionic linear optics to matchgates (arXiv preprint 2001 — UNVERIFIED
 details). Adding certain single non-matchgate resources restores
 universality. Structure: the circuits correspond to Gaussian/free-fermion
 dynamics, whose classical simulability follows from determinant/Pfaffian
@@ -422,7 +423,7 @@ of the line a task falls on (interpretation).
 |---|---|---|---|---|
 | Recommendation systems (Kerenidis–Prakash→Tang) | Low rank + ℓ²-concentration; QRAM state prep | Yes — SQ length-squared sampling (FKV lineage) | Decisive: quantum model grants QRAM; matched SQ kills the exp gap | Eliminated (exp); ≤poly residual |
 | QPCA, clustering, regression, low-rank lin-alg | Low rank + amplitude access | Yes — Tang 2018; Gilyén–Lloyd–Tang; Chia et al. | Same SQ-vs-QRAM matching | Eliminated (exp) for classical-input tasks |
-| Quantum SDP (low-rank inputs) | Low rank + sparsity access | Partially — Chia–Li–Lin–Tang | Same model comparison | Reduced (partially dequantized; NOW VERIFIED→CLAIMS.md details) |
+| Quantum SDP (low-rank inputs) | Low rank + sparsity access | Partially — Chia–Li–Lin–Tang | Same model comparison | Reduced (partially dequantized; UNVERIFIED details) |
 | HHL linear systems (general sparse) | Coherent superposition + phase estimation; QRAM/state prep | Only in low-rank regime; general case BQP-complete | Output is a quantum state; no classical readout analogue | Intact (conditional on BQP≠BPP) |
 | Stabilizer/Clifford circuits | Entangling gates (but Clifford algebra is classically trackable) | Yes — stabilizer formalism (Gottesman–Knill) | None | Eliminated |
 | Universal Clifford+T circuits | Magic/T resources | Partially — exponential in T-count, exponent shrinking | None | Reduced (resource-parameterized) |
@@ -432,7 +433,7 @@ of the line a task falls on (interpretation).
 | Random circuit sampling | High-volume entanglement; #P-hard amplitudes | Partially — treewidth-exponential contraction; practical estimates collapsed | None | Reduced in practice; intact asymptotically (conditional) |
 | Factoring / discrete log | QFT period-finding over superposition | No comparable classical exploitation known | SQ model inapplicable — no large classical matrix | Intact |
 | Simon's problem / oracle separations | Global property of oracle function | No (provable classical lower bounds) | Oracle model, not SQ/QRAM | Intact but oracle-relative |
-| Learning from quantum data | Input is a quantum state/process | No classical input-access analogue exists | Inverts the comparison: no classical access possible | Intact (early; NOW VERIFIED→CLAIMS.md cites) |
+| Learning from quantum data | Input is a quantum state/process | No classical input-access analogue exists | Inverts the comparison: no classical access possible | Intact (early; UNVERIFIED cites) |
 
 ---
 
@@ -440,7 +441,7 @@ of the line a task falls on (interpretation).
 
 Confidence: high = venue/year recalled reliably; med = result recalled
 reliably, bibliographic details should be checked; low = citation
-deliberately marked NOW VERIFIED→CLAIMS.md. Every `theorem`/`empirical` row needs
+deliberately marked UNVERIFIED. Every `theorem`/`empirical` row needs
 shepherd verification before promotion to `CLAIMS.md`.
 
 | Claim | Kind | Best-known source | Confidence |
@@ -459,13 +460,13 @@ shepherd verification before promotion to `CLAIMS.md`.
 | CL-12: Quantum support vector machine claims exponential speedup for big-data classification under QRAM access | empirical | Rebentrost, Mohseni, Lloyd, Phys. Rev. Lett., 2014 | high |
 | CL-13: Gilyén–Lloyd–Tang gave quantum-inspired classical stochastic regression with logarithmic dimension dependence | theorem | Gilyén, Lloyd, Tang, arXiv preprint, 2018 | med |
 | CL-14: Chia–Gilyén–Li–Lin–Tang–Wang developed quantum-inspired classical low-rank approximation essentially recovering the quantum speedup in the SQ model | theorem | Chia et al., STOC, 2020 | med |
-| CL-15: An improved quantum-inspired classical linear regression algorithm exists (Gilyén–Song–Tang) | theorem | NOW VERIFIED→CLAIMS.md (Gilyén, Song, Tang; venue/year not pinned) | low |
+| CL-15: An improved quantum-inspired classical linear regression algorithm exists (Gilyén–Song–Tang) | theorem | UNVERIFIED (Gilyén, Song, Tang; venue/year not pinned) | low |
 | CL-16: Brandão–Svore quantum SDP solver gave quantum speedups for semidefinite programs | theorem | Brandão & Svore, FOCS, 2017 | med |
-| CL-17: Classical SQ-based algorithms partially dequantize low-rank quantum SDP speedups | theorem | NOW VERIFIED→CLAIMS.md (Chia, Li, Lin, Tang; ~2020) | low |
+| CL-17: Classical SQ-based algorithms partially dequantize low-rank quantum SDP speedups | theorem | UNVERIFIED (Chia, Li, Lin, Tang; ~2020) | low |
 | CL-18: Quantum-inspired classical algorithms carry large polynomial overhead in rank, condition number, and 1/ε, and do not beat tuned classical baselines in practice | empirical | Arrazola, Delgado, Bardhan, Lloyd, Quantum, 2020 | high |
 | CL-19: Super-polynomial speedups of QPCA-type algorithms hinge on state-preparation assumptions; with matched input access they reduce to at most polynomial | theorem/interpretation | Tang, PRX Quantum, 2022 (venue to verify) | med |
 | CL-20: Residual exponential QML advantages are confined to tasks whose inputs are natively quantum states or processes | interpretation | inference from CL-04/CL-19; cf. HHL BQP-completeness | med |
-| CL-21: Quantum advantage in learning properties of quantum systems from experiments has been claimed experimentally | empirical | NOW VERIFIED→CLAIMS.md (Huang, Broughton, et al., Science, ~2022) | low |
+| CL-21: Quantum advantage in learning properties of quantum systems from experiments has been claimed experimentally | empirical | UNVERIFIED (Huang, Broughton, et al., Science, ~2022) | low |
 | CL-22: Johnson–Lindenstrauss: random projections preserve point-set geometry with logarithmic target dimension | theorem | Johnson & Lindenstrauss, Contemporary Mathematics, 1984 | high |
 | CL-23: Frieze–Kannan–Vempala: fast Monte Carlo low-rank approximation via length-squared row sampling, sublinear time | theorem | Frieze, Kannan, Vempala, FOCS 1998; J. ACM 2004 | high |
 | CL-24: Drineas–Kannan–Mahoney: randomized approximate matrix multiplication and leverage-score/subspace sampling | theorem | Drineas, Kannan, Mahoney, SIAM J. Comput., 2006 | med |
@@ -485,11 +486,11 @@ shepherd verification before promotion to `CLAIMS.md`.
 | CL-38: No polynomial classical simulation of general Clifford+T circuits is known; one would imply BQP ⊆ classical poly time | theorem (conditional implication) | folklore consequence of universality + BQP definition (Bernstein–Vazirani 1997) | med |
 | CL-39: Valiant's matchgate circuits are classically simulable in polynomial time | theorem | Valiant, SIAM J. Comput., 2002 (STOC 2001 conf. version) | med |
 | CL-40: Noninteracting-fermion (Gaussian) quantum circuits are classically simulable in polynomial time | theorem | Terhal & DiVincenzo, Phys. Rev. A, 2002 | high |
-| CL-41: Knill showed equivalence-style results linking fermionic linear optics to matchgates | theorem | NOW VERIFIED→CLAIMS.md (Knill, arXiv preprint, 2001) | low |
+| CL-41: Knill showed equivalence-style results linking fermionic linear optics to matchgates | theorem | UNVERIFIED (Knill, arXiv preprint, 2001) | low |
 | CL-42: Vidal: quantum computations with bounded Schmidt rank across every cut are classically simulable with cost poly(n)·exp(entanglement) | theorem | Vidal, Phys. Rev. Lett., 2003 | high |
 | CL-43: DMRG (White) and its MPS formulation (Östlund–Rommer) provide the practical classical machinery for low-entanglement quantum many-body physics | empirical | White, PRL 1992; Östlund & Rommer, PRL 1995 | high |
 | CL-44: Standard references for the MPS/area-law view: Schollwöck reviews (RMP 2005; Annals of Physics 2011) | theorem (survey) | Schollwöck, Rev. Mod. Phys. 2005 / Ann. Phys. 2011 | high |
-| CL-45: PEPS extend tensor-network representation to 2D, but contraction is not generally efficient | theorem | NOW VERIFIED→CLAIMS.md (Verstraete & Cirac, arXiv cond-mat, 2004) | low |
+| CL-45: PEPS extend tensor-network representation to 2D, but contraction is not generally efficient | theorem | UNVERIFIED (Verstraete & Cirac, arXiv cond-mat, 2004) | low |
 | CL-46: Hastings proved an entanglement area law for gapped 1D local Hamiltonians | theorem | Hastings, J. Stat. Mech., 2007 | high |
 | CL-47: Area laws reviewed and generalized: Eisert–Cramer–Plenio | theorem (survey) | Eisert, Cramer, Plenio, Rev. Mod. Phys., 2010 | high |
 | CL-48: A rigorous polynomial-time classical algorithm exists for ground states of gapped 1D local Hamiltonians | theorem | Landau, Vazirani, Vidick, Nature Physics, 2015 | med |
@@ -497,10 +498,10 @@ shepherd verification before promotion to `CLAIMS.md`.
 | CL-50: The k-local Hamiltonian problem is QMA-complete (k≥5, improved to 2-local), so generic classical ground-state solvers would collapse QMA into NP | theorem | Kitaev, Shen, Vyalyi, 2002; Kempe, Kitaev, Regev, 2006 | med |
 | CL-51: Google's 2019 experiment sampled Sycamore RCS outputs in ~200 s, claiming ~10,000 years classical cost | empirical | Arute et al., Nature, 2019 | high |
 | CL-52: IBM's team argued the 2019 estimate ignored disk-based methods, projecting days-scale classical runs | empirical | Pednault et al., arXiv preprint, 2019 | med |
-| CL-53: Pan & Zhang's tensor-network method simulated Sycamore circuits on GPU clusters at hours-to-seconds scales | empirical | NOW VERIFIED→CLAIMS.md (Pan & Zhang, PRL, ~2022) | low |
+| CL-53: Pan & Zhang's tensor-network method simulated Sycamore circuits on GPU clusters at hours-to-seconds scales | empirical | UNVERIFIED (Pan & Zhang, PRL, ~2022) | low |
 | CL-54: Liu et al. reported near-real-time classical simulation of the supremacy circuit on a Sunway supercomputer (Gordon Bell Prize) | empirical | Liu et al., SC conference, 2021 | med |
 | CL-55: Classical RCS simulation progress eroded the practical supremacy margin by many orders of magnitude while leaving conditional asymptotic hardness intact | interpretation | synthesis of CL-49…CL-54 and CL-62/CL-63 | med |
-| CL-56: QRAM's practical overhead under fault tolerance has been critically surveyed, questioning assumed efficiencies | interpretation | NOW VERIFIED→CLAIMS.md (Jaques & Rattew, arXiv, ~2023) | low |
+| CL-56: QRAM's practical overhead under fault tolerance has been critically surveyed, questioning assumed efficiencies | interpretation | UNVERIFIED (Jaques & Rattew, arXiv, ~2023) | low |
 | CL-57: Jozsa–Linden: pure-state quantum computation with entanglement confined to n-independent-size blocks is classically poly-time simulable; hence extensive growing entanglement is necessary for exponential speedup in the pure-state model | theorem | Jozsa & Linden, Proc. R. Soc. Lond. A, 2003 | high |
 | CL-58: The necessity of entanglement for speedup is model-dependent: the one-clean-qubit model (DQC1) offers apparently exponential advantages with vanishing entanglement | theorem/empirical | Knill & Laflamme, PRL 1998; Datta, Flammia, Caves, PRA 2005 | med |
 | CL-59: No classical simulation of DQC1 trace estimation in polynomial time is known | empirical | Knill & Laflamme, PRL, 1998 | med |
@@ -516,7 +517,7 @@ shepherd verification before promotion to `CLAIMS.md`.
 | CL-69: Simon's problem: exponential classical query lower bound vs polynomial quantum algorithm | theorem | Simon, FOCS 1994; SIAM J. Comput., 1997 | high |
 | CL-70: Grover: unstructured search sped up quadratically, provably optimal in the black-box model | theorem | Grover, STOC 1996; Bennett, Bernstein, Brassard, Vazirani, SIAM J. Comput., 1997 | high |
 | CL-71: Quantum speedups exploiting global coherent interference over exponentially many amplitudes resist dequantization; speedups exploiting low-rank/ℓ² structure of classical inputs have largely been matched classically — this is the best current predictor of which side of the line a task falls on | interpretation | synthesis of CL-07, CL-30, CL-42, CL-57…CL-64 | med |
-| CL-72: QSVT unifies quantum linear algebra; its low-rank-with-classical-input regime is largely dequantized while its sparse-operator/dynamics regime is not | theorem/interpretation | NOW VERIFIED→CLAIMS.md (Gilyén, Su, Low, Wiebe, STOC, ~2019) | low |
+| CL-72: QSVT unifies quantum linear algebra; its low-rank-with-classical-input regime is largely dequantized while its sparse-operator/dynamics regime is not | theorem/interpretation | UNVERIFIED (Gilyén, Su, Low, Wiebe, STOC, ~2019) | low |
 | CL-73: Dequantized (quantum-inspired) algorithms are asymptotic worst-case instruments; their practical competitiveness against ordinary classical baselines is doubtful | empirical/interpretation | Arrazola et al., Quantum, 2020 | high |
 | CL-74: Feynman proposed quantum computers to simulate quantum systems; simulating generic local-Hamiltonian dynamics remains un-dequantized in general | interpretation | Feynman, Int. J. Theor. Phys., 1982; Deutsch, Proc. R. Soc. Lond. A, 1985 | med |
 
@@ -528,7 +529,7 @@ shepherd verification before promotion to `CLAIMS.md`.
    (Tang, STOC 2019), CL-30 (Gottesman–Knill), CL-57 (Jozsa–Linden), CL-42
    (Vidal), CL-60/CL-61 (Shor vs GNFS), CL-64 (HHL BQP-completeness), CL-49
    (Markov–Shi), CL-51…CL-54 (RCS erosion timeline).
-2. **NOW VERIFIED→CLAIMS.md rows** (CL-15, CL-17, CL-21, CL-41, CL-45, CL-53, CL-56,
+2. **UNVERIFIED rows** (CL-15, CL-17, CL-21, CL-41, CL-45, CL-53, CL-56,
    CL-72): replace with confirmed bibliographic details or rephrase the prose
    to drop the specific citation. CL-53 (Pan & Zhang) and CL-56 (QRAM
    critique) are the two most worth rescuing if the essay cites practical

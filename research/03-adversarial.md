@@ -1,10 +1,11 @@
-> **RESOLVED (with one caveat):** This is raw first-pass helper output (kimi-k3,
-> no web access). Every `UNVERIFIED`/low-confidence item below was checked by the
-> shepherd against primary sources and recorded in **`CLAIMS.md`** (20 verified
-> rows). One exception: the Fowler et al. 2012 `~10^9` physical-qubit factoring
-> figure (note 03, FT-8) could not be confirmed — the paper is real, that number
-> is not used; the article uses the verified Gidney-Ekerå 20M-qubit estimate.
-> `CLAIMS.md` is authoritative: read these notes for reasoning, cite from it.
+> **RAW HELPER OUTPUT — not a verified layer.** First-pass output from a kimi-k3
+> helper (no web access). The `UNVERIFIED`/low-confidence tags below are the
+> helper's OWN flags on raw material, left as-is for provenance — they are not a
+> claim that the item was checked. The verified layer is **`CLAIMS.md`** (21
+> rows): every citation the shepherd confirmed against a primary source. Every
+> claim used in the article cites a `CLAIMS.md` row. Items flagged `UNVERIFIED`
+> here that do NOT appear in `CLAIMS.md` were not individually verified and are
+> deliberately not used in the article.
 
 # 03 — Adversarial brief: the case AGAINST classical computational sufficiency
 
@@ -25,7 +26,7 @@ target. It is *not* the essay's position; it is the case the essay must survive.
 **Provenance.** Written from the author's memory of the literature; no web access.
 Every factual assertion below carries an ID (OR-x, SH-x, SA-x, QA-x, FT-x, SY-x)
 and a row in the [claims table](#claims-table). Any venue/year the author could not
-recall with certainty is marked **NOW VERIFIED→CLAIMS.md** with **low** confidence. The shepherd
+recall with certainty is marked **UNVERIFIED** with **low** confidence. The shepherd
 verifies every source before use. Nothing in this file is vetted yet.
 
 ---
@@ -144,7 +145,7 @@ to believe BQP ⊄ P.
   structure (SH-5, SH-6).
 - **History has false positives.** Primality was long thought hard and fell to
   a deterministic polynomial algorithm (AKS, 2004; low-confidence recall, marked
-  NOW VERIFIED→CLAIMS.md in the table). Linear programming was exponential (simplex) in
+  UNVERIFIED in the table). Linear programming was exponential (simplex) in
   practice before interior-point theory matured. A single classical insight —
   not impossible even in principle — retires this objection entirely
   (interpretation).
@@ -373,8 +374,8 @@ claim; the shepherd verifies all sources.
 | SH-3 | Best known classical factoring: GNFS, heuristic L_N[1/3, (64/9)^(1/3)] sub-exponential | empirical | Lenstra & Lenstra (eds.), "The Development of the Number Field Sieve", LNCS/LNM 1554, Springer, 1993 | high |
 | SH-4 | RSA-250 (829 bits) factored classically, ~thousands of core-years | empirical | Boudot, Gaudry, Guillevic, Heninger, Thomé, Zimmermann, CRYPTO 2020 | medium |
 | SH-5 | Decision factoring ∈ NP ∩ coNP (pratt certificates underpin the NP membership) | theorem | Pratt, "Every prime has a succinct certificate", SIAM J. Comput. 4(3), 1975 | high |
-| SH-6 | If factoring's decision version were NP-complete, NP = coNP; hence factoring not expected NP-complete | theorem/folklore | Standard consequence of SH-5; textbook-level (attribution NOW VERIFIED→CLAIMS.md) | medium |
-| SH-7 | Primality testing is in P (warning case: believed-hard number-theoretic problem later fell) | theorem | Agrawal, Kayal, Saxena, "PRIMES is in P", Annals of Mathematics (2004?) (NOW VERIFIED→CLAIMS.md details) | low |
+| SH-6 | If factoring's decision version were NP-complete, NP = coNP; hence factoring not expected NP-complete | theorem/folklore | Standard consequence of SH-5; textbook-level (attribution UNVERIFIED) | medium |
+| SH-7 | Primality testing is in P (warning case: believed-hard number-theoretic problem later fell) | theorem | Agrawal, Kayal, Saxena, "PRIMES is in P", Annals of Mathematics (2004?) (UNVERIFIED details) | low |
 | SA-1 | The permanent of 0/1 matrices is #P-complete | theorem | Valiant, "The complexity of computing the permanent", Theor. Comput. Sci. 8, 1979 | high |
 | SA-2 | Approximate counting of NP witnesses is possible in polynomial time with an NP oracle (within PH) | theorem | Stockmeyer, "The complexity of approximate counting", STOC 1983 | high |
 | SA-3 | P^#P contains the polynomial hierarchy (Toda's theorem) | theorem | Toda, "PP is as hard as the polynomial-time hierarchy", SIAM J. Comput. 20(5), 1991 | high |
@@ -389,7 +390,7 @@ claim; the shepherd verifies all sources.
 | SA-12 | IBM rebuttal: Sycamore task estimable at ~2.5 days on supercomputer with secondary storage | empirical | Pednault et al., arXiv:1910.09534, 2019 | medium |
 | SA-13 | Tensor-network big-batch simulation of Sycamore circuits in hours | empirical | Pan & Zhang, Phys. Rev. Lett. 128, 030501 (2022); arXiv 2021 | medium |
 | SA-14 | Full Sycamore-scale RCS simulation on Sunway supercomputer (Gordon Bell finalist) | empirical | Liu et al., "Closing the 'quantum supremacy' gap", SC '21, 2021 | medium |
-| SA-15 | Classical algorithm matching noisy experimental Gaussian boson sampling | empirical | Oh, Liu, Alexeev, Fefferman, Nature Physics (2024?) (NOW VERIFIED→CLAIMS.md details) | medium |
+| SA-15 | Classical algorithm matching noisy experimental Gaussian boson sampling | empirical | Oh, Liu, Alexeev, Fefferman, Nature Physics (2024?) (UNVERIFIED details) | medium |
 | SA-16 | Quantum-inspired classical algorithm removed the claimed exponential speedup for recommendation systems (C6) | empirical | Tang, "A quantum-inspired classical algorithm for recommendation systems", STOC 2019 | high |
 | QA-1 | k-Local Hamiltonian problem is QMA-complete for k ≥ 5 (quantum Cook–Levin) | theorem | Kitaev, Shen, Vyalyi, "Classical and Quantum Computation", AMS Grad. Studies in Math. 47, 2002 (preprint 1999) | high |
 | QA-2 | 2-Local Hamiltonian problem is QMA-complete | theorem | Kempe, Kitaev, Regev, SIAM J. Comput. 35(5), 2006 (FOCS 2004) | high |
@@ -409,9 +410,9 @@ claim; the shepherd verifies all sources.
 | FT-5 | Magic-state distillation enables universal fault-tolerant gates (dominant factory overhead) | theorem | Bravyi & Kitaev, "Universal quantum computation with ideal Clifford gates and noisy ancillas", Phys. Rev. A 71, 022316, 2005 | high |
 | FT-6 | Rule of thumb: ~10^3–10^4 physical qubits per logical qubit for large algorithms at ~10^-3 physical error | empirical/analysis | Fowler et al., Phys. Rev. A 86, 2012 (ibid.) | medium |
 | FT-7 | ~20 million physical qubits to factor RSA-2048 in ~8 hours (surface-code + lattice-surgery estimate) | empirical/analysis | Gidney & Ekerå, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", Quantum 3, 433, 2019 | high |
-| FT-8 | Early surface-code literature estimated ~10^9 physical qubits for large factoring instances (order-of-magnitude figure — verify before use) | empirical/analysis | Fowler et al., Phys. Rev. A 86:032324, 2012 (paper VERIFIED; the ~10^9 figure NOT confirmed and unused — article uses C8, Gidney-Ekerå 20M) | low |
+| FT-8 | Early surface-code literature estimated ~10^9 physical qubits for large factoring instances (order-of-magnitude figure — verify before use) | empirical/analysis | Fowler et al., Phys. Rev. A 86, 2012 (figure attribution UNVERIFIED) | low |
 | FT-9 | Below-threshold scaling of a single surface-code logical qubit demonstrated | empirical | Google Quantum AI, "Suppressing quantum errors by scaling a surface code logical qubit", Nature 614, 2023 | medium |
-| FT-10 | Largest superconducting processors are O(10^3) noisy qubits; no fault-tolerant logical algorithm demonstrated at scale | empirical | e.g., IBM Condor (1121 qubits), IBM roadmap/press, 2023 (NOW VERIFIED→CLAIMS.md details) | low |
+| FT-10 | Largest superconducting processors are O(10^3) noisy qubits; no fault-tolerant logical algorithm demonstrated at scale | empirical | e.g., IBM Condor (1121 qubits), IBM roadmap/press, 2023 (UNVERIFIED details) | low |
 | FT-11 | Fault-tolerant overhead is polylogarithmic in computation size (consequence of FT-1); it cannot change class membership | theorem | Aharonov & Ben-Or, 1997 (ibid.) | high |
 | SY-1 | No published objection in this file challenges P1; quantum and classical models agree on computability (QTM ≡ TM, quantum circuits ≡ uniform family) | theorem/interpretation | Deutsch, Proc. R. Soc. A 400, 1985; Yao, "Quantum circuit complexity", FOCS 1993 | high |
 | SY-2 | P vs BQP (and BPP vs BQP) remains open; all separations above are either relativized, conditional, or empirical | interpretation | — (synthesis of OR-*, SH-*, SA-*) | high |
