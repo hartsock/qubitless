@@ -10,7 +10,9 @@ import sys
 
 import pytest
 
-np = pytest.importorskip("numpy")
+from conftest import require_or_skip
+
+np = require_or_skip("numpy")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
 from crossover import (  # noqa: E402

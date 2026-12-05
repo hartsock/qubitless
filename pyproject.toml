@@ -3,7 +3,7 @@ name = "qubitless"
 version = "0.0.1"
 description = "Classical Computational Sufficiency: research and figures behind the essay."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
   "numpy",
   "matplotlib",

@@ -10,8 +10,10 @@ import sys
 
 import pytest
 
-np = pytest.importorskip("numpy")
-mpl = pytest.importorskip("matplotlib")
+from conftest import require_or_skip
+
+np = require_or_skip("numpy")
+mpl = require_or_skip("matplotlib")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GENERATOR = ROOT / "src" / "figures.py"

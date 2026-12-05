@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ledger:
+    # Stdlib-only structural checks: ledger ↔ bib ↔ article.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: python tests/test_claims.py
+      - run: python tests/test_citations.py
+
+  full:
+    # Figure generator + crossover model. Missing deps must FAIL, not skip.
+    runs-on: ubuntu-latest
+    env:
+      QUBITLESS_REQUIRE_DEPS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -x -q
