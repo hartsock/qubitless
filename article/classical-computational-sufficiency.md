@@ -389,14 +389,14 @@ Gottesman and Knill showed they are classically simulable in polynomial time
 (Aaronson and Gottesman gave the practical tableau method); hardness enters
 only with non-Clifford gates [C9]. Matchgate — free-fermion — circuits are
 another such island, shown classically simulable by Valiant and by Terhal and
-DiVincenzo [C18]. So entanglement by itself is not the
-resource. Tensor networks exploit the complementary observation: when a
-computation's entanglement stays limited, the state has a small classical
-description and can be contracted efficiently — matrix product states in one
-dimension, and Verstraete and Cirac's projected entangled-pair states beyond it
-[C16]. This is not only an asymptotic
-curiosity — Oh, Liu, Alexeev, Fefferman, and Jiang used a classical
-tensor-network algorithm to simulate the actual high-loss Gaussian
+DiVincenzo [C18]. So entanglement by itself is not the resource. Tensor
+networks exploit the complementary observation: when a computation's
+entanglement stays limited, the state has a small classical description and
+can be contracted efficiently — matrix product states in one dimension, and
+Verstraete and Cirac's projected entangled-pair states beyond it [C16]. This
+is not only an asymptotic curiosity — Oh, Liu, Alexeev, Fefferman, and Jiang
+used a classical tensor-network algorithm to simulate the actual high-loss
+Gaussian
 BosonSampling experiments, directly undercutting their quantum-advantage claims
 [C14]. And the sampling machinery behind quantum-inspired classical algorithms
 — importance sampling by squared norm, sketching, low-rank approximation —
@@ -578,8 +578,8 @@ surface code at 0.1% gate error — an estimate Gidney and Ekerå produced with
 care, and Gidney then revised below one million qubits in 2025 [C8]. Today's
 largest processors hold on the order of a thousand noisy physical qubits —
 IBM's 1121-qubit Condor — with no fault-tolerant logical algorithm
-demonstrated at scale [C20]. The
-steelman observes: error-correction overhead is *polynomial* overhead. It
+demonstrated at scale [C20]. The steelman observes: error-correction overhead
+is *polynomial* overhead. It
 multiplies a constant; it cannot change any complexity class; and the estimate
 dropped twenty-fold in six years purely from better software and architecture.
 If `P ≠ BQP`, then `n*` exists and engineering moats only delay it. Betting on
