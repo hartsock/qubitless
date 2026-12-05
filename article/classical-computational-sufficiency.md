@@ -103,8 +103,9 @@ it were another.
 
 ## 3. P, BQP, NP, QCMA, and QMA
 
-<!-- Figure 1 placeholder: the complexity landscape — the two-axis grid below
-     plus the known inclusions. -->
+![Containment diagram of P, BPP, BQP, NP, MA, QCMA, QMA and PSPACE; arrows are proven containment, the BQP-vs-NP relation is open.](../figures/png/fig1_complexity_landscape.png)
+
+*Figure 1. The complexity landscape. Arrows are proven containment (upward is larger); the dashed BQP–NP relation is open. Colour marks the witness type.*
 
 The five names in this section's title look like alphabet soup, but they factor
 cleanly along two independent axes, and once separated they stop being mystical.
@@ -262,6 +263,11 @@ true statement about Level II and an irrelevant one about Level III. Keeping the
 cost measures separate, and keeping `n*` in view, is how we stop a slogan from
 impersonating an argument.
 
+
+![Three stacked bands: Level I computability (established), Level II tractability (open), Level III practical sufficiency (testable).](../figures/png/fig2_three_levels.png)
+
+*Figure 2. Three levels of equivalence. Level III — practical sufficiency — does not wait on Level II (P = BQP).*
+
 ## 5. Why asymptotic advantage is not practical advantage
 
 Suppose I grant the quantum side its asymptotic win — for some problem family,
@@ -315,6 +321,23 @@ workload is a trajectory through this plane, and the engineering question is
 whether it crosses the frontier at a reachable, affordable point. The diagram
 is not a result. But it names what would need to be measured, and its vertical
 axis is exactly what the next section is about.
+
+
+![Log-log plot of n^2 versus n^5.](../figures/png/fig3_equal_class_unequal_cost.png)
+
+*Figure 3. Same complexity class, very different practical cost (illustrative constants).*
+
+![Semilog plot: a classical exponential cost curve crossing a quantum polynomial curve at n*≈41.](../figures/png/fig4_crossover.png)
+
+*Figure 4. A polynomial quantum advantage can still leave a large classical-advantage region below the crossover n* (illustrative).*
+
+![Semilog plot of 2^n versus 2^(n/2).](../figures/png/fig5_grover.png)
+
+*Figure 5. Grover's quadratic speedup halves the exponent but stays exponential — it does not make unstructured search polynomial.*
+
+![Heatmap of log10 of the cost ratio over problem size and quantum overhead, with an R_C = 1 contour.](../figures/png/fig6_phase_diagram.png)
+
+*Figure 6. A sufficiency phase diagram: where classical hardware already wins, as problem size and quantum overhead vary (illustrative model).*
 
 ## 6. Dequantization: discovering the missing mathematics
 
@@ -580,6 +603,11 @@ once — quantum algorithm and classical counterattack — and lets the crossove
 sizes fall out as measurements. I find the second pipeline clarifying even
 where it embarrasses my own hypothesis, because it converts a philosophical
 argument into a set of numbers that can be wrong in public.
+
+
+![Two flow diagrams: a hardware-first pipeline and a structure-first pipeline.](../figures/png/fig7_pipeline.png)
+
+*Figure 7. Two research pipelines — wait for the hardware, or look for the missing mathematics.*
 
 ## 9. What we can investigate today
 
