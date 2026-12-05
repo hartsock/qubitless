@@ -299,17 +299,22 @@ Figure 4 shows what a finite `n*` looks like once they are. Whether an `n^3`
 gap ever matters is a question about which side of `n*` a real workload lives
 on, not about any asymptotic promise.
 
-**Different classes, large finite region.** Even a genuine asymptotic separation
-— polynomial against exponential — has the same shape. As a purely synthetic
-sketch (Figure 4, illustrative): a classical cost that grows exponentially and
-a quantum cost that grows polynomially place the crossover at a finite `n*`,
-with the entire smaller-`n` region a zone of classical advantage. The
-separation is real at Level II the whole time — the exponential truly outruns
-the polynomial — but the crossover is not yet reachable money: below `n*`
-classical wins for a real, finite reason, and above it the win only arrives at
-a problem size no one will ever run. An asymptotic quantum advantage and a large
-finite region of classical advantage are not in tension. They are the same
-curve, read at two scales.
+**Different growth rates, large finite region.** Even a genuine asymptotic gap
+— polynomial against exponential — has the same shape. Two cautions before the
+sketch. First, "the classical algorithm is exponential" almost always means *the
+best classical algorithm we know* is exponential; it is not a lower bound, and
+for essentially no natural problem do we have one. Second, an algorithmic gap
+is not a class separation: `P ≠ BQP` is unproven, and nothing below depends on
+it. With that said, as a purely synthetic sketch (Figure 4, illustrative): a
+classical cost that grows exponentially and a quantum cost that grows
+polynomially place the crossover at a finite `n*`, with the entire smaller-`n`
+region a zone of classical advantage. The separation is real at Level II the
+whole time — the exponential truly outruns the polynomial — but the crossover
+is not yet reachable money: below `n*` classical wins for a real, finite
+reason, and above it the win arrives only if `n*` sits at a problem size
+someone will actually run. An asymptotic quantum advantage and a large finite
+region of classical advantage are not in tension. They are the same curve, read
+at two scales.
 
 **Grover is the honest calibration case.** Grover's algorithm searches an
 unstructured space of `N` items in `Θ(2^{n/2})` queries, quadratically fewer
