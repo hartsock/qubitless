@@ -66,11 +66,14 @@ python -m pytest tests/                          # smoke-tests the generator; ch
 **Canonical rendering environment.** The committed figures are rendered by the
 `full` job in `.github/workflows/tests.yml` (`ubuntu-latest`, Python from
 `.python-version`, `requirements.txt`), which uploads them as the
-`canonical-figures` artifact. SVG element IDs are fixed by `svg.hashsalt`, and
-six of the seven SVGs come out identical on any platform. Figure 6's colorbar is
-an embedded PNG raster whose compressed bytes vary by platform. So a local
-render on macOS will make `test_committed_svg_matches_generator_content[fig6_phase_diagram]`
-fail; that check is authoritative in CI. To publish a generator change, push it,
+`canonical-figures` artifact. SVG element IDs are fixed by `svg.hashsalt`;
+renders are identical across CI runners, and six of the seven SVGs also match
+a macOS render. Figure 6 is drawn in exponent space so its vector content is
+platform-independent too, but its two embedded PNG rasters (the gouraud mesh and
+the colorbar), and the image IDs derived from them, encode differently on
+macOS/arm64. So a local macOS render fails
+`test_committed_svg_matches_generator_content[fig6_phase_diagram]`; that check
+is authoritative in CI. To publish a generator change, push it,
 then copy the artifact into `figures/` and commit it:
 
 ```sh
