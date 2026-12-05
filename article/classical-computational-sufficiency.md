@@ -146,11 +146,11 @@ generalizes its neighbor by loosening one axis. Everything here remains tame at
 the top: Bernstein and Vazirani showed `BQP ⊆ PSPACE` [C2], and a classical
 machine can simulate any quantum computation outright, witness included, at
 exponential cost [C1] — nothing in the grid moves the Level-I boundary from
-§2. But here is the humbling part, and it is essential to the honesty of what
-follows: **not one of these inclusions is known to be strict.** We cannot even
-prove `P ≠ NP`; a fortiori we cannot prove that any of the quantum-looking
-classes buys anything at all. Every strictness statement in this section is a
-conjecture wearing a containment diagram as a costume.
+§2. But here is the humbling part, and everything that follows depends on
+taking it seriously: **not one of these inclusions is known to be strict.** We
+cannot even prove `P ≠ NP`; a fortiori we cannot prove that any of the
+quantum-looking classes buys anything at all. Every strictness statement in
+this section is a conjecture wearing a containment diagram as a costume.
 
 In particular, `BQP` and `NP` are **not known to be comparable**. Nobody has
 proved `BQP ⊆ NP`, and nobody has proved `NP ⊆ BQP`; no consequence of either
@@ -212,9 +212,9 @@ problems. Whether the premise holds at all is open [C2]; I am not assuming it.
 But the decomposition itself is useful regardless, because it locates exactly
 where "quantum-ness" could survive a world in which quantum *machines* add no
 polynomial-time power: not in the mechanics of computation, but in statements
-about quantum states themselves. That is a Level-II observation. What it means
-for cost — the Level-III question of §4 — is a separate matter, and the rest of
-the essay is about keeping it separate.
+about quantum states themselves. That is a Level-II observation. What it costs
+— the Level-III question — is where the essay goes next, and the whole point
+is to keep the two apart.
 
 ## 4. Three levels of computational equivalence
 
