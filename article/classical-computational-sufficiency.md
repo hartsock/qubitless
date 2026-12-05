@@ -558,7 +558,10 @@ Here is the objection from the other flank, aimed at my thesis instead of
 supporting it. The best fault-tolerant estimate for factoring a 2048-bit RSA
 key is roughly twenty million noisy physical qubits running for hours, given a
 surface code at 0.1% gate error — an estimate Gidney and Ekerå produced with
-care, and Gidney then revised below one million qubits in 2025 [C8]. The
+care, and Gidney then revised below one million qubits in 2025 [C8]. Today's
+largest processors hold on the order of a thousand noisy physical qubits —
+IBM's 1121-qubit Condor — with no fault-tolerant logical algorithm
+demonstrated at scale [C20]. The
 steelman observes: error-correction overhead is *polynomial* overhead. It
 multiplies a constant; it cannot change any complexity class; and the estimate
 dropped twenty-fold in six years purely from better software and architecture.
