@@ -645,8 +645,13 @@ where quantum advantage is anticipated, the loop is:
    error `ε` — fault-tolerant, error-corrected, in the style of the Gidney
    factoring estimates [C8], not NISQ marketing.
 9. **Compute `R_C(n, ε)` and locate the crossover `n*`** — or show none exists
-   at reachable sizes. A curve crossing at an instance size nobody will ever
-   run is a Level II fact, and no amount of Level III language will cash it.
+   at reachable sizes. Keep the four claims apart when reporting: an
+   asymptotic gap between the two *algorithms* is not a class separation; a
+   classical cost curve is an upper bound, not a lower bound; and `n*` is a
+   statement about these two implementations at these constants, which is
+   all a Level III result ever is. A curve crossing at an instance size
+   nobody will ever run is an asymptotic fact, and no amount of Level III
+   language will cash it.
 10. **State what would falsify sufficiency for this workload**, in advance: a
     measured `R_C > 1` at a reachable `n` with no classical structural rescue
     in sight. If the loop cannot name its own falsifier, it is not research;
