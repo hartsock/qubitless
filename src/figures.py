@@ -252,25 +252,45 @@ def fig5():
 
 
 # ── Figure 6 — computational-sufficiency phase diagram ───────────────────────
+# log10(2..9), written out so tick positions involve no libm call.
+_LOG10_2_TO_9 = (0.301030, 0.477121, 0.602060, 0.698970,
+                 0.778151, 0.845098, 0.903090, 0.954243)
+
+
+def _decade_axis(axis, decades, minor: bool) -> None:
+    """Label a linear axis of log10 values the way a log axis would be."""
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+    decades = list(decades)
+    axis.set_major_locator(FixedLocator(decades))
+    axis.set_major_formatter(FuncFormatter(
+        lambda v, _: rf"$\mathdefault{{10^{{{int(round(v))}}}}}$"))
+    axis.set_minor_locator(
+        FixedLocator([k + f for k in decades[:-1] for f in _LOG10_2_TO_9])
+        if minor else NullLocator())
+
+
 def fig6():
     # Model: C_GPU = n^p (polynomial), C_QC = overhead * n^q.
     # R_C = C_GPU/C_QC = n^(p-q)/overhead ; here p=5, q=2 -> R_C = n^3/overhead.
-    e_n = np.linspace(0, 3, 400)             # log10 n: log-spaced -> no banding on log axis
-    e_o = np.linspace(0, 9, 400)             # log10 relative quantum implementation overhead
-    n, overhead = 10.0 ** e_n, 10.0 ** e_o
-    N, O = np.meshgrid(n, overhead)
-    # log10 R_C from the exponents directly. Taking np.log10 of N and O adds
-    # CPU-dependent ulp noise (SIMD dispatch) exactly on the R_C = 1 contour,
-    # which changes the contour path, and so the SVG, between machines.
+    # Drawn in exponent space (linear axes over log10 values, labelled as
+    # decades) rather than on log axes. Both np.log10 of the data and the log
+    # axis transform add CPU-dependent ulp noise (numpy SIMD dispatch) right on
+    # the R_C = 1 contour, which changed the contour path, the inline-label cut
+    # and the raster between CI runners. Exponent arithmetic here is exact.
+    e_n = np.linspace(0, 3, 400)             # log10 n: log-spaced -> no banding
+    e_o = np.linspace(0, 9, 400)             # log10 relative quantum overhead
     E_n, E_o = np.meshgrid(e_n, e_o)
-    logR = 3 * E_n - E_o
+    logR = 3 * E_n - E_o                     # log10 R_C
     fig, ax = plt.subplots(figsize=(7.6, 5.2))
     vmax = np.abs(logR).max()
-    pc = ax.pcolormesh(N, O, logR, cmap="RdBu_r", vmin=-vmax, vmax=vmax,
+    pc = ax.pcolormesh(E_n, E_o, logR, cmap="RdBu_r", vmin=-vmax, vmax=vmax,
                        shading="gouraud", rasterized=True)
-    cs = ax.contour(N, O, logR, levels=[0], colors="k", linewidths=1.8)
-    ax.clabel(cs, fmt={0: r"$R_C=1$"}, fontsize=9, manual=[(60, 2e5)])
-    ax.set_xscale("log"); ax.set_yscale("log")
+    cs = ax.contour(E_n, E_o, logR, levels=[0], colors="k", linewidths=1.8)
+    # Label near (n, overhead) = (60, 2e5); log10 values written out literally.
+    ax.clabel(cs, fmt={0: r"$R_C=1$"}, fontsize=9, manual=[(1.778151, 5.301030)])
+    ax.set_xlim(0, 3); ax.set_ylim(0, 9)
+    _decade_axis(ax.xaxis, range(0, 4), minor=True)
+    _decade_axis(ax.yaxis, range(0, 9, 2), minor=False)
     ax.set_xlabel("problem size  n  (log)")
     ax.set_ylabel("relative quantum overhead  (log)")
     cb = fig.colorbar(pc, ax=ax)
