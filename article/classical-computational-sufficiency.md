@@ -364,7 +364,10 @@ into what is now called the sample-and-query dequantization framework [C6].
 What matters for my argument is not the incident but the mechanism [C6a]: the
 quantum speedup rested on an *input-access assumption* — the classical data was
 assumed already available as a prepared quantum state, the kind QRAM would
-provide. Tang's classical algorithm gets the matching classical access: cheap
+provide — and Jaques and Rattew's survey argues that cheap, scalable passive
+QRAM is unlikely with any existing proposal, so the assumption carries real
+fault-tolerant cost rather than none [C26]. Tang's classical algorithm gets the
+matching classical access: cheap
 entry queries, and samples of rows and columns with probability proportional to
 their squared norms — which is precisely the sampling that quantum measurement
 appears to provide for free. Match the input models and the exponential gap
