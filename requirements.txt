@@ -1,0 +1,8 @@
+# Dependencies for regenerating the figures and running tests.
+# Lower bounds only: these are the oldest versions the generator is known to
+# work with (numpy 2 / matplotlib 3.9 API). Re-pin to exact versions with
+# `pip freeze > requirements.txt` whenever the committed figures are regenerated,
+# so the SVG/PNG in figures/ stay traceable to the toolchain that produced them.
+numpy>=2.0
+matplotlib>=3.9
+pytest>=8.0

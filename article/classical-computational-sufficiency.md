@@ -277,26 +277,35 @@ point, `n*`, and everything depends on where that point is. I find it useful to
 split this into the two cases that the term "quantum advantage" quietly merges.
 
 **Same class, different constants.** Take two polynomial algorithms for the same
-problem: a classical one costing `a · n^α` and a quantum one costing `b · n^β`
-with `β < α`. Complexity theory calls these equivalent; the cost ratio
-`R_C(n) = (a/b) · n^(α−β)` does not. Classical stays cheaper until
+problem: a classical one costing `a · n^α` and a quantum one costing
+`b · n^β` with `β < α`. Complexity theory calls these equivalent; the cost
+ratio `R_C(n) = (a/b) · n^(α−β)` does not. Classical stays cheaper until
 `n* = (b/a)^(1/(α−β))`, and `b` is where quantum reality lives — error-correction
 overhead per logical operation, magic-state factories, the cost of getting
-classical data in and out. As a purely synthetic sketch (Figure 3): if the
-classical cost is `n^2` microseconds and the quantum cost is `10^6 · n`
-microseconds, then `R_C = n / 10^6`, the quantum machine wins every instance past
-`n = 10^6`, and it loses every instance below. Whether that win matters is a
-question about which side of `n*` anybody's workloads actually live on.
+classical data in and out. As a purely synthetic sketch (Figure 3, illustrative
+constants): take a classical cost of `n^5` operations and a quantum cost of
+`n^2` operations — the *same polynomial class*, differing by a factor of
+`n^3`. There is no crossover here: the two curves diverge for every `n > 1`,
+and the classical machine is the better buy at every problem size anyone will
+ever run. That is precisely the point of this simplest case — classical
+advantage is not something that *arrives* at large `n`, it is already in force
+at small `n` and only widens. A more interesting shape — a genuine crossover
+`n*` sitting *inside* a shared class, classical cheaper first and quantum taking
+over past `n*` — needs the constants to flip at some size; that is what Figure 4
+shows. Whether even this `n^3` gap matters is a question about which side of a
+real budget any workload lives on, not about any asymptotic promise.
 
 **Different classes, large finite region.** Even a genuine asymptotic separation
-— polynomial against exponential — has the same shape. A classical cost of
-`10^8 · 2^(n/100)` against a quantum cost of `n^2`-with-large-constants (say
-`10^8 · n^2`) puts the crossover at problem sizes in the several thousands, with
-the entire smaller `n` range a region of classical advantage (Figure 4,
-synthetic.) The separation is real at Level II the whole time; it is simply not
-yet reachable money. An asymptotic quantum advantage and a large finite region
-of classical advantage are not in tension. They are the same curve, read at two
-scales.
+— polynomial against exponential — has the same shape. As a purely synthetic
+sketch (Figure 4, illustrative): a classical cost that grows exponentially and
+a quantum cost that grows polynomially place the crossover at a finite `n*`,
+with the entire smaller-`n` region a zone of classical advantage. The
+separation is real at Level II the whole time — the exponential truly outruns
+the polynomial — but the crossover is not yet reachable money: below `n*`
+classical wins for a real, finite reason, and above it the win only arrives at
+a problem size no one will ever run. An asymptotic quantum advantage and a large
+finite region of classical advantage are not in tension. They are the same
+curve, read at two scales.
 
 **Grover is the honest calibration case.** Grover's algorithm searches an
 unstructured space of `N` items in `Θ(2^{n/2})` queries, quadratically fewer
