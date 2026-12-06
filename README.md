@@ -5,6 +5,25 @@
 
 ## Executive summary
 
+Independent of $$ P \not= NP $$ or $$ P = NP $$ what happens if Quantum Complexity domains "fold into" classical domains?
+
+**Author’s shorthand.** The arrows connect the complexity conjecture with the
+engineering question that motivates the essay.
+
+$$
+\left.\begin{aligned}
+P &= BQP \\
+NP &= QCMA
+\end{aligned}\right\}
+\quad\Longrightarrow\quad \mathrm{Classical} \equiv_{\mathrm{poly}} \mathrm{Quantum}
+\quad\Longrightarrow\quad \mathrm{GPU} \approx \mathrm{QC}
+$$
+
+If the two conjectures on the
+left-hand-side are true _then_ is there _really_ a
+plausible conjecture that your current GPU is _just as good_ as a Quantum Computer.
+
+### the claim
 On December 4, 2026, Martin Shkreli cited unnamed sources claiming that OpenAI
 had disclosed a proof of `P = BQP` to U.S. intelligence. His post offered no
 proof, and OpenAI’s Mark Chen denied that the lab had proved the result.
@@ -34,32 +53,16 @@ advantage. The answer depends on the workload and its requirements.
 
 ## The question
 
-The essay unpacks a deliberately provocative shorthand —
+The equation brings together two ideas.
 
-> **Author's shorthand — not a derivation:**
->
-> $$
-> \left.\begin{aligned}
-> P &= BQP \\
-> NP &= QCMA
-> \end{aligned}\right\}
-> \quad\Longrightarrow\quad
-> \mathrm{Classical} \equiv_{\mathrm{poly}} \mathrm{Quantum}
-> \quad\Longrightarrow\quad
-> \mathrm{GPU} \approx \mathrm{QC}
-> $$
->
-> Stated separately:
-> 1. **Conditional complexity result** (conjecture, promise form): *if* PromiseP = PromiseBQP then PromiseNP = QCMA and bounded-error decision computations on classical inputs admit deterministic polynomial-time simulation.
-> 2. **Practical sufficiency hypothesis** (engineering, independent): existing classical hardware can deliver the required output within the declared accuracy, deadline and budget for a target fraction of workloads. Section 8 gives the test.
->
-> Neither arrow is an implication; 2 can hold if 1 is false.
+1. **Conditional complexity result.** If PromiseP = PromiseBQP, then PromiseNP = QCMA.
+   Under that assumption, bounded-error quantum decision computations on classical inputs
+   admit deterministic polynomial-time simulation.
+2. **Practical sufficiency hypothesis.** Existing classical hardware can deliver the
+   required output within the declared accuracy, deadline and budget for a target
+   fraction of workloads. Section 8 gives the test.
 
-— into a theoretical conjecture (about polynomial-time equivalence) paired with
-an *independent* engineering hypothesis (that existing massively parallel
-hardware is already practically sufficient for many problems quantum computing
-is expected to help with). It separates three propositions that are easy to
-conflate, and insists the third can hold even if the second is false.
+We can test the engineering hypothesis whatever the answer to the complexity question.
 
 ## Layout
 
@@ -116,7 +119,7 @@ metadata in `pyproject.toml` declares dependencies for embedding the code.
 
 ## Status
 
-The nine-section essay is a research proposal. Its ledger has 31 source-verified
-rows and one proposed engineering hypothesis. C15 and C27 are unused background.
-The dependency-required suite contains 64 tests. The lightweight CI job also
-runs the five ledger checks and six citation checks with the standard library.
+This is a very rough set of conjectures that
+need serious peer review and some careful
+examination. The idea is provocative but it
+may be ultimately falsified completely.
