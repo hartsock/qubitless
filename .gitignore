@@ -14,3 +14,6 @@ venv/
 
 # figure scratch / large intermediates
 figures/**/*.tmp.*
+
+# ignore scratch folders (an artifact of newt-agent)
+.scratch/
