@@ -10,7 +10,14 @@ Independent of $P \ne NP$ or $P = NP$, what happens if Quantum Complexity domain
 **Author’s shorthand.** The arrows connect the complexity conjecture with the
 engineering question that motivates the essay.
 
-![P = BQP and NP = QCMA, grouped by a right brace, ⇒ Classical ≡ (up to polynomial overhead) Quantum ⇒ GPU ≈ QC.](assets/complexity-shorthand.png)
+$$
+\left.\begin{aligned}
+P &= BQP \\
+NP &= QCMA
+\end{aligned}\right\rbrace
+\quad\Longrightarrow\quad \mathrm{Classical} \equiv_{\mathrm{poly}} \mathrm{Quantum}
+\quad\Longrightarrow\quad \mathrm{GPU} \approx \mathrm{QC}
+$$
 
 If the two conjectures on the
 left-hand-side are true _then_ is there _really_ a
