@@ -21,7 +21,7 @@ $$
 
 If the two conjectures on the
 left-hand-side are true _then_ is there _really_ a
-plausible conjecture that your current GPU is _just as good_ as a Quantum Computer.
+plausible conjecture that your current GPU is _just as good_ as a Quantum Computer?
 
 ### the claim
 On December 4, 2026, Martin Shkreli cited unnamed sources claiming that OpenAI
