@@ -5,7 +5,7 @@
 
 ## Executive summary
 
-Independent of $$ P \not= NP $$ or $$ P = NP $$ what happens if Quantum Complexity domains "fold into" classical domains?
+Independent of $P \ne NP$ or $P = NP$, what happens if Quantum Complexity domains "fold into" classical domains?
 
 **Author’s shorthand.** The arrows connect the complexity conjecture with the
 engineering question that motivates the essay.
@@ -14,7 +14,7 @@ $$
 \left.\begin{aligned}
 P &= BQP \\
 NP &= QCMA
-\end{aligned}\right\}
+\end{aligned}\right\rbrace
 \quad\Longrightarrow\quad \mathrm{Classical} \equiv_{\mathrm{poly}} \mathrm{Quantum}
 \quad\Longrightarrow\quad \mathrm{GPU} \approx \mathrm{QC}
 $$
