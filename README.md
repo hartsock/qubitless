@@ -3,16 +3,51 @@
 **Classical Computational Sufficiency** — research and writing behind the essay
 *What if we don't need to wait for quantum computers?*
 
-The guiding principle: we do not need to prove quantum computers unnecessary to
-investigate whether *waiting* for them is. Model the mechanisms first; let the
-outcomes emerge.
+## Executive summary
+
+On December 4, 2026, Martin Shkreli cited unnamed sources claiming that OpenAI
+had disclosed a proof of `P = BQP` to U.S. intelligence. His post offered no
+proof, and OpenAI’s Mark Chen denied that the lab had proved the result.
+[Shkreli’s post](https://x.com/MartinShkreli/status/2128941103760220336) ·
+[Chen’s response](https://x.com/markchen90/status/2129032404861907422)
+
+The claim raises a question: what if `P = BQP` were true? Would your bank
+account be hacked? Would your GPU be a quantum computer? Is encryption cooked?
+
+The answer is not that simple. Such an equality would concern which decision
+problems can be solved in polynomial time, not turn a GPU into a quantum
+computer or establish a practical attack on a particular encryption scheme.
+Even a polynomial-time algorithm can miss a deadline. Quantum algorithms can
+also be probabilistic, so an honest comparison must account for the required
+accuracy and chance of failure.
+
+That leads to the question we can investigate today: **which workloads can a
+GPU we already own finish on time, within budget, and at the accuracy we need?**
+How would a quantum computer compare on the same task?
+
+## An earnest investigation
+
+We do not need to prove quantum computers unnecessary to investigate whether
+*waiting* for them is. This project proposes a way to test where existing
+classical hardware is sufficient and where quantum hardware might offer an
+advantage. The answer depends on the workload and its requirements.
 
 ## The question
 
 The essay unpacks a deliberately provocative shorthand —
 
 > **Author's shorthand — not a derivation:**
-> P = BQP and NP = QCMA ⟹ Classical ≡_poly Quantum ⟹ GPU ≈ QC
+>
+> $$
+> \left.\begin{aligned}
+> P &= BQP \\
+> NP &= QCMA
+> \end{aligned}\right\}
+> \quad\Longrightarrow\quad
+> \mathrm{Classical} \equiv_{\mathrm{poly}} \mathrm{Quantum}
+> \quad\Longrightarrow\quad
+> \mathrm{GPU} \approx \mathrm{QC}
+> $$
 >
 > Stated separately:
 > 1. **Conditional complexity result** (conjecture, promise form): *if* PromiseP = PromiseBQP then PromiseNP = QCMA and bounded-error decision computations on classical inputs admit deterministic polynomial-time simulation.
